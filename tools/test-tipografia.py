@@ -172,6 +172,119 @@ def prova_front_matter(nome):
     return problemi
 
 
+# Il difetto della doppia correzione, trovato il 2026-09-09 su file già corrotti.
+# La forma con l'apostrofo appartiene a `fix-accents.py`; se anche `fix-missing-accents.py`
+# la tocca, il risultato è una vocale accentata seguita da apostrofo, che in italiano non
+# esiste e che nessuno dei due sapeva più riconoscere. La prova è discriminante nei due
+# versi: verifica che il primo strumento non tocchi quella forma, e che il secondo ripari
+# il residuo se lo trova già scritto. I frammenti si costruiscono per concatenazione,
+# perché scritti per intero verrebbero corretti dagli strumenti alla prima passata su
+# questo stesso file, che è la trappola già pagata quattro volte in questo progetto.
+def prova_residuo_apostrofo():
+    AP = chr(39)
+    E_ACUTA = chr(0x00E9)
+    A_GRAVE = chr(0x00E0)
+    prima = "Serve perch" + "e" + AP + " conta, ed è gi" + "a" + AP + " scritto."
+    residuo = "Serve perch" + E_ACUTA + AP + " conta, ed è gi" + A_GRAVE + AP + " scritto."
+    atteso = "perch" + E_ACUTA
+    falliti = 0
+    cartella = os.path.join(ROOT, "_notes", "tmp")
+    os.makedirs(cartella, exist_ok=True)
+
+    def gira(nome, contenuto):
+        handle, percorso = tempfile.mkstemp(suffix=".md", dir=cartella)
+        with os.fdopen(handle, "wb") as f:
+            f.write((contenuto + NL).encode("utf-8"))
+        try:
+            modulo = carica(nome)
+            cambiato, dati = modulo.elabora(percorso, *argomenti_accessori(modulo))
+            if cambiato:
+                with open(percorso, "wb") as f:
+                    f.write(dati)
+            return open(percorso, "rb").read().decode("utf-8")
+        finally:
+            os.unlink(percorso)
+
+    dopo = gira("fix-missing-accents.py", prima)
+    if dopo.strip() != prima:
+        print("  FALLITA  residuo apostrofo        fix-missing-accents tocca la forma "
+              "con apostrofo, che non è sua")
+        falliti += 1
+
+    dopo = gira("fix-accents.py", residuo)
+    if AP in dopo or atteso not in dopo:
+        print("  FALLITA  residuo apostrofo        fix-accents non ripara la vocale "
+              "accentata seguita da apostrofo")
+        falliti += 1
+
+    dopo = gira("fix-accents.py", prima)
+    if atteso not in dopo:
+        print("  FALLITA  residuo apostrofo        fix-accents non converte più la "
+              "forma con apostrofo")
+        falliti += 1
+
+    if falliti == 0:
+        print("  ok       residuo apostrofo        i due strumenti non si sovrappongono")
+    return falliti
+
+
+# Lo stesso difetto della doppia correzione, ritrovato il 2026-09-15 in un punto che la
+# prima riparazione non aveva raggiunto. Il guardiano di apostrofo era stato messo nella
+# funzione che costruisce le espressioni delle parole singole, ma le forme composte con
+# elisione, quelle della tabella COMPOSTE, stanno in una tabella propria che non passa da
+# quella funzione, e il confine di parola finale e' soddisfatto anche da un apostrofo:
+# una forma scritta con l'apostrofo veniva quindi accentata lasciando l'apostrofo
+# attaccato. Le forme di prova si compongono per concatenazione come tutte le altre di
+# questo file, perche' scritte per intero verrebbero corrette alla prima passata su
+# questo stesso sorgente. La prova e' discriminante nei due versi, perche' un guardiano
+# troppo largo spegnerebbe la conversione legittima invece di limitarla.
+def prova_composte_apostrofo():
+    AP = chr(39)
+    E_GRAVE = chr(0x00E8)
+    da_convertire = "Qui c" + AP + "e un problema e dov" + AP + "e finito."
+    con_apostrofo = "Qui c" + AP + "e" + AP + " un problema e dov" + AP + "e" + AP + " finito."
+    atteso = "c" + AP + E_GRAVE
+    falliti = 0
+    cartella = os.path.join(ROOT, "_notes", "tmp")
+    os.makedirs(cartella, exist_ok=True)
+
+    def gira(nome, contenuto):
+        handle, percorso = tempfile.mkstemp(suffix=".md", dir=cartella)
+        with os.fdopen(handle, "wb") as f:
+            f.write((contenuto + NL).encode("utf-8"))
+        try:
+            modulo = carica(nome)
+            cambiato, dati = modulo.elabora(percorso, *argomenti_accessori(modulo))
+            if cambiato:
+                with open(percorso, "wb") as f:
+                    f.write(dati)
+            return open(percorso, "rb").read().decode("utf-8")
+        finally:
+            os.unlink(percorso)
+
+    dopo = gira("fix-missing-accents.py", con_apostrofo)
+    if dopo.strip() != con_apostrofo:
+        print("  FALLITA  composte con apostrofo   fix-missing-accents tocca la forma "
+              "composta scritta con l" + AP + "apostrofo")
+        falliti += 1
+
+    dopo = gira("fix-missing-accents.py", da_convertire)
+    if atteso not in dopo:
+        print("  FALLITA  composte con apostrofo   fix-missing-accents non converte "
+              "la forma composta legittima")
+        falliti += 1
+
+    dopo = gira("fix-accents.py", con_apostrofo)
+    if atteso not in dopo or AP + " " in dopo.replace("l" + AP + "apostrofo", ""):
+        print("  FALLITA  composte con apostrofo   fix-accents non converte la forma "
+              "composta scritta con l" + AP + "apostrofo")
+        falliti += 1
+
+    if falliti == 0:
+        print("  ok       composte con apostrofo   il guardiano limita senza spegnere")
+    return falliti
+
+
 def main():
     falliti = 0
     for nome in STRUMENTI:
@@ -211,6 +324,9 @@ def main():
             falliti += 1
     if falliti == 0:
         print("  ok       catena dei tre           prosa corretta, identificatori intatti")
+
+    falliti += prova_residuo_apostrofo()
+    falliti += prova_composte_apostrofo()
 
     print("test-tipografia: %d controlli falliti" % falliti)
     return 1 if falliti else 0
