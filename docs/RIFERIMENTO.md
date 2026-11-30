@@ -4,7 +4,7 @@
 
 ## Come si legge
 
-Il template offre le proprie capacità in quattro forme, e questo documento le elenca tutte: 21 skill di sistema, che ogni progetto istanziato riceve; 109 voci di catalogo in 15 settori, che il gate propone e l'utente sceglie; 53 strumenti, che le skill e `chiudi` eseguono; e 309 fonti a monte, sorvegliate a ogni apertura di sessione. Per ogni skill e per ogni pacchetto ci sono cinque risposte: che cosa fa, come si usa, perché adottarlo, quando conviene e quando no. Il dettaglio di un pacchetto sta nel suo `README.md` sotto `.claude/templates/<nome>/`; quello di ogni fonte, con ciò che il template ne prende e la data dell'ultima verifica, in `.claude/templates/fonti-a-monte.md`.
+Il template offre le proprie capacità in quattro forme, e questo documento le elenca tutte: 21 skill di sistema, che ogni progetto istanziato riceve; 109 voci di catalogo in 15 settori, che il gate propone e l'utente sceglie; 54 strumenti, che le skill e `chiudi` eseguono; e 309 fonti a monte, sorvegliate a ogni apertura di sessione. Per ogni skill e per ogni pacchetto ci sono cinque risposte: che cosa fa, come si usa, perché adottarlo, quando conviene e quando no. Il dettaglio di un pacchetto sta nel suo `README.md` sotto `.claude/templates/<nome>/`; quello di ogni fonte, con ciò che il template ne prende e la data dell'ultima verifica, in `.claude/templates/fonti-a-monte.md`.
 
 ## Skill di sistema
 
@@ -260,6 +260,7 @@ Stanno in `.claude/templates/tools/` e in un progetto istanziato in `tools/`. La
 | `miniera-novita.py` | Elenca i repository nominati nei thread di scouting che il registro delle fonti non conosce ancora. |
 | `misura-istruzioni.py` | Misura il carico degli instruction file che Claude Code legge a ogni avvio di sessione. |
 | `passata-in-sospeso.py` | Dice se il .claude del template e avanti rispetto all'ultima passata di allineamento. |
+| `pulisci-scratchpad.py` | Toglie file e cartelle temporanei dentro lo scratchpad di una sessione di Claude Code. |
 | `retro-segnali.py` | I segni di fatica di una sessione, letti dalla sua trascrizione, per la retrospettiva. |
 | `riferimento.py` | Genera il riferimento completo del template: ogni skill, pacchetto, strumento e fonte, con come, perché, quando e quando no. |
 | `rigenera_sicuro.py` | Scrittura dei file generati senza perdere il testo che il generatore non produce. |

@@ -301,6 +301,7 @@ Quelli che `chiudi` e gli hook lanciano da sé non vanno ricordati: sono qui per
 | `miniera-novita.py` | Elenca i repository nominati nei thread di scouting che il registro delle fonti non conosce ancora |
 | `misura-istruzioni.py` | Misura il carico degli instruction file che Claude Code legge a ogni avvio di sessione |
 | `passata-in-sospeso.py` | Dice se il .claude del template e avanti rispetto all'ultima passata di allineamento |
+| `pulisci-scratchpad.py` | Toglie file e cartelle temporanei dentro lo scratchpad di una sessione di Claude Code |
 | `retro-segnali.py` | I segni di fatica di una sessione, letti dalla sua trascrizione, per la retrospettiva |
 | `riferimento.py` | Genera il riferimento completo del template: ogni skill, pacchetto, strumento e fonte, con come, perché, quando e quando no |
 | `rigenera_sicuro.py` | Scrittura dei file generati senza perdere il testo che il generatore non produce |
