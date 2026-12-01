@@ -284,6 +284,8 @@ Quelli che `chiudi` e gli hook lanciano da sé non vanno ricordati: sono qui per
 | `chiudi-sessione.sh` | chiudi-sessione.sh - Chiusura di sessione in un comando solo (Bash su Linux/macOS) |
 | `claude-incognito.ps1` | ============================================================================ |
 | `claude-incognito.sh` | ============================================================================ |
+| `codex-parita.py` | Genera in un progetto i file con cui Codex si comporta come Claude Code, e ne verifica la parità |
+| `codex-ponte.py` | Ponte degli hook di progetto: Codex esegue gli stessi hook che Claude Code legge da `.claude/settings.json` |
 | `come-si-usa.py` | Genera docs/COME-SI-USA.md, la pagina d'ingresso: che cosa si usa, quando e come, in una riga per cosa |
 | `controllo-rilascio.py` | Lista di controllo prima del rilascio: per ogni voce dice presente, assente, non applicabile o da dichiarare |
 | `detect-ssh-profiles.py` | Rileva i profili SSH verso GitHub configurati su QUESTA macchina, in sola lettura |
@@ -301,7 +303,7 @@ Quelli che `chiudi` e gli hook lanciano da sé non vanno ricordati: sono qui per
 | `miniera-novita.py` | Elenca i repository nominati nei thread di scouting che il registro delle fonti non conosce ancora |
 | `misura-istruzioni.py` | Misura il carico degli instruction file che Claude Code legge a ogni avvio di sessione |
 | `passata-in-sospeso.py` | Dice se il .claude del template e avanti rispetto all'ultima passata di allineamento |
-| `pulisci-scratchpad.py` | Toglie file e cartelle temporanei dentro lo scratchpad di una sessione di Claude Code |
+| `pulisci-scratchpad.py` | Toglie file e cartelle temporanei dentro lo scratchpad di una sessione di Claude Code o di Codex |
 | `retro-segnali.py` | I segni di fatica di una sessione, letti dalla sua trascrizione, per la retrospettiva |
 | `riferimento.py` | Genera il riferimento completo del template: ogni skill, pacchetto, strumento e fonte, con come, perché, quando e quando no |
 | `rigenera_sicuro.py` | Scrittura dei file generati senza perdere il testo che il generatore non produce |
@@ -315,10 +317,12 @@ Quelli che `chiudi` e gli hook lanciano da sé non vanno ricordati: sono qui per
 | `test-agenti-terminale.py` | Esegue nel template le prove del pacchetto agenti-terminale che nessun controllo lanciava |
 | `test-documenti-personali.py` | Esegue nel template le prove degli strumenti che attuano la regola dei documenti personali |
 | `test-identita-personali.py` | Nessun identificativo personale nei file che il template propaga, né in un commit di un progetto |
+| `test-parita.py` | Le prove di parità fra Claude Code e Codex, una per riga della matrice e per client |
 | `test_stato_vulnerabilita.py` | Prove di stato-vulnerabilita.py: un rapporto assente, scaduto o di altro codice non vale come controllo superato |
 | `trasporto-ssh.ps1` | Trasporto comune di allinea-tutti.ps1 e chiudi-allineamento.ps1: fa girare la stessa |
 | `verifica-milestone.py` | Perimetro di chiusura: inventario verificabile, stage preservato e avvisi didattici |
 | `verifica-pacchetti.py` | Distingue i modelli distribuiti dai pacchetti adottati e dalle istanze complete |
+| `verifica-parita.py` | Rifiuta una funzionalità o una lezione del template che non ha la versione per Claude Code e per Codex |
 | `verifica-portabilita.py` | Dice che cosa, nel template, funziona su un solo sistema operativo |
 | `verifica-ripresa.py` | Dice, alla riapertura, se fra l'ultima sessione e questa si è perso qualcosa |
 | `verifica-schede.py` | Misura lo stato delle schede di `.claude/context/` rispetto al codice che dichiarano di coprire |
