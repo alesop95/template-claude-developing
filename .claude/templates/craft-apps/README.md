@@ -187,7 +187,7 @@ Un limite noto al momento della scrittura, da ricontrollare quando l'applicazion
 
 Quando un report viene pubblicato in HTML e PDF, entrambe le versioni derivano da una sola sorgente completa e portano la stessa edizione. Il PDF impagina lo stesso contenuto della pagina HTML. Se la pagina usa sezioni richiudibili, quella di stampa le apre tutte. Navigazione, controlli interattivi e paginazione seguono le esigenze del formato.
 
-Prima di esportare, verificare che la sorgente contenga quanto richiesto. Per un report operativo che li prevede, includere cronologia motivata, prove eseguite, criteri di validazione, passi ancora da eseguire e ritorno. Il riepilogo pu? aprire il documento e il dettaglio resta nello stesso report.
+Prima di esportare, verificare che la sorgente contenga quanto richiesto. Per un report operativo che li prevede, includere cronologia motivata, prove eseguite, criteri di validazione, passi ancora da eseguire e ritorno. Il riepilogo può aprire il documento e il dettaglio resta nello stesso report.
 
 Prima di consegnare la coppia, verificare edizione e presenza di titoli, paragrafi, liste, celle e procedure nel corpo del PDF. Confrontare il testo estratto per blocchi e verificare la resa a pagina. Nei documenti a colonne, controllare l'ordine del flusso o la struttura del PDF quando un'estrazione geometrica mescola le celle. Un blocco sostanziale assente va corretto e rigenerato. La ricevuta collega revisione della sorgente, esito e impronte dei due artefatti.
 
