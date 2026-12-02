@@ -414,6 +414,7 @@ template-claude-developing/
     settings.json                permessi condivisi e variabili di progetto
     settings.local.json          permessi personali, ignorato
     rules/                       norme sempre attive: caricate a ogni avvio, contano nel budget
+      browser-senza-finestra.md  stampa e cattura automatiche con chrome-headless-shell, mai il browser di sistema
       chat-non-e-memoria.md      tutto cio che si scrive in sessione si scrive anche su disco
       documenti-personali.md     documenti personali mai letti, convertiti o sintetizzati senza richiesta espressa
       git-commands-format.md     comandi git manuali, una riga per comando, contesto dichiarato
