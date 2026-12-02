@@ -551,9 +551,12 @@ try {
       $statoEscluso = @(& python @statoArgs 2>&1)
       $o.avvisi += ($statoEscluso -join ' ')
     }
+    # Un worktree si salta per costruzione, approvato o no: prima veniva chiesto
+    # come remoto da confermare, e undici worktree di un sito restavano in sospeso
+    # per una decisione che non c'era da prendere (caso del 2026-12-02).
+    elseif ((Esiste $prj '.git' 'file') -and -not $IncludiAlberi) { $o.stato = 'albero-secondario' }
     elseif ((Test-Remoto $prj) -and -not (In-Elenco $approvati $prj)) { $o.stato = 'da-confermare' }
     elseif (-not (Esiste $prj '.git')) { $o.stato = 'non-git' }
-    elseif ((Esiste $prj '.git' 'file') -and -not $IncludiAlberi) { $o.stato = 'albero-secondario' }
     else {
       $radiciPrj = @(Invoca-Git $prj rev-list --max-parents=0 HEAD)
       if ($radiciPrj | Where-Object { $tplRadici -contains $_ }) { $o.stato = 'clone-del-template' }
