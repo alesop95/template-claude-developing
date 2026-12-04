@@ -26,6 +26,10 @@ Due capacità non esistono affatto su Windows nativo e vanno nominate perché so
 
 Il requisito comune è Node.js 22 dalla 22.19, 24 dalla 24.11, oppure 26 e oltre; le versioni 23 e 25 e le prerelease non sono supportate. La parte Android richiede JADX e un JDK completo.
 
+## Craft Anything, la stessa funzione dentro ArtCraft
+
+Dove sulla macchina c'è la suite ArtCraft, la stessa funzione la dà Craft Anything dell'organizzazione `storytold`, installato in locale con il binario `craft-anything-cli`. Ha riga di comando e server MCP, e parte in modalità clean-room, per cui niente dentro il bersaglio si legge finché non si sceglie la modalità profonda. Lì è il motore preferito, perché non passa da npx e si aggiorna con il launcher della suite. REA resta la seconda via, per i casi che Craft Anything non copre. I due server si registrano nel `.mcp.json` del progetto e non nella configurazione dell'account, perché un server di account parte in ogni sessione di ogni progetto. Il setup di entrambi scrive invece nella configurazione dell'account, e per questo qui non si usa: `rea setup --dry-run` lo dichiara nel piano. Quale dei due accendere lo si sceglie con `enabledMcpjsonServers` e `disabledMcpjsonServers`. La skill `rea-indagine` vale per tutti e due. Letto il 2026-12-04 su Windows, con Craft Anything 0.6.1 e REA 7.0.0.
+
 ## Statico e a runtime, che è la distinzione che conta
 
 Una parte degli strumenti legge file e non esegue niente. Un'altra parte esegue o pilota codice che non è proprio, ed è marcata come tale nel protocollo: la cattura di processo, il debugger, l'osservazione di Electron e quella del browser. La differenza non è tecnica ma di autorizzazione, ed è la ragione per cui `RIFERIMENTO-uso.md` la riprende.
