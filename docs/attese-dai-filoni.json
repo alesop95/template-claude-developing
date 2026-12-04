@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "progetto": "my-wedding-day",
+    "filone": "Sviluppo su Google",
+    "attesa": "gcloud-progetto provato su una macchina reale (installazione, login con conferma dell'account, una lettura vera, revoca) e le conoscenze Firebase del progetto consegnate come lezioni",
+    "documento": "docs/filone-sviluppo-google.md",
+    "aperta": "2026-12-03",
+    "stato": "aperta"
+  }
+]
