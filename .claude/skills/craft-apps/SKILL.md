@@ -3,7 +3,7 @@ name: craft-apps
 description: >
   Prima di produrre o modificare un documento, una presentazione, un PDF, un'immagine, una
   grafica vettoriale, un'interfaccia, un foglio di calcolo, un audio, un video o un disegno
-  CAD, e prima di scrivere uno script o installare una libreria per farlo, verifica in locale
+  CAD, o studiare un software di cui non si ha il sorgente, e prima di scrivere uno script o installare una libreria per farlo, verifica in locale
   se le applicazioni Craft della suite ArtCraft sono installate e, se ci sono, le usa: sono
   open source, girano sulla macchina senza account, senza rete e senza consumare token, e
   hanno una riga di comando scriptabile. Copre la ricetta dal Markdown al documento o alle
@@ -47,6 +47,9 @@ Si parte dal file e non dall'applicazione, perché la scelta sbagliata più comu
 | Fotografia raw, sviluppo non distruttivo, libreria, preset | LightCraft | `lightcraft-cli` |
 | Audio, sessioni, importazione, missaggio, esportazione | SoundCraft | `soundcraft-cli` |
 | Disegno CAD, entità, quote | CADCraft | `cadcraft-cli` |
+| Software di cui non si ha il sorgente: sito, applicazione desktop o mobile, gioco, file | Craft Anything | `craft-anything-cli` |
+
+Craft Anything è il caso a parte della suite: non produce un artefatto ma studia un bersaglio, con strumenti di ispezione veri e le prove accanto a ogni risposta, e può poi far ricostruire la funzione da un agente in un progetto nuovo. Dove è installato è il motore preferito del pacchetto `rea`: lavora in locale, parte in modalità clean-room, cioè senza leggere il codice del bersaglio finché non si sceglie la modalità profonda, e ha sia la riga di comando sia il server MCP (`craft-anything-cli mcp`). Prima di puntarlo a un programma vale il cancello delle autorizzazioni della skill `rea-indagine`. La versione 0.6.1, letta il 2026-12-04 su una macchina Windows, trova da sé i motori facoltativi (Ghidra, ILSpy, JADX, Frida) e dice con `craft-anything-cli doctor` quali mancano.
 
 Se nessuna riga corrisponde, lo si dice invece di forzare la più vicina. Ogni binario elenca i propri comandi, con `<app>-cli commands`, e ne spiega uno, con `describe` o `--help`.
 
