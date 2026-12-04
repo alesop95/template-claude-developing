@@ -366,6 +366,7 @@
     ".claude/templates/tools/retro-segnali.py",
     ".claude/templates/tools/riferimento.py",
     ".claude/templates/tools/rigenera_sicuro.py",
+    ".claude/templates/tools/sanatura-storia.py",
     ".claude/templates/tools/stato-template.py",
     ".claude/templates/tools/stato-vulnerabilita.py",
     ".claude/templates/tools/test-agenti-terminale.py",
