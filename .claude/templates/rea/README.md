@@ -20,15 +20,17 @@ Questo è il solo pacchetto del catalogo il cui uso legittimo dipende da chi pos
 
 Senza alcun motore di analisi nativo, su qualunque piattaforma, funzionano l'analisi statica di applicazioni JavaScript ed Electron (moduli, importazioni, mappe dei sorgenti, rotte, canali fra i processi, componenti nativi), l'ispezione di assembly .NET gestiti, e la lettura dei metadati di compilazione dei binari Go. È la parte che copre la maggioranza delle applicazioni desktop moderne, ed è anche la parte che non esegue mai il bersaglio.
 
-I binari nativi richiedono un motore installato a parte, che REA non installa e di cui non fornisce licenza: Hopper, Ghidra o IDA. Su Windows la situazione è quella che segue, e conviene saperla prima di contare su questo pacchetto. Hopper non è disponibile. Ghidra c'è ma in forma dichiarata sperimentale, con un perimetro di sola lettura su applicazioni e librerie PE native a sessantaquattro e trentadue bit, bersaglio su un volume NTFS locale fisso, e venticinque operazioni di inventario, memoria e analisi di funzione; le librerie vengono importate come copie immutabili e non sono mai caricate né eseguite. Restano fuori percorsi di rete, alias di unità, flussi alternativi e punti di reparse. Su Linux e macOS lo stesso motore ammette anche la scrittura di nomi di funzione e commenti.
+I binari nativi richiedono un motore installato a parte, che REA non installa. Il template usa soltanto Ghidra, che è libero; Hopper e IDA sono a pagamento e restano fuori. Su Windows la situazione è quella che segue, e conviene saperla prima di contare su questo pacchetto. Hopper non è disponibile. Ghidra c'è ma in forma dichiarata sperimentale, con un perimetro di sola lettura su applicazioni e librerie PE native a sessantaquattro e trentadue bit, bersaglio su un volume NTFS locale fisso, e venticinque operazioni di inventario, memoria e analisi di funzione; le librerie vengono importate come copie immutabili e non sono mai caricate né eseguite. Restano fuori percorsi di rete, alias di unità, flussi alternativi e punti di reparse. Su Linux e macOS lo stesso motore ammette anche la scrittura di nomi di funzione e commenti.
 
 Due capacità non esistono affatto su Windows nativo e vanno nominate perché sono proprio quelle che si cercherebbero: la cattura del comportamento di un processo, che richiede Linux o macOS, e l'importazione di sorgente storica di riferimento. Su Windows resta possibile confrontare evidenze di cattura già prodotte altrove, cosa che non lancia nulla.
 
 Il requisito comune è Node.js 22 dalla 22.19, 24 dalla 24.11, oppure 26 e oltre; le versioni 23 e 25 e le prerelease non sono supportate. La parte Android richiede JADX e un JDK completo.
 
-## Craft Anything, la stessa funzione dentro ArtCraft
+## Più motori, mai uno solo
 
-Dove sulla macchina c'è la suite ArtCraft, la stessa funzione la dà Craft Anything dell'organizzazione `storytold`, installato in locale con il binario `craft-anything-cli`. Ha riga di comando e server MCP, e parte in modalità clean-room, per cui niente dentro il bersaglio si legge finché non si sceglie la modalità profonda. Lì è il motore preferito, perché non passa da npx e si aggiorna con il launcher della suite. REA resta la seconda via, per i casi che Craft Anything non copre. I due server si registrano nel `.mcp.json` del progetto e non nella configurazione dell'account, perché un server di account parte in ogni sessione di ogni progetto. Il setup di entrambi scrive invece nella configurazione dell'account, e per questo qui non si usa: `rea setup --dry-run` lo dichiara nel piano. Quale dei due accendere lo si sceglie con `enabledMcpjsonServers` e `disabledMcpjsonServers`. La skill `rea-indagine` vale per tutti e due. Letto il 2026-12-04 su Windows, con Craft Anything 0.6.1 e REA 7.0.0.
+Il pacchetto non sceglie un motore contro un altro. Dove sulla macchina c'è la suite ArtCraft c'è anche Craft Anything dell'organizzazione `storytold`, licenza MIT o Apache-2.0, con il binario `craft-anything-cli`, la riga di comando e il server MCP. È scritto in Rust, studia siti, applicazioni, giochi e file, e sa far ricostruire una funzione da un agente in un progetto nuovo confrontando il risultato con l'originale. Parte in modalità clean-room, cioè non legge il codice del bersaglio finché non si sceglie la modalità profonda. REA è forte dove Craft Anything è più debole: l'analisi statica di JavaScript, Electron, .NET e Go senza motori aggiuntivi, e un'evidenza puntuale per ogni conclusione. I due si registrano e si accendono insieme, e la skill `rea-indagine` li usa per tipo di bersaglio, confermando con il secondo motore le conclusioni su cui si appoggia una decisione. La tabella dei terreni sta nella skill.
+
+Lo fa lo strumento del pacchetto, `tools/rea-motori.py`. Con `controlla` dice quali motori la macchina offre e se il progetto li ha. Con `applica` li registra nel `.mcp.json` del progetto e li accende in `.claude/settings.local.json`; è idempotente e non tocca le altre voci. Gli installatori guidati dei motori non si usano, perché scrivono nella configurazione dell'account e da lì il server partirebbe in ogni progetto: `rea setup --dry-run` lo dichiara nel proprio piano. I motori facoltativi (Ghidra, ILSpy, JADX, Apktool, Frida) li elenca `craft-anything-cli doctor`, e si propongono quando un bersaglio li richiede. Letto il 2026-12-04 su Windows con Craft Anything 0.6.1 e REA 7.0.0. Le altre vie esaminate, cioè i server MCP per Ghidra, IDA Pro, Binary Ninja e JADX e i server multi-strumento, stanno nel filone `docs/filone-reverse-engineering.md`, con le condizioni a cui entrerebbero.
 
 ## Statico e a runtime, che è la distinzione che conta
 
@@ -44,10 +46,11 @@ Le protezioni esistono e sono mirate. L'osservazione del browser oscura sempre i
 
 ## Mappa di istanziazione
 
-Lo strumento non si copia: l'installazione avviene nel client, cioè nella configurazione dell'account, e questo README con il suo riferimento d'uso resta nel template come documentazione della scelta. Quello che un progetto istanzia è la skill che governa il cammino.
+I motori non si copiano: si registrano nel `.mcp.json` del progetto con `rea-motori.py`, e questo README con il suo riferimento d'uso resta nel template come documentazione della scelta. Quello che un progetto istanzia è la skill che governa il cammino.
 
 ```
 skills/rea-indagine/   ->  .claude/skills/rea-indagine/   (tracciato)
+tools/rea-motori.py    ->  tools/rea-motori.py            (tracciato)
 ```
 
 La skill è ciò che rende lo strumento chiedibile in lingua naturale invece che da riga di comando: le si dice che cosa si vuole capire e di quale programma, e lei fa partire prima il cancello delle autorizzazioni, poi l'analisi che non esegue il bersaglio, e solo se la domanda resta aperta quella che lo esegue, chiudendo con un documento di indagine. Un progetto che installi REA senza istanziare la skill ha lo strumento e non ha l'ordine in cui usarlo, che è la parte che qui conta di più.
@@ -84,4 +87,4 @@ Tre cose non sono state verificate su una fonte del progetto al 2026-10-12 e non
 
 ## Crediti
 
-REA, Reverse Engineer Anything, di morluto, `github.com/morluto/rea`, licenza MIT; il materiale di terze parti mantiene le proprie licenze. I motori di analisi non appartengono al progetto e vanno ottenuti e licenziati per conto proprio: Hopper, Ghidra, IDA Pro con i decompilatori Hex-Rays, JEB.
+REA, Reverse Engineer Anything, di morluto, `github.com/morluto/rea`, licenza MIT; il materiale di terze parti mantiene le proprie licenze. I motori di analisi non appartengono al progetto e si installano per conto proprio. Il template usa soltanto quelli gratuiti o open source, cioè Ghidra, ILSpy, JADX, Apktool, Frida, radare2 e rizin. Hopper, IDA Pro e JEB sono a pagamento e sono esclusi.

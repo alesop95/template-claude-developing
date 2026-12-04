@@ -1,7 +1,8 @@
 ---
 name: rea-indagine
 description: >
-  Conduce una indagine su un software di cui non si ha il sorgente, usando gli strumenti REA, e la
+  Conduce una indagine su un software di cui non si ha il sorgente, con tutti i motori disponibili
+  insieme (Craft Anything della suite ArtCraft, REA, e i motori di analisi che trovano), e la
   conduce nell'ordine giusto: prima il cancello delle autorizzazioni, poi l'analisi che non esegue
   il bersaglio, e soltanto se la domanda resta aperta quella che lo esegue. Chiude scrivendo un
   documento di indagine con le prove accanto a ogni conclusione e le lacune dichiarate. Usare
@@ -9,12 +10,17 @@ description: >
   sito di cui non si possiede il codice, quando si deve interoperare con un formato o un
   protocollo non documentato, quando si indaga un difetto che si manifesta dentro un componente
   altrui, o quando si vuole riprodurre nel proprio prodotto una capacità vista altrove. Si invoca
-  anche con /rea-indagine. Richiede il pacchetto rea installato nel client.
+  anche con /rea-indagine. Se i motori non sono registrati nel progetto li registra e li accende
+  con lo strumento del pacchetto, nel progetto e mai nell'account.
 ---
 
 # Indagine su software di cui non si ha il sorgente
 
 Questa skill non sostituisce il giudizio di chi la invoca e non autorizza niente: mette in ordine le domande, e si ferma dove l'ordine dice di fermarsi. La norma completa, con le fonti, sta in `RIFERIMENTO-uso.md` del pacchetto `rea`, e va aperta la prima volta che si percorre questo cammino e ogni volta che il cancello dà una risposta diversa da quella attesa.
+
+## Passo zero, i motori
+
+Prima del cancello si guarda che cosa c'è: `python tools/rea-motori.py controlla`. Se risponde che c'è lavoro da fare, `python tools/rea-motori.py applica` registra nel `.mcp.json` del progetto ogni motore che la macchina offre e li accende tutti in `.claude/settings.local.json`, mai nella configurazione dell'account; i server valgono dalla sessione successiva del client, e lo si dice all'utente invece di proseguire senza. Gli installatori guidati dei motori (`rea setup`, `craft-anything-cli setup`) non si usano, perché scrivono nell'account. Per i motori facoltativi che mancano, cioè Ghidra, ILSpy, JADX o Frida, `craft-anything-cli doctor` dice quali sono e come si installano: si propongono all'utente quando il bersaglio li richiede, non prima.
 
 ## Primo passo, il cancello: non si apre niente prima di queste risposte
 
@@ -28,11 +34,28 @@ Le domande si pongono all'utente, una per volta, e si attende la risposta. Non s
 
 Una richiesta generica come «guarda come fa questo programma» non risponde a nessuna delle cinque. Le si pongono comunque.
 
+## Più motori insieme, che è il punto
+
+Nessun motore è esclusivo. Ciascuno ha un terreno dove è il più forte, e la skill li usa insieme invece di sceglierne uno.
+
+| Bersaglio | Primo motore | Seconda lettura |
+|---|---|---|
+| Sito o applicazione web | Craft Anything, con Chrome in locale | REA, osservazione del browser |
+| Applicazione JavaScript o Electron | REA, statica senza motori | Craft Anything |
+| Assembly .NET | REA | Craft Anything con ILSpy, se installato |
+| Binario nativo | Craft Anything in modalità profonda con Ghidra | REA con Ghidra in sola lettura |
+| Binario Go | REA, metadati di compilazione | Craft Anything |
+| Pacchetto Android | Craft Anything con JADX e Apktool | REA |
+| File o formato non documentato | Craft Anything, triage | REA |
+| Funzione da ricostruire in un progetto nostro | Craft Anything, ricostruzione e confronto | REA, per l'evidenza puntuale |
+
+La tabella dice da dove partire, non dove fermarsi. Una conclusione su cui si appoggia una decisione, cioè un formato da scrivere, un protocollo da parlare o un difetto da attribuire, si conferma con il secondo motore quando il bersaglio lo permette. Se i due motori concordano, il documento lo dice. Se divergono, il documento riporta entrambe le letture con la loro evidenza, e la divergenza diventa una domanda aperta invece di essere risolta scegliendo il motore più comodo. Craft Anything parte in modalità clean-room, cioè non legge il codice dentro il bersaglio; la modalità profonda è una scelta da fare al cancello, insieme al permesso di decompilare.
+
 ## Secondo passo, l'analisi che non esegue
 
 Si comincia sempre da qui, per tre ragioni che vale tenere insieme: è il regime giuridico più ampio, cioè quello che nessuna clausola di licenza può validamente togliere; è la parte che su Windows funziona senza installare motori aggiuntivi; ed è la parte che non può fare danno, perché il bersaglio resta inerte.
 
-Secondo il tipo di bersaglio si usano gli strumenti statici di REA: per una applicazione JavaScript o Electron i moduli, le importazioni, le mappe dei sorgenti, le rotte e i canali fra i processi; per un assembly .NET i metadati e le istruzioni; per un binario nativo l'inventario, i simboli, le stringhe e l'analisi di funzione, che però richiedono un motore installato a parte e su Windows passano solo da Ghidra in sola lettura; per un pacchetto Android il manifesto e le classi decompilate.
+Secondo il tipo di bersaglio si usano gli strumenti statici dei motori, nell'ordine della tabella. Per REA sono questi: per una applicazione JavaScript o Electron i moduli, le importazioni, le mappe dei sorgenti, le rotte e i canali fra i processi; per un assembly .NET i metadati e le istruzioni; per un binario nativo l'inventario, i simboli, le stringhe e l'analisi di funzione, che però richiedono un motore installato a parte e su Windows passano solo da Ghidra in sola lettura; per un pacchetto Android il manifesto e le classi decompilate.
 
 Si raccoglie man mano, e non alla fine, che cosa si è visto e che cosa resta ignoto. Un'analisi che produca solo conclusioni, senza il riferimento a ciò che le sostiene, ha perso per strada la parte che la rende verificabile, ed è esattamente la parte per cui esiste questo strumento invece di una congettura.
 
