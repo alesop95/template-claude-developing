@@ -249,7 +249,9 @@ def cmd_prepara(a):
             msg, esito = "saltato: %s" % e, 1
         print("%s: %s" % (Path(repo).name, msg))
     if pronti:
-        script = backup / ("pubblica-%s.ps1" % dt.date.today().isoformat())
+        # Data e ora nel nome: una seconda preparazione nello stesso giorno, su altri repository,
+        # sovrascriveva lo script della prima, ancora da lanciare.
+        script = backup / ("pubblica-%s.ps1" % dt.datetime.now().strftime("%Y-%m-%d-%H%M%S"))
         strumento = Path(__file__).resolve()
         righe = ["# Generato da sanatura-storia.py prepara: un repository per riga, si ferma al primo errore."]
         for r in pronti:
