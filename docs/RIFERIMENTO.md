@@ -4,7 +4,7 @@
 
 ## Come si legge
 
-Il template offre le proprie capacità in quattro forme, e questo documento le elenca tutte: 21 skill di sistema, che ogni progetto istanziato riceve; 109 voci di catalogo in 15 settori, che il gate propone e l'utente sceglie; 58 strumenti, che le skill e `chiudi` eseguono; e 310 fonti a monte, sorvegliate a ogni apertura di sessione. Per ogni skill e per ogni pacchetto ci sono cinque risposte: che cosa fa, come si usa, perché adottarlo, quando conviene e quando no. Il dettaglio di un pacchetto sta nel suo `README.md` sotto `.claude/templates/<nome>/`; quello di ogni fonte, con ciò che il template ne prende e la data dell'ultima verifica, in `.claude/templates/fonti-a-monte.md`.
+Il template offre le proprie capacità in quattro forme, e questo documento le elenca tutte: 21 skill di sistema, che ogni progetto istanziato riceve; 109 voci di catalogo in 15 settori, che il gate propone e l'utente sceglie; 59 strumenti, che le skill e `chiudi` eseguono; e 311 fonti a monte, sorvegliate a ogni apertura di sessione. Per ogni skill e per ogni pacchetto ci sono cinque risposte: che cosa fa, come si usa, perché adottarlo, quando conviene e quando no. Il dettaglio di un pacchetto sta nel suo `README.md` sotto `.claude/templates/<nome>/`; quello di ogni fonte, con ciò che il template ne prende e la data dell'ultima verifica, in `.claude/templates/fonti-a-monte.md`.
 
 ## Skill di sistema
 
@@ -266,6 +266,7 @@ Stanno in `.claude/templates/tools/` e in un progetto istanziato in `tools/`. La
 | `retro-segnali.py` | I segni di fatica di una sessione, letti dalla sua trascrizione, per la retrospettiva. |
 | `riferimento.py` | Genera il riferimento completo del template: ogni skill, pacchetto, strumento e fonte, con come, perché, quando e quando no. |
 | `rigenera_sicuro.py` | Scrittura dei file generati senza perdere il testo che il generatore non produce. |
+| `sanatura-storia.py` | Toglie righe note da tutta la storia di un repository, con copia, verifica, pubblicazione e ancore. |
 | `session-end-wipe.ps1` | ============================================================================ |
 | `session-end-wipe.sh` | ============================================================================ |
 | `stato-magazzino.ps1` | ============================================================================ |
@@ -324,4 +325,4 @@ Il registro lega ogni fonte a un pacchetto, a un filone o al sistema. Quelle dei
 | sistema | `apt:bubblewrap`, `apt:socat`, [AB498/code-context-provider-mcp](https://github.com/AB498/code-context-provider-mcp), [ArthurHeitmann/arctic_shift](https://github.com/ArthurHeitmann/arctic_shift), [ccusage/ccusage](https://github.com/ccusage/ccusage), [certifi/python-certifi](https://github.com/certifi/python-certifi), [craftzdog/tmux-claude-hatch](https://github.com/craftzdog/tmux-claude-hatch), [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio), [executablebooks/markdown-it-py](https://github.com/executablebooks/markdown-it-py), [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify), [greenbone/openvas-scanner](https://github.com/greenbone/openvas-scanner), [headroomlabs-ai/headroom](https://github.com/headroomlabs-ai/headroom), [JustVugg/colibri](https://github.com/JustVugg/colibri), [madmaze/pytesseract](https://github.com/madmaze/pytesseract), [mermaid-js/mermaid-cli](https://github.com/mermaid-js/mermaid-cli), [ooples/token-optimizer-mcp](https://github.com/ooples/token-optimizer-mcp), [prettier/prettier](https://github.com/prettier/prettier), [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei), [pymupdf/pymupdf4llm](https://github.com/pymupdf/pymupdf4llm), [python-openxml/python-docx](https://github.com/python-openxml/python-docx), [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) |
 | skill pipeline-app | [lint-staged/lint-staged](https://github.com/lint-staged/lint-staged) |
 | strumenti | [pytest](https://pypi.org/project/pytest) |
-| tools | [playwright](https://www.npmjs.com/package/playwright), [ruff](https://pypi.org/project/ruff) |
+| tools | [playwright](https://www.npmjs.com/package/playwright), [git-filter-repo](https://pypi.org/project/git-filter-repo), [ruff](https://pypi.org/project/ruff) |

@@ -2988,6 +2988,16 @@
       "data": "2026-11-16"
     },
     {
+      "id": "pypi:git-filter-repo",
+      "pacchetto": "tools",
+      "scheda": ".claude/templates/tools/sanatura-storia.py",
+      "ruolo": "strumenti",
+      "motivo": "Riscrittura della storia usata da sanatura-storia.py: sostituzioni nei contenuti e nei messaggi, commit-map per rimappare le ancore.",
+      "controllo": "versione",
+      "verificato": "2.47.0",
+      "data": "2026-12-04"
+    },
+    {
       "id": "pypi:graphifyy",
       "pacchetto": "catalogo",
       "scheda": ".claude/templates/PACKAGES.md",

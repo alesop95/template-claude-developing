@@ -438,6 +438,15 @@ La parte deterministica della skill `retrospettiva`: legge la trascrizione JSONL
 python .claude/templates/tools/retro-segnali.py --json _notes/retrospettiva/segnali.json
 ```
 
+## sanatura-storia.py
+
+Toglie da tutta la storia di un repository righe che i file correnti non hanno più, quando il template ha corretto un file che aveva già propagato (L-010 e L-011 di un progetto istanziato, 2026-12-03). `prepara` lavora soltanto su copie nella cartella di backup indicata: una copia mirror intatta e una seconda riscritta con git-filter-repo, con un file privato di sostituzioni nel formato di `--replace-text`, ancorate al contesto esatto della riga. Verifica zero occorrenze residue, numero di commit, rami e tag invariati e punte dei rami identiche, perché una punta che cambia vuol dire che una regola tocca contenuto legittimo; un permesso esplicito, `--consenti-punta`, serve quando deve cambiare di proposito. Salta i repository con modifiche tracciate aperte, uno stash o più alberi di lavoro, e scrive uno script di pubblicazione. `pubblica`, che lancia il proprietario, spinge con forza i soli rami e tag già presenti sul remoto se nessuno dei due lati è cambiato dalla preparazione, riallinea la cartella di lavoro, toglie gli oggetti vecchi, verifica sul remoto e rimappa con la commit-map le ancore delle schede, il commit di riferimento dell'indice e l'impronta di `verifica-ripresa` nel file di ripresa privato, che altrimenti la sessione successiva leggerebbe come storia riscritta; con `--committa-ancore` committa e spinge solo quel cambiamento. `programma-rimozione` mette nella cartella di Esecuzione automatica di Windows la rimozione delle copie al primo accesso dopo il numero di giorni dato, solo per quelle verificate, e l'avvio si toglie da sé quando non resta nulla. L'autotest richiede git-filter-repo e per questo non sta fra i controlli di `chiudi`.
+
+```powershell
+python .claude/templates/tools/sanatura-storia.py prepara --repo ../progetto --sostituzioni _notes/sostituzioni.txt --backup ../backup-storia
+python .claude/templates/tools/sanatura-storia.py --autotest
+```
+
 ## lint-strumenti.py
 
 Esegue ruff, alle regole predefinite, sugli strumenti Python del template, ed è fra i controlli di chiusura del solo template. Attua la regola della sezione 16 di `PROJECT-SYSTEM.md` sui controlli di qualità adottati da un progetto: il 2026-10-19 un progetto istanziato ha trovato con ruff riscontri in quattro copie del template, e misurati qui con le stesse regole erano 42 in 17 strumenti, corretti alla fonte. Le regole sono `E4,E7,E9,F`, scritte nello strumento e non lasciate al predefinito di ruff: sono il predefinito fino alla 0.14, cioè il minimo che un progetto adotta senza configurare niente, e il predefinito cambia con la versione. Al primo commit lo stesso albero, a zero con ruff 0.14.2, dava 1.098 riscontri con la 0.17.1, tutti di regole entrate nel predefinito dopo. Le fixture di `md-unwrap` restano fuori, perché sono materiale di confronto byte per byte. Se ruff non è installato il controllo fallisce e dice come installarlo, invece di saltarsi da solo.

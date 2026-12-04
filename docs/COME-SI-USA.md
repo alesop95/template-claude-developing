@@ -307,6 +307,7 @@ Quelli che `chiudi` e gli hook lanciano da sé non vanno ricordati: sono qui per
 | `retro-segnali.py` | I segni di fatica di una sessione, letti dalla sua trascrizione, per la retrospettiva |
 | `riferimento.py` | Genera il riferimento completo del template: ogni skill, pacchetto, strumento e fonte, con come, perché, quando e quando no |
 | `rigenera_sicuro.py` | Scrittura dei file generati senza perdere il testo che il generatore non produce |
+| `sanatura-storia.py` | Toglie righe note da tutta la storia di un repository, con copia, verifica, pubblicazione e ancore |
 | `session-end-wipe.ps1` | ============================================================================ |
 | `session-end-wipe.sh` | ============================================================================ |
 | `stato-magazzino.ps1` | ============================================================================ |
