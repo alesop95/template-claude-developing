@@ -18,7 +18,7 @@ Ne segue una regola pratica. Si comincia sempre dalla parte statica, che è anch
 
 ## Gli strumenti commerciali hanno una licenza propria
 
-REA non fornisce licenze, chiavi né diritti di attivazione per i motori di analisi che pilota. Hopper, IDA Pro con i decompilatori Hex-Rays e JEB sono prodotti commerciali e vanno ottenuti legittimamente e usati secondo le rispettive condizioni, versioni di prova comprese, che restano soggette ai limiti del fornitore su utenti, funzioni, automazione e condivisione dei risultati. Ghidra è libero ed è la via senza costo di licenza, ed è anche la sola disponibile su Windows.
+REA non fornisce licenze, chiavi né diritti di attivazione per i motori di analisi che pilota. Hopper, IDA Pro con i decompilatori Hex-Rays e JEB sono prodotti a pagamento e il template non li usa, nemmeno nelle versioni di prova: tutto ciò che il template porta è gratuito o open source. Ghidra è libero ed è la via senza costo di licenza, ed è anche la sola disponibile su Windows.
 
 Questo punto riguarda il template per una ragione concreta: automatizzare uno strumento commerciale tramite un agente può ricadere nei limiti sull'automazione che quella licenza pone, e la verifica va fatta sulla propria licenza prima di costruirci sopra un flusso di lavoro.
 
