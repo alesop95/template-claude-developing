@@ -1317,6 +1317,22 @@
     "dove": ".claude/templates/tools/chiudi-sessione.ps1 e chiudi-sessione.sh: messaggio validato prima dello stage e nei controlli, stage tolto dopo un commit rifiutato"
   },
   {
+    "progetto": "99584906c0b6",
+    "id": "L-010",
+    "commit": "f1c265a",
+    "data": "2026-12-04",
+    "dove": ".claude/templates/tools/sanatura-storia.py",
+    "parita": "nessuna: strumento a riga di comando, identico nei due client, elencato fra gli strumenti condivisi"
+  },
+  {
+    "progetto": "99584906c0b6",
+    "id": "L-011",
+    "commit": "f1c265a",
+    "data": "2026-12-04",
+    "dove": ".claude/templates/tools/sanatura-storia.py",
+    "parita": "nessuna: strumento a riga di comando, identico nei due client, elencato fra gli strumenti condivisi"
+  },
+  {
     "progetto": "ae8dd2775ccf",
     "id": "L-001",
     "commit": "",
