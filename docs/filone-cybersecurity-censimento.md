@@ -80,7 +80,7 @@ La sequenza minima per ordinare i risultati di una scansione è KEV, poi EPSS, p
 | Purple Knight | Valutazione di AD, Entra ID e Okta | Gratuito, non open source | Non applicabile | Da verificare |
 | CIS-CAT Lite | Verifica contro i CIS Benchmark | Gratuito dietro registrazione, non open source | Non applicabile | La registrazione raccoglie nome ed email |
 
-Per una macchina sola si parte da HardeningKitty in modalità di sola verifica, confrontata con le baseline del Security Compliance Toolkit, e da Sysmon con `sysmon-modular` per la telemetria. Su una macchina aziendale vale prima di tutto il paletto 4 di quel progetto: nessuna modifica a Defender, Windows Update o telemetria senza ordine esplicito, quindi l'hardening si misura prima di applicarlo e si applica una categoria alla volta.
+Per una macchina sola si parte da HardeningKitty in modalità di sola verifica, confrontata con le baseline del Security Compliance Toolkit, e da Sysmon con `sysmon-modular` per la telemetria. Su una macchina di lavoro vale prima di tutto il paletto 4 di quel progetto: nessuna modifica a Defender, Windows Update o telemetria senza ordine esplicito, quindi l'hardening si misura prima di applicarlo e si applica una categoria alla volta.
 
 ## 6. Telemetria e modalità offline di cinque scanner
 
@@ -93,3 +93,18 @@ Per una macchina sola si parte da HardeningKitty in modalità di sola verifica, 
 | OWASP ZAP | Sì, componente Call Home: componenti in uso e statistiche interne, dichiarati senza dati dei siti scansionati | `-notel`, oppure `-silent`, o le opzioni Call Home | Gli aggiornamenti passano da Call Home anche con la telemetria spenta |
 
 Per le dipendenze di un progetto si parte da OSV-Scanner offline, l'unico dei cinque la cui documentazione dichiara di non inviare dati del progetto con una procedura completa; Trivy è la seconda scelta, con telemetria spegnibile e procedura air-gap documentata.
+
+## 7. Segreti nei repository
+
+Famiglia aggiunta il 2026-12-04, dopo che in un progetto istanziato una credenziale scritta in prosa era rimasta per mesi in un repository pubblico alimentato da documenti estratti (lezione L-015 di quel progetto). Il primo strumento è installato e provato su una postazione; la loro integrazione in `chiudi` è il lavoro aperto della voce che segue la tabella.
+
+| Strumento | Che cosa fa | Licenza | Ultimo rilascio | Windows nativo | Dati che escono dalla macchina |
+|---|---|---|---|---|---|
+| gitleaks | Cerca segreti per regola e per entropia nei file, nell'intera storia git o in ciò che sta per essere committato | MIT | 8.30.1, 2026-03-21 | Sì, eseguibile unico; installato con winget | Nessuno: la riga di comando non ha account né telemetria dichiarata; l'Action di GitHub v2 chiede una licenza solo per i repository di un'organizzazione |
+| Trivy, modalità `secret` | La stessa ricerca dentro lo scanner della sezione 1 | Apache-2.0 | Vedi la sezione 1 | Sì | Vedi la sezione 6 |
+
+Misurato il 2026-12-04 sull'intera storia di trentotto repository di un proprietario: gitleaks e uno scanner scritto a mano per forma hanno trovato insiemi diversi, e nessuno dei due da solo bastava. gitleaks riconosce chiavi e token con un formato riconoscibile, compresi quelli che le espressioni scritte a mano non coprivano; non riconosce una credenziale scritta in prosa, nella forma «si accede con utente e password», che è esattamente il caso che aveva prodotto la famiglia. Ne segue la combinazione: gitleaks con le sue regole, più regole per forma sulla prosa, più un elenco locale di eccezioni accettate.
+
+La configurazione segue un ordine di precedenza letto da `gitleaks help`: `--config`, poi le variabili `GITLEAKS_CONFIG` e `GITLEAKS_CONFIG_TOML`, poi `.gitleaks.toml` nella radice del bersaglio, poi le regole predefinite. Su una postazione che ospita progetti di contesti diversi non si imposta mai una configurazione globale, né con le variabili né con un file nel profilo utente, perché farebbe leggere a un progetto le regole e le eccezioni di un altro: ogni progetto passa la propria con `--config`, scrive il rapporto con `--report-path` nel proprio livello privato e usa `--redact`, così che nessun valore trovato finisca in un'uscita o in un registro.
+
+Lavoro aperto: lo strumento di progetto che chiama gitleaks in questo modo, aggiunge le regole per forma sulla prosa e ferma `chiudi` su un riscontro o sull'assenza del programma, con il suo autotest e la riga di parità fra i due client.

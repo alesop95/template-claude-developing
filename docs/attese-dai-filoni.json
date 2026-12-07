@@ -6,5 +6,13 @@
     "documento": "docs/filone-sviluppo-google.md",
     "aperta": "2026-12-03",
     "stato": "aperta"
+  },
+  {
+    "progetto": "my-cv",
+    "filone": "Sicurezza informatica",
+    "attesa": "presidio dei segreti in chiudi: gitleaks con la configurazione del progetto, --redact e rapporto nel livello privato, più regole per forma sulla prosa ed eccezioni locali; si ferma su un riscontro o sull'assenza del programma, con autotest e riga di parità fra i due client",
+    "documento": "docs/filone-cybersecurity-censimento.md",
+    "aperta": "2026-12-04",
+    "stato": "aperta"
   }
 ]

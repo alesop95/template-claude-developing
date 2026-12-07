@@ -1321,7 +1321,7 @@
     "id": "L-010",
     "commit": "f1c265a",
     "data": "2026-12-04",
-    "dove": ".claude/templates/tools/sanatura-storia.py",
+    "dove": ".claude/templates/tools/riscrittura-storia.py",
     "parita": "nessuna: strumento a riga di comando, identico nei due client, elencato fra gli strumenti condivisi"
   },
   {
@@ -1329,7 +1329,7 @@
     "id": "L-011",
     "commit": "f1c265a",
     "data": "2026-12-04",
-    "dove": ".claude/templates/tools/sanatura-storia.py",
+    "dove": ".claude/templates/tools/riscrittura-storia.py",
     "parita": "nessuna: strumento a riga di comando, identico nei due client, elencato fra gli strumenti condivisi"
   },
   {

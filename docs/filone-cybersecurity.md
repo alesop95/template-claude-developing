@@ -1,6 +1,6 @@
 # Filone: strumenti e percorso per l'assessment di sicurezza
 
-> Aperto il 2026-10-16 su richiesta del proprietario, per la valutazione di sicurezza dei propri sistemi con strumenti open source e per scopi etici. Stato: censite sei famiglie di strumenti, percorso di studio ricostruito, due raccolte lette, nessuno strumento di assessment provato; per la funzione *Govern* il pacchetto `grc-skills`, catalogato il 2026-10-27. Tabelle per famiglia in `docs/filone-cybersecurity-censimento.md`; indice dei filoni in `docs/FILONI.md`.
+> Aperto il 2026-10-16 su richiesta del proprietario, per la valutazione di sicurezza dei propri sistemi con strumenti open source e per scopi etici. Stato: censite sette famiglie di strumenti, percorso di studio ricostruito, due raccolte lette, nessuno strumento di assessment provato; gitleaks, per i segreti nei repository, installato e provato il 2026-12-04; per la funzione *Govern* il pacchetto `grc-skills`, catalogato il 2026-10-27. Tabelle per famiglia in `docs/filone-cybersecurity-censimento.md`; indice dei filoni in `docs/FILONI.md`.
 
 ## Il mandato e il suo perimetro
 
