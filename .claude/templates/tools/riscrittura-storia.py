@@ -444,7 +444,10 @@ def rimappa_impronta(repo, nuovo):
 
 def rimappa_ancore(repo, mappa_file):
     nuovo = carica_mappa(mappa_file)
-    candidati = sorted((Path(repo) / ".claude" / "context").glob("*.md"))
+    # rglob e non glob: le schede vivono anche in sottocartelle come context/diagrams/, e con
+    # glob('*.md') restavano ancorate alla storia vecchia mentre il commit delle ancore si
+    # dichiarava completo (L-093 di un progetto istanziato, 2026-12-09).
+    candidati = sorted((Path(repo) / ".claude" / "context").rglob("*.md"))
     candidati.append(Path(repo) / ".claude" / "memory" / "index.md")
     cambiati, irrisolti = [], []
     for f in (c for c in candidati if c.is_file()):
@@ -640,6 +643,8 @@ def autotest():
         ctx = repo / ".claude" / "context"
         ctx.mkdir(parents=True)
         (ctx / "S.md").write_bytes(("---\r\nlast-verified-commit: %s\r\n---\r\ntesto\r\n" % primo[:7]).encode())
+        (ctx / "diagrams").mkdir()
+        (ctx / "diagrams" / "D.md").write_bytes(("---\nlast-verified-commit: %s\n---\ntesto\n" % primo[:7]).encode())
         (repo / "a.txt").write_text("progetto: anonimo\nlegittimo: segreto\n", encoding="utf-8")
         git(repo, "add", "-A")
         git(repo, "commit", "-q", "-m", "secondo")
@@ -666,6 +671,8 @@ def autotest():
         nuovo_primo = git(repo, "rev-list", "--max-parents=0", "HEAD")
         testo = (ctx / "S.md").read_bytes()
         assert ("last-verified-commit: %s\r\n" % nuovo_primo[:7]).encode() in testo, testo
+        sotto = (ctx / "diagrams" / "D.md").read_bytes()
+        assert ("last-verified-commit: %s\n" % nuovo_primo[:7]).encode() in sotto, sotto
         assert git(repo, "log", "-1", "--format=%s") == MESSAGGIO_ANCORE
         ripresa = (repo / "_notes" / "RESUME-PROMPT.md").read_text(encoding="utf-8")
         assert ("commit: %s" % git(repo, "rev-parse", "HEAD~1")) in ripresa, ripresa

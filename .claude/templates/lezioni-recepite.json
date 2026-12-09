@@ -1247,6 +1247,30 @@
     "parita": "skill"
   },
   {
+    "progetto": "9546cca6109b",
+    "id": "L-093",
+    "commit": "",
+    "data": "2026-12-09",
+    "dove": ".claude/templates/tools/riscrittura-storia.py: rimappa_ancore con rglob, prova con una scheda in context/diagrams/",
+    "parita": "nessuna: strumento di riga di comando, identico per Claude Code e Codex"
+  },
+  {
+    "progetto": "9546cca6109b",
+    "id": "L-095",
+    "commit": "",
+    "data": "2026-12-09",
+    "dove": ".claude/skills/prove-che-misurano/RIFERIMENTO.md: sezione sulla prova che fallisce in modo plausibile",
+    "parita": "nessuna: norma letta identica da Claude Code e Codex attraverso la skill"
+  },
+  {
+    "progetto": "9546cca6109b",
+    "id": "L-096",
+    "commit": "",
+    "data": "2026-12-09",
+    "dove": ".claude/templates/tools/stato-template.py: marcatore ref-assente nella riga RIMOSSO, conflitti come elenco; prova in tests/test_session_alignment.py",
+    "parita": "nessuna: il generatore è comune ai due client"
+  },
+  {
     "progetto": "9781581909d7",
     "id": "L-001",
     "commit": "",
