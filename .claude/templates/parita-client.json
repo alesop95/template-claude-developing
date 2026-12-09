@@ -373,6 +373,7 @@
     ".claude/templates/tools/stato-vulnerabilita.py",
     ".claude/templates/tools/test-agenti-terminale.py",
     ".claude/templates/tools/test-documenti-personali.py",
+    ".claude/templates/tools/presidio-segreti.py",
     ".claude/templates/tools/test-identita-personali.py",
     ".claude/templates/tools/test_stato_vulnerabilita.py",
     ".claude/templates/tools/trasporto-ssh.ps1",

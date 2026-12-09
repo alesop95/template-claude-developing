@@ -58,6 +58,17 @@
       "data": "2026-10-21"
     },
     {
+      "id": "brew:gitleaks",
+      "pacchetto": "tools",
+      "scheda": ".claude/templates/tools/presidio-segreti.py",
+      "ruolo": "strumenti",
+      "motivo": "gitleaks per presidio-segreti.py su macOS",
+      "controllo": "versione",
+      "verificato": "8.30.1",
+      "licenza": "MIT",
+      "data": "2026-12-09"
+    },
+    {
       "id": "brew:jq",
       "pacchetto": "agent-catalog",
       "scheda": ".claude/templates/agent-catalog/tools/check-agent-sources.sh",
@@ -3449,6 +3460,16 @@
       "scadenza": 180,
       "verificato": "2026-11-12",
       "data": "2026-11-12"
+    },
+    {
+      "id": "winget:Gitleaks.Gitleaks",
+      "pacchetto": "tools",
+      "scheda": ".claude/templates/tools/presidio-segreti.py",
+      "ruolo": "strumenti",
+      "motivo": "gitleaks per presidio-segreti.py: regole dei segreti per formato, in chiudi",
+      "controllo": "manuale",
+      "verificato": "2026-12-09",
+      "data": "2026-12-09"
     },
     {
       "id": "winget:Nimbalyst.Nimbalyst",

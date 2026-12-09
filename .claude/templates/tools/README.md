@@ -155,6 +155,24 @@ python .claude/templates/tools/test-identita-personali.py --impronta "testo"
 python .claude/templates/tools/test-identita-personali.py --autotest
 ```
 
+## presidio-segreti.py
+
+Ferma un commit che porta un segreto, con due riconoscitori insieme. Il 2026-12-04, sull'intera storia di trentotto repository, gitleaks e uno scanner scritto a mano per forma hanno trovato insiemi diversi: gitleaks riconosce chiavi e token dal formato, ma non una credenziale scritta in prosa, nella forma «si accede con utente e password», che era il caso da cui il filone sicurezza era partito. Il dettaglio sta in `docs/filone-cybersecurity-censimento.md`, famiglia dei segreti nei repository.
+
+Con `--stage` legge i file in stage: `chiudi` lo lancia fra lo stage e il commit e, su un riscontro, toglie lo stage e si ferma; il passo `.githooks/pre-commit.d/segreti`, modello in `.claude/templates/readme-sync/githooks/pre-commit.d/`, fa lo stesso nei commit manuali. Con `--storia` legge tutta la storia raggiungibile, a richiesta. Esce con 1 su un riscontro e con 2 se gitleaks manca, e anche il 2 ferma il commit: un presidio che salta quando il programma non c'è promette una protezione che non dà. `chiudi -SoloControlli` lo dice prima, con `--programma`.
+
+gitleaks gira con la sola configurazione del progetto, `.gitleaks.toml` nella radice se esiste: le variabili `GITLEAKS_CONFIG` e `GITLEAKS_CONFIG_TOML` si tolgono dall'ambiente, perché su una postazione con progetti di contesti diversi farebbero leggere a un progetto le regole di un altro. Gira con `--redact`, scrive il rapporto in `_notes/sicurezza/` e l'uscita riporta regola, file, riga e impronta, mai il valore. Le regole per forma sono tre: l'assegnazione (`password: ...`, `token = ...`, «la password è ...»), la coppia in prosa di utente e password, e l'indirizzo con le credenziali dentro. Un valore conta solo se ha una cifra, un simbolo o maiuscole e minuscole insieme, quindi una parola di prosa non scatta, e un nome di variabile senza apici, come `readPassword` o `E2E_PASSWORD`, nemmeno: misurato il 2026-12-09 sulla storia di un progetto applicativo, i nomi di variabile erano la metà dei riscontri.
+
+Le eccezioni accertate stanno nel livello privato del progetto: `_notes/sicurezza/gitleaksignore` per gitleaks, nel suo formato, e `_notes/sicurezza/segreti-eccezioni.txt` per le regole per forma, un'impronta per riga. L'impronta è lo sha256 di regola e valore, quindi non rivela il valore e resta valida se la riga si sposta; `--impronta REGOLA VALORE` stampa la riga da aggiungere. L'`--autotest` crea un repository di prova con un token e due credenziali composti a runtime, e verifica i riscontri, i segnaposto e i nomi di variabile ignorati, le eccezioni, il programma assente, la lettura della storia e un rapporto senza valori.
+
+```
+python .claude/templates/tools/presidio-segreti.py --stage
+python .claude/templates/tools/presidio-segreti.py --storia
+python .claude/templates/tools/presidio-segreti.py --programma
+python .claude/templates/tools/presidio-segreti.py --impronta assegnazione "valore"
+python .claude/templates/tools/presidio-segreti.py --autotest
+```
+
 ## verifica-ripresa.py
 
 Dice, alla riapertura di una sessione, se fra l'ultima e questa si e perso qualcosa. Confronta l'impronta registrata a fine sessione, cioè il commit e la forma dell'albero di lavoro in quel momento, con lo stato reale, e riporta i commit comparsi dopo l'ultima registrazione, i file rimasti a meta, i documenti di memoria che dichiarano un commit più vecchio di HEAD e le schede ancorate a un commit che non esiste.

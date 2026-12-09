@@ -14,14 +14,14 @@ Le fonti stanno qui per ruolo, cioè per ciò che il template ne fa, e la colonn
 |---|---|---|---|---|
 | Skill, agenti, comandi e plugin | 25 | 14 | 11 | 0 |
 | Server MCP | 22 | 17 | 5 | 0 |
-| Strumenti, programmi e servizi | 78 | 72 | 3 | 3 |
+| Strumenti, programmi e servizi | 80 | 73 | 3 | 4 |
 | Librerie | 29 | 21 | 8 | 0 |
 | Fonti di norme e guide | 11 | 4 | 5 | 2 |
 | Cataloghi e indici | 9 | 1 | 7 | 1 |
 | Ispirazioni e crediti | 7 | 7 | 0 | 0 |
 | Candidati e alternative | 134 | 80 | 37 | 17 |
 | Fonti di scouting | 2 | 2 | 0 | 0 |
-| Totale | 317 | | | |
+| Totale | 319 | | | |
 
 ## Skill, agenti, comandi e plugin
 
@@ -95,6 +95,7 @@ Programmi a riga di comando, applicazioni, contenitori e servizi da installare s
 | `apt:jq` | Programma a riga di comando richiesto da check-agent-sources.sh del pacchetto agent-catalog; lo script segnala come installarlo con apt o brew. | agent-catalog | `.claude/templates/agent-catalog/tools/check-agent-sources.sh` | release via `github:jqlang/jq` | jq-1.8.2, 2026-10-21 |
 | `apt:socat` | Dipendenza del sandbox di Claude Code su Linux e WSL2, da installare con apt prima di attivarlo; citata nella regola security-permissions | sistema | `.claude/rules/security-permissions.md` | manuale, ogni 180 giorni | 2026-10-21, 2026-10-21 |
 | `apt:veeam-nosnap` | Pacchetto dell'agente Veeam per Linux senza modulo del kernel; veeam-linux lo installa dove i volumi sono LVM o si usa il livello di file. | veeam-linux | `.claude/templates/veeam-linux/GUIDA.md` | manuale, ogni 180 giorni | 2026-10-21, 2026-10-21 |
+| [brew:gitleaks](https://formulae.brew.sh/formula/gitleaks) | gitleaks per presidio-segreti.py su macOS | tools | `.claude/templates/tools/presidio-segreti.py` | versione | 8.30.1, 2026-12-09 |
 | [brew:jq](https://formulae.brew.sh/formula/jq) | Programma a riga di comando richiesto da check-agent-sources.sh del pacchetto agent-catalog per leggere i file JSON delle fonti. | agent-catalog | `.claude/templates/agent-catalog/tools/check-agent-sources.sh` | versione | 1.8.2, 2026-10-21 |
 | [crates:arxiv-cli](https://crates.io/crates/arxiv-cli) | Strumento leggero per scaricare paper arXiv, descritto nel documento di riferimento di academic-researcher e citato nel README del pacchetto. | academic-researcher | `.claude/templates/academic-researcher/references/claude-ricercatore-universitario-completo.md` | versione | 1.0.0, 2026-10-21 |
 | [docker:lfoppiano/grobid](https://hub.docker.com/r/lfoppiano/grobid) | Immagine Docker di GROBID per il parsing dei PDF scientifici, fissata alla 0.8.0 dalla skill deep-paper-reading di academic-researcher. | academic-researcher | `.claude/templates/academic-researcher/references/claude-ricercatore-universitario-completo.md` | versione | 0.9.1-full, 2026-10-21 |
@@ -166,6 +167,7 @@ Programmi a riga di comando, applicazioni, contenitori e servizi da installare s
 | [pypi:graphifyy](https://pypi.org/project/graphifyy/) | Pacchetto PyPI con cui si installa graphify (uv tool install graphifyy), consigliato dal catalogo. | catalogo | `.claude/templates/PACKAGES.md` | versione | 0.9.111, 2026-11-16 |
 | [pypi:headroom-ai](https://pypi.org/project/headroom-ai/) | Proxy locale di compressione del contesto elencato dal catalogo come strumento esterno, installato con pip. | catalogo | `.claude/templates/PACKAGES.md` | versione | 0.44.0, 2026-11-16 |
 | [pypi:ruff](https://pypi.org/project/ruff/) | Linter Python usato da lint-strumenti.py sugli strumenti del template, con le regole E4, E7, E9 e F fissate. | tools | `.claude/templates/tools/lint-strumenti.py` | versione | 0.17.5, 2026-11-16 |
+| `winget:Gitleaks.Gitleaks` | gitleaks per presidio-segreti.py: regole dei segreti per formato, in chiudi | tools | `.claude/templates/tools/presidio-segreti.py` | manuale, ogni 90 giorni | 2026-12-09, 2026-12-09 |
 | `winget:Nimbalyst.Nimbalyst` | Applicazione desktop Nimbalyst installata con winget per il pacchetto nimbalyst. | nimbalyst | `.claude/templates/nimbalyst/README.md` | release via `github:nimbalyst/nimbalyst` | v0.83.0, 2026-11-16 |
 | `winget:rtk-ai.rtk` | Installazione di rtk su Windows nativo indicata dalla riga di catalogo; segue le release del repository rtk-ai/rtk. | catalogo | `.claude/templates/PACKAGES.md` | release via `github:rtk-ai/rtk` | v1.2.0, 2026-11-09 |
 
