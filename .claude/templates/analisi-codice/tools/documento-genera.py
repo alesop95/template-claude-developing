@@ -67,6 +67,17 @@ DICHIARAZIONE_TEMA = next((p for p in (Path.cwd() / "_notes" / ".tema.txt", PROG
                            if p.exists()), PROGETTO / "_notes" / ".tema.txt")
 
 
+def tema_comune():
+    """Senza _notes/.tema.txt vale la regola comune del template: stile del progetto, identità
+    git (posta aziendale o personale), predefinito della macchina. Vive in templates/tools."""
+    for cartella in (Path(__file__).resolve().parents[2] / "tools", PROGETTO / ".claude" / "templates" / "tools"):
+        if (cartella / "tema_progetto.py").exists():
+            sys.path.insert(0, str(cartella))
+            from tema_progetto import tema_del_progetto
+            return tema_del_progetto()[0]
+    return None
+
+
 def tema_dichiarato(dichiarazione=DICHIARAZIONE_TEMA):
     """Il percorso del tema, dal file che lo dichiara. None se non è dichiarato."""
     try:
@@ -661,7 +672,7 @@ def main(argv=None):
         print("documento-genera: contenuto illeggibile: %s" % errore)
         return 2
 
-    tema = Path(argomenti.tema) if argomenti.tema else tema_dichiarato()
+    tema = Path(argomenti.tema) if argomenti.tema else (tema_dichiarato() or tema_comune())
     if tema and not Path(tema).is_dir():
         print("documento-genera: tema dichiarato ma non raggiungibile: %s" % tema)
         return 2

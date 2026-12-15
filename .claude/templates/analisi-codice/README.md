@@ -48,3 +48,7 @@ Le pagine si generano con il design system che il progetto dichiara in `_notes/.
 La ricerca è testuale con confini di parola sulle estensioni `.py`, `.xml`, `.csv`, `.js` e sulle traduzioni `it.po`, quindi non trova una chiamata costruita a runtime e non risolve l'ereditarietà dei modelli. La classificazione di tipo, livello ed effetto conosce gli oggetti di Odoo; su un altro stack le occorrenze restano classificate come uso in codice, definizione o dato, mentre link, contesto e commit valgono uguali. I sorgenti si leggono da GitHub. Su Windows un repository con nomi di file non ammessi si estrae da `git archive` saltando quei file, e lo strumento lo dichiara nell'uscita.
 
 [^1]: *ORM*, Object-Relational Mapping: lo strato che traduce le scritture sui campi in istruzioni SQL.
+
+## Il tema delle pagine
+
+Senza `--tema` e senza `_notes/.tema.txt` il generatore chiede il tema a `templates/tools/tema_progetto.py`, la stessa regola di `documento-stampa`: stile dichiarato dal progetto, poi il dominio della posta dell'identità git (aziendale o personale), poi il predefinito della macchina.
