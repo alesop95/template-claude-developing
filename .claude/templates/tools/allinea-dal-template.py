@@ -843,30 +843,6 @@ def main():
         for src in sorted(x for x in testa if x.startswith(base_passi)):
             valuta(".githooks/pre-commit.d/" + src[len(base_passi):], src, blob.get(src, set()))
 
-    # 6. file risolti a mano, su richiesta esplicita
-    if a.risolto:
-        oggi = __import__("datetime").date.today().isoformat()
-        for p in a.risolto:
-            p = p.replace("\\", "/").lstrip("./") if not p.startswith(".claude") else p.replace("\\", "/")
-            voce = next((e for e in esiti if e["file"] == p and e.get("template") in testa), None)
-            f = prj / p
-            if voce is None or not f.is_file():
-                print(f"errore: --risolto {p}: non e un file del perimetro con un corrispondente nel template", file=sys.stderr)
-                sys.exit(2)
-            if any(r.startswith(MARCATORI[0]) or r.startswith(MARCATORI[3]) for r in f.read_text(encoding="utf-8", errors="replace").splitlines()):
-                print(f"errore: --risolto {p}: il file contiene ancora marcatori di conflitto", file=sys.stderr)
-                sys.exit(2)
-            RISOLTI[p] = {"testa": testa[voce["template"]], "il": oggi,
-                          "locale_sha256_lf": firma_risoluzione(f.read_bytes())}
-            voce["esito"], voce["nota"] = "RISOLTO", f"risolto a mano il {oggi}; contenuto firmato e incluso nel perimetro"
-            voce["_dati"] = f.read_bytes()
-            voce.pop("_dati_conflitto", None)
-        f_risolti.parent.mkdir(parents=True, exist_ok=True)
-        f_risolti.write_text(json.dumps(dict(sorted(RISOLTI.items())), ensure_ascii=False, indent=2) + "\n",
-                             encoding="utf-8", newline="\n")
-        esiti.append({"file": FILE_RISOLTI, "esito": "VECCHIO", "_dati": f_risolti.read_bytes(),
-                      "nota": "registro e contenuti fusi appartengono allo stesso perimetro"})
-
     # Le scelte del gate hanno un contratto di istanza: una copia nel magazzino
     # non sostituisce i file che il progetto ha deciso di usare.
     helper_pac = Path(__file__).with_name("verifica-pacchetti.py")
@@ -894,6 +870,32 @@ def main():
     ponte_codex = ".claude/templates/AGENTS.md"
     if ponte_codex in testa:
         valuta("AGENTS.md", ponte_codex, blob.get(ponte_codex, set()))
+
+    # Prima le istanze dei pacchetti, poi le risoluzioni: anche i loro file devono
+    # essere nel perimetro quando --risolto cerca il corrispondente nel template.
+    # 6. file risolti a mano, su richiesta esplicita
+    if a.risolto:
+        oggi = __import__("datetime").date.today().isoformat()
+        for p in a.risolto:
+            p = p.replace("\\", "/").lstrip("./") if not p.startswith(".claude") else p.replace("\\", "/")
+            voce = next((e for e in esiti if e["file"] == p and e.get("template") in testa), None)
+            f = prj / p
+            if voce is None or not f.is_file():
+                print(f"errore: --risolto {p}: non e un file del perimetro con un corrispondente nel template", file=sys.stderr)
+                sys.exit(2)
+            if any(r.startswith(MARCATORI[0]) or r.startswith(MARCATORI[3]) for r in f.read_text(encoding="utf-8", errors="replace").splitlines()):
+                print(f"errore: --risolto {p}: il file contiene ancora marcatori di conflitto", file=sys.stderr)
+                sys.exit(2)
+            RISOLTI[p] = {"testa": testa[voce["template"]], "il": oggi,
+                          "locale_sha256_lf": firma_risoluzione(f.read_bytes())}
+            voce["esito"], voce["nota"] = "RISOLTO", f"risolto a mano il {oggi}; contenuto firmato e incluso nel perimetro"
+            voce["_dati"] = f.read_bytes()
+            voce.pop("_dati_conflitto", None)
+        f_risolti.parent.mkdir(parents=True, exist_ok=True)
+        f_risolti.write_text(json.dumps(dict(sorted(RISOLTI.items())), ensure_ascii=False, indent=2) + "\n",
+                             encoding="utf-8", newline="\n")
+        esiti.append({"file": FILE_RISOLTI, "esito": "VECCHIO", "_dati": f_risolti.read_bytes(),
+                      "nota": "registro e contenuti fusi appartengono allo stesso perimetro"})
 
     # 7. righe di innesco nel CLAUDE.md, fuori dal perimetro dei file e quindi solo su richiesta
     if a.innesco:
@@ -1027,7 +1029,7 @@ def main():
             n = f" [{e['conflitti']} conflitti]" if e.get("conflitti") else ""
             print(f"{k:9} {e['file']}{extra}{n}{nota}")
     print("\n" + "  ".join(f"{k}={v}" for k, v in conta.items()))
-    print("applicato" if a.applica else "prova a vuoto: niente scritto (usa --applica)")
+    print("applicato" if a.applica else "risoluzioni registrate; propagazione in prova a vuoto" if a.risolto else "prova a vuoto: niente scritto (usa --applica)")
     if a.json:
         a.json.write_text(json.dumps([{k: v for k, v in e.items() if not k.startswith("_")} for e in esiti],
                                      ensure_ascii=False, indent=2), encoding="utf-8")

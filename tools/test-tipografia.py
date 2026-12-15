@@ -119,7 +119,7 @@ def prova_strumento(nome):
 
     # Il file di prova sta dentro il repository perché gli strumenti calcolano un percorso
     # relativo alla radice, e su Windows un percorso su un altro volume non è relativizzabile.
-    cartella = os.path.join(ROOT, "_notes", "tmp")
+    cartella = tempfile.gettempdir()
     os.makedirs(cartella, exist_ok=True)
     handle, percorso = tempfile.mkstemp(suffix=".tex", dir=cartella)
     with os.fdopen(handle, "wb") as f:
@@ -160,7 +160,7 @@ def prova_front_matter(nome):
         "La " + _INTEGRITA + " e la " + _QUALITA + APO + " contano.",
         "",
     ))
-    cartella = os.path.join(ROOT, "_notes", "tmp")
+    cartella = tempfile.gettempdir()
     os.makedirs(cartella, exist_ok=True)
     handle, percorso = tempfile.mkstemp(suffix=".md", dir=cartella)
     with os.fdopen(handle, "wb") as f:
@@ -195,7 +195,7 @@ def prova_residuo_apostrofo():
     residuo = "Serve perch" + E_ACUTA + AP + " conta, ed è gi" + A_GRAVE + AP + " scritto."
     atteso = "perch" + E_ACUTA
     falliti = 0
-    cartella = os.path.join(ROOT, "_notes", "tmp")
+    cartella = tempfile.gettempdir()
     os.makedirs(cartella, exist_ok=True)
 
     def gira(nome, contenuto):
@@ -252,7 +252,7 @@ def prova_composte_apostrofo():
     con_apostrofo = "Qui c" + AP + "e" + AP + " un problema e dov" + AP + "e" + AP + " finito."
     atteso = "c" + AP + E_GRAVE
     falliti = 0
-    cartella = os.path.join(ROOT, "_notes", "tmp")
+    cartella = tempfile.gettempdir()
     os.makedirs(cartella, exist_ok=True)
 
     def gira(nome, contenuto):
@@ -354,7 +354,7 @@ def prova_guardia_modelli():
     CONTENUTO = ("Perch" + "e" + AP + " la citta " + EM + " e" + AP + " cosi." + NL)
     falliti = 0
     # La prova per directory attraversa anche il filtro di visibilità Git.
-    base = tempfile.mkdtemp(prefix="prova-guardia-modelli-", dir=ROOT)
+    base = tempfile.mkdtemp(prefix="prova-guardia-modelli-")
     sotto = os.path.join(base, ".claude", "templates")
     fuori = os.path.join(base, "docs")
 
@@ -363,6 +363,12 @@ def prova_guardia_modelli():
             shutil.rmtree(base)
         os.makedirs(sotto)
         os.makedirs(fuori)
+        strumenti = os.path.join(base, "tools")
+        os.makedirs(strumenti)
+        for nome in ("fix-accents.py", "fix-missing-accents.py", "fix-dashes.py", "dashes-exclude.txt"):
+            shutil.copyfile(os.path.join(ROOT, "tools", nome), os.path.join(strumenti, nome))
+        # Un repository vero mantiene il filtro Git, senza lasciare fixture nel progetto.
+        subprocess.run(["git", "init", "-q"], cwd=base, capture_output=True, check=True)
         for cartella in (sotto, fuori):
             with open(os.path.join(cartella, "prova.md"), "wb") as f:
                 f.write(CONTENUTO.encode("utf-8"))
@@ -373,11 +379,11 @@ def prova_guardia_modelli():
 
     try:
         for nome in ("fix-accents.py", "fix-missing-accents.py", "fix-dashes.py"):
-            strumento = os.path.join(ROOT, "tools", nome)
+            strumento = os.path.join(base, "tools", nome)
 
             prepara()
             subprocess.run([sys.executable, strumento, base],
-                           capture_output=True, cwd=ROOT)
+                           capture_output=True, cwd=base, check=True)
             if leggi(sotto) != CONTENUTO:
                 print("  FALLITA  guardia modelli        %s ha riscritto sotto "
                       ".claude/templates/" % nome)
@@ -389,7 +395,7 @@ def prova_guardia_modelli():
 
             prepara()
             subprocess.run([sys.executable, strumento, "--includi-modelli", base],
-                           capture_output=True, cwd=ROOT)
+                           capture_output=True, cwd=base, check=True)
             if leggi(sotto) == CONTENUTO:
                 print("  FALLITA  guardia modelli        %s non scrive sotto i modelli "
                       "nemmeno con --includi-modelli" % nome)
@@ -436,7 +442,7 @@ def prova_stringhe_python():
     )) + NL
 
     falliti = 0
-    cartella = os.path.join(ROOT, "_notes", "tmp")
+    cartella = tempfile.gettempdir()
     os.makedirs(cartella, exist_ok=True)
     handle, percorso = tempfile.mkstemp(suffix=".py", dir=cartella)
     with os.fdopen(handle, "wb") as f:
@@ -470,7 +476,7 @@ def prova_forma_decomposta():
     COMBINANTE_ACUTO = chr(0x0301)
     prima = "Serve perche" + COMBINANTE_ACUTO + " conta." + NL
     falliti = 0
-    cartella = os.path.join(ROOT, "_notes", "tmp")
+    cartella = tempfile.gettempdir()
     os.makedirs(cartella, exist_ok=True)
     handle, percorso = tempfile.mkstemp(suffix=".md", dir=cartella)
     with os.fdopen(handle, "wb") as f:
@@ -503,7 +509,7 @@ def main():
 
     # La prosa deve essere stata corretta dalla catena dei tre, non da uno solo: si
     # verifica applicandoli in sequenza al medesimo file.
-    cartella = os.path.join(ROOT, "_notes", "tmp")
+    cartella = tempfile.gettempdir()
     os.makedirs(cartella, exist_ok=True)
     handle, percorso = tempfile.mkstemp(suffix=".tex", dir=cartella)
     with os.fdopen(handle, "wb") as f:

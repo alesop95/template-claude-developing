@@ -125,3 +125,26 @@ def test_adoption_contract_cannot_write_outside_runtime(tmp_path, destination):
     recipe["ricette"]["anonymization"]["file"][0]["destinazione"] = destination
     with pytest.raises(ValueError):
         packages.piano(project, recipe, {item["origine"] for item in recipe["ricette"]["anonymization"]["file"]})
+
+
+@pytest.mark.parametrize("target", [".claude/rules/anonymization.md", ".claude/norme/anonymization.md"])
+def test_risoluzioni_dei_pacchetti_firmano_il_contenuto_e_scadono_se_cambia(tmp_path, target):
+    import hashlib
+
+    template, project, _ = setup(tmp_path, adopted=True)
+    align(template, project, tmp_path / "installazione.json", apply=True)
+    local = project / target
+    local.write_text("# Adattamento locale verificato\n", encoding="utf-8")
+    result = run(sys.executable, str(TOOLS / "allinea-dal-template.py"),
+                 "--template", str(template), "--progetto", str(project), "--risolto", target)
+    assert result.returncode == 0, result.stdout + result.stderr
+    entry = json.loads((project / ".claude/allineamento-risolti.json").read_text(encoding="utf-8"))[target]
+    assert entry["locale_sha256_lf"] == hashlib.sha256(local.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    report = align(template, project, tmp_path / "stabile.json")
+    assert any(v["file"] == target and v["esito"] == "ADATTATO" for v in report)
+    local.write_text("# Nuovo contenuto estraneo alla firma precedente\n", encoding="utf-8")
+    changed = run(sys.executable, str(TOOLS / "allinea-dal-template.py"),
+                  "--template", str(template), "--progetto", str(project), "--json", str(tmp_path / "cambiato.json"))
+    assert changed.returncode == 1, changed.stdout + changed.stderr
+    assert any(v["file"] == target and v["esito"] == "CONFLITTO"
+               for v in json.loads((tmp_path / "cambiato.json").read_text(encoding="utf-8")))
