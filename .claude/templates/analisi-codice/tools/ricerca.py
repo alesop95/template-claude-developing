@@ -23,6 +23,15 @@ copiato nel progetto o lanciato dal template.
     python tools/ricerca.py genera <nome>          controlli, pagine, indice, Desktop
     python tools/ricerca.py genera --tutte
     python tools/ricerca.py controlla <nome>       solo i controlli
+    python tools/ricerca.py deriva <nome>          le righe citate sono ancora quelle del codice?
+    python tools/ricerca.py deriva --tutte --repo . --verso albero
+    python tools/ricerca.py autotest
+
+`deriva` (dal 15/12/2026, C-345 di un progetto istanziato) confronta le righe citate da ogni link
+con le stesse righe in un'altra versione del codice: per difetto il commit del manifesto nel clone,
+con `--repo` e `--verso` un altro repository e un'altra revisione, dove `albero` vuol dire i file
+come stanno sul disco. Ogni intervallo risulta uguale, spostato o cambiato; esce con 1 se uno e'
+cambiato o sparito, perche' allora l'analisi descrive un codice che non c'e' piu'.
 """
 from __future__ import annotations
 
@@ -105,14 +114,22 @@ def py(strumento, *argomenti):
 
 
 def prosa_su_una_riga(percorso):
-    """Righe di prosa spezzate: due righe consecutive non vuote fuori dalle strutture del generatore."""
+    """Righe di prosa spezzate: due righe consecutive non vuote fuori dalle strutture del generatore.
+
+    Un blocco recintato, cioe' un diagramma Mermaid dal 15/12/2026, e' codice e non prosa."""
     righe = percorso.read_text(encoding="utf-8").splitlines()
-    errori, dentro, i = [], False, 0
+    errori, dentro, recinto, i = [], False, False, 0
     if righe and righe[0] == "---":
         i = righe.index("---", 1) + 1
     precedente = ""
     for n in range(i, len(righe)):
         r = righe[n].strip()
+        if r.startswith("```"):
+            recinto = not recinto
+            precedente = ""
+            continue
+        if recinto:
+            continue
         if r.startswith(":::"):
             dentro = r != ":::" or not dentro
             if r == ":::":
@@ -136,12 +153,17 @@ def link_rotti(percorso):
     quella che il lettore vede."""
     sorgenti = json.loads((PROGETTO / "sorgenti" / "manifest.json").read_text(encoding="utf-8"))["sorgenti"]
     per_repo = {i["repo"].lower(): (n, i) for n, i in sorgenti.items() if i.get("accessibile")}
+    # L-130: un link a un sorgente che il manifesto dichiara non accessibile non si salta in silenzio,
+    # perche' allora nessun link di quel repository verrebbe verificato e il controllo direbbe verde.
+    chiusi = {i["repo"].lower() for i in sorgenti.values() if not i.get("accessibile")}
     testo = percorso.read_text(encoding="utf-8")
     errori = []
-    for repo, sha, file, da, a in re.findall(
-            r"https://github\.com/([\w.-]+/[\w.-]+)/blob/([0-9a-f]{7,40})/([^#)\s]+)(?:#L(\d+)(?:-L(\d+))?)?", testo):
+    non_verificati = {}
+    for repo, sha, file, da, a in re.findall(LINK_BLOB, testo):
         voce = per_repo.get(repo.lower())
         if not voce:
+            if repo.lower() in chiusi:
+                non_verificati[repo] = non_verificati.get(repo, 0) + 1
             continue
         nome, info = voce
         if not info["commit"].startswith(sha):
@@ -158,12 +180,124 @@ def link_rotti(percorso):
     for repo, sha in re.findall(r"https://github\.com/([\w.-]+/[\w.-]+)/commit/([0-9a-f]{7,40})", testo):
         voce = per_repo.get(repo.lower())
         if not voce:
+            if repo.lower() in chiusi:
+                non_verificati[repo] = non_verificati.get(repo, 0) + 1
             continue
         r = subprocess.run(["git", "-C", str(PROGETTO / "sorgenti" / voce[0]), "cat-file", "-e", f"{sha}^{{commit}}"],
                            capture_output=True)
         if r.returncode:
             errori.append(f"{percorso.name}: commit {sha[:8]} assente in {repo}")
+    for repo, n in non_verificati.items():
+        errori.append(f"{percorso.name}: {n} link a {repo} non verificabili, il manifesto dice il sorgente "
+                      f"non accessibile; si aggiorna con sorgenti.py")
     return errori
+
+
+LINK_BLOB = r"https://github\.com/([\w.-]+/[\w.-]+)/blob/([0-9a-f]{7,40})/([^#)\s]+)(?:#L(\d+)(?:-L(\d+))?)?"
+
+
+def _righe(cartella, revisione, file):
+    """Le righe di un file a una revisione, o sul disco se la revisione e' `albero`. None se manca."""
+    if revisione == "albero":
+        f = Path(cartella) / file
+        return f.read_text(encoding="utf-8", errors="replace").splitlines() if f.is_file() else None
+    r = subprocess.run(["git", "-C", str(cartella), "show", f"{revisione}:{file}"],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    return r.stdout.splitlines() if r.returncode == 0 else None
+
+
+def deriva_testo(testo, cartella, verso):
+    """Per ogni intervallo citato, le righe al commit del link confrontate con `verso`.
+
+    Torna una lista di (file, da, a, commit, stato, posizioni): stato e' uguale, spostato,
+    cambiato, assente (il file non c'e' piu' in `verso`) o ignoto (commit o righe non leggibili).
+    Un blocco che ricorre identico piu' volte resta uguale se una delle ricorrenze e' al suo posto."""
+    esiti, visti = [], set()
+    for _repo, sha, file, da, a in re.findall(LINK_BLOB, testo):
+        if not da or (sha, file, da, a) in visti:
+            continue
+        visti.add((sha, file, da, a))
+        inizio, fine = int(da), int(a or da)
+        prima, dopo = _righe(cartella, sha, file), _righe(cartella, verso, file)
+        blocco = prima[inizio - 1:fine] if prima else []
+        if not blocco or len(blocco) != fine - inizio + 1:
+            esiti.append((file, inizio, fine, sha, "ignoto", []))
+            continue
+        if dopo is None:
+            esiti.append((file, inizio, fine, sha, "assente", []))
+            continue
+        pos = [i + 1 for i in range(len(dopo) - len(blocco) + 1) if dopo[i:i + len(blocco)] == blocco]
+        stato = "uguale" if inizio in pos else ("spostato" if pos else "cambiato")
+        esiti.append((file, inizio, fine, sha, stato, pos))
+    return esiti
+
+
+def deriva(cartella, repo=None, verso=None):
+    """Stampa la deriva di una ricerca e torna il numero di intervalli cambiati o spariti."""
+    testo = (cartella / "analisi.md").read_text(encoding="utf-8")
+    if repo is None:
+        sorgenti = json.loads((PROGETTO / "sorgenti" / "manifest.json").read_text(encoding="utf-8"))["sorgenti"]
+        nome, info = next(((n, i) for n, i in sorgenti.items() if i.get("accessibile")), (None, None))
+        if not nome:
+            sys.exit("ricerca: nessun sorgente accessibile nel manifesto, deriva non misurabile")
+        repo, verso = PROGETTO / "sorgenti" / nome, verso or info["commit"]
+    esiti = deriva_testo(testo, repo, verso or "HEAD")
+    conta = {}
+    for file, da, a, sha, stato, pos in esiti:
+        conta[stato] = conta.get(stato, 0) + 1
+        if stato != "uguale":
+            dove = f" ora a {', '.join(map(str, pos))}" if stato == "spostato" else ""
+            print(f"  {stato:9} {file}#L{da}" + (f"-L{a}" if a != da else "") + f" (link a {sha[:8]}){dove}")
+    gravi = conta.get("cambiato", 0) + conta.get("assente", 0) + conta.get("ignoto", 0)
+    print(f"{cartella.name}: {len(esiti)} intervalli, " + ", ".join(f"{n} {s}" for s, n in sorted(conta.items()))
+          + (f"; da rileggere {gravi}" if gravi else "; l'analisi descrive ancora il codice"))
+    return gravi
+
+
+def autotest():
+    """Prove della deriva su un repository costruito, e del link non verificabile. Nessun file reale."""
+    import tempfile
+    prove = fallite = 0
+
+    def prova(nome, condizione):
+        nonlocal prove, fallite
+        prove += 1
+        if not condizione:
+            fallite += 1
+            print(f"  FALLITA: {nome}")
+
+    with tempfile.TemporaryDirectory() as d:
+        # Senza gli hook della macchina: un hook globale di commit girerebbe anche qui.
+        g = ["git", "-C", d, "-c", "user.name=prova", "-c", "user.email=prova@example.invalid",
+             "-c", "core.hooksPath=" + str(Path(d, ".git", "senza-hook"))]
+        subprocess.run(["git", "init", "-q", d], check=True)
+        Path(d, "a.txt").write_text("uno\ndue\ntre\nquattro\n", encoding="utf-8")
+        Path(d, "b.txt").write_text("solo\n", encoding="utf-8")
+        subprocess.run(g + ["add", "-A"], check=True)
+        subprocess.run(g + ["commit", "-q", "-m", "primo"], check=True)
+        primo = subprocess.run(["git", "-C", d, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+        Path(d, "a.txt").write_text("zero\nuno\ndue\nTRE\nquattro\n", encoding="utf-8")
+        Path(d, "b.txt").unlink()
+        subprocess.run(g + ["add", "-A"], check=True)
+        subprocess.run(g + ["commit", "-q", "-m", "secondo"], check=True)
+        base = f"https://github.com/x/y/blob/{primo}/"
+        testo = (f"[a]({base}a.txt#L1-L2) [a]({base}a.txt#L3) [a]({base}a.txt#L4) "
+                 f"[b]({base}b.txt#L1) [a]({base}a.txt#L9) [a]({base}a.txt#L1-L2)")
+        stati = {(f, da, a): s for f, da, a, _sha, s, _pos in deriva_testo(testo, d, "HEAD")}
+        prova("righe spostate da una riga aggiunta sopra", stati.get(("a.txt", 1, 2)) == "spostato")
+        prova("riga cambiata", stati.get(("a.txt", 3, 3)) == "cambiato")
+        prova("una riga rimasta identica ma scesa di posto si riconosce spostata", stati.get(("a.txt", 4, 4)) == "spostato")
+        prova("file sparito", stati.get(("b.txt", 1, 1)) == "assente")
+        prova("riga oltre la fine del file citato", stati.get(("a.txt", 9, 9)) == "ignoto")
+        prova("un intervallo citato due volte si conta una volta", len(stati) == 5)
+        prova("confronto con se stesso: tutto uguale, tranne la riga che non esiste",
+              [s for *_x, s, _p in deriva_testo(testo, d, primo)].count("uguale") == 4)
+        Path(d, "a.txt").write_text("uno\ndue\ntre\nquattro\n", encoding="utf-8")
+        prova("l'albero sul disco si legge senza commit",
+              dict(((f, da), s) for f, da, _a, _sha, s, _p in deriva_testo(testo, d, "albero")).get(("a.txt", 3)) == "uguale")
+
+    print(f"ricerca: {prove} prove, {fallite} fallite.")
+    return 1 if fallite else 0
 
 
 def componi(cartella):
@@ -314,14 +448,22 @@ def nuova(nome, titolo, domanda, termini):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("azione", choices=["nuova", "mappa", "genera", "controlla"])
+    ap.add_argument("azione", choices=["nuova", "mappa", "genera", "controlla", "deriva", "autotest"])
     ap.add_argument("nome", nargs="?")
     ap.add_argument("--titolo")
     ap.add_argument("--domanda", default="")
     ap.add_argument("--termini", default="")
     ap.add_argument("--tutte", action="store_true")
+    ap.add_argument("--repo", help="con deriva: il repository in cui leggere le righe, per difetto il clone")
+    ap.add_argument("--verso", help="con deriva: la revisione con cui confrontare, oppure albero")
     a = ap.parse_args()
 
+    if a.azione == "autotest":
+        sys.exit(autotest())
+    if a.azione == "deriva":
+        cartelle = sorted(p for p in RICERCHE.iterdir() if (p / "analisi.md").exists()) if a.tutte else [RICERCHE / a.nome]
+        gravi = sum(deriva(c, Path(a.repo) if a.repo else None, a.verso) for c in cartelle)
+        sys.exit(1 if gravi else 0)
     if a.azione == "nuova":
         nuova(a.nome, a.titolo or a.nome, a.domanda, [t for t in a.termini.split(",") if t])
         return
