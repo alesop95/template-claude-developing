@@ -1447,6 +1447,30 @@
     "parita": "nessuna: il generatore è comune ai due client"
   },
   {
+    "progetto": "9546cca6109b",
+    "id": "L-124",
+    "commit": "bfb5ca6",
+    "data": "2026-12-15",
+    "dove": ".claude/templates/analisi-codice/tools/documento-genera.py",
+    "parita": "nessuna: strumenti a riga di comando del pacchetto analisi-codice, identici nei due client; la skill arriva a Codex con codex-parita"
+  },
+  {
+    "progetto": "9546cca6109b",
+    "id": "L-129",
+    "commit": "bfb5ca6",
+    "data": "2026-12-15",
+    "dove": ".claude/templates/analisi-codice/tools/documento-genera.py",
+    "parita": "nessuna: strumenti a riga di comando del pacchetto analisi-codice, identici nei due client; la skill arriva a Codex con codex-parita"
+  },
+  {
+    "progetto": "9546cca6109b",
+    "id": "L-130",
+    "commit": "bfb5ca6",
+    "data": "2026-12-15",
+    "dove": ".claude/templates/analisi-codice/tools/sorgenti.py",
+    "parita": "nessuna: strumenti a riga di comando del pacchetto analisi-codice, identici nei due client; la skill arriva a Codex con codex-parita"
+  },
+  {
     "progetto": "9781581909d7",
     "id": "L-001",
     "commit": "",
