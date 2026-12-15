@@ -180,6 +180,7 @@ Un pacchetto non è attivo finché il gate non lo propone e tu non rispondi. La 
 
 | Pacchetto | Quando | Come si usa | Quando no |
 |---|---|---|---|
+| `documento-stampa` | Non passa dal gate: è lo strumento comune dei documenti, accanto a `analisi-codice` per le pagine del codice | Si dichiara il tema in `_notes/.tema.txt` e si lancia `.claude/templates/documento-stampa/tools/documento-stampa.py` su un file Markdown; il PDF nasce accanto o dove [...] | Non serve per le pagine di analisi del codice, che hanno `analisi-codice/tools/documento-genera.py`, né per compilare un documento Word ricevuto da altri |
 | `analisi-codice` | Non passa dal gate: è una skill di sistema che arriva in ogni progetto e si carica quando l'utente chiede a che cosa serve un oggetto del codice, perché un utente vede [...] | Si scrive `analisi-codice.json` nella radice dal modello del pacchetto, si scaricano i sorgenti con `sorgenti.py`, poi ogni domanda diventa una ricerca con `ricerca.py [...] | Non serve per una domanda su un file solo, a cui basta leggerlo; la ricerca è testuale e non trova le chiamate costruite a runtime, la classificazione per tipo conosce [...] |
 | `codebase-learning` | Il progetto è dichiarato finito o quasi finito di sviluppare e l'utente vuole essere guidato nel capirne l'architettura, i paradigmi e i flussi invece di continuare a [...] | Si copiano nel progetto il subagent `code-tutor`, la skill e il comando `learn-repo` e la scheda di riferimento, poi si scrive `/learn-repo`, opzionalmente con un modulo [...] | Non si propone se il progetto è ancora in sviluppo attivo o se serve solo un onboarding rapido già coperto dalla skill `onboard`; deriva da un handoff non ancora [...] |
 | `code-context` | In allineamento di un progetto esistente, per far mappare all'agente la struttura del codice e popolare le schede | Si copia la variante del sistema operativo di templates/mcp.json o templates/mcp.windows.json come .mcp.json nella radice del progetto, così il server MCP parte via npx | Non usarlo per leggere il contenuto o la logica del codice: espone soltanto la struttura delle cartelle e i simboli, quindi per grafi di dipendenze o ricerca semantica [...] |
@@ -317,6 +318,7 @@ Quelli che `chiudi` e gli hook lanciano da sé non vanno ricordati: sono qui per
 | `stato-template.py` | Stato del template all'apertura e manutenzione sicura delle esclusioni |
 | `stato-vulnerabilita.py` | Qualifica un rapporto locale di sicurezza; non esegue scansioni o aggiornamenti |
 | `sync-codex-skills.py` | Mantiene i wrapper Codex allineati alle skill canoniche del progetto |
+| `tema_progetto.py` | Quale design system usa il progetto: la sola regola, per tutti i generatori del template |
 | `test-agenti-terminale.py` | Esegue nel template le prove del pacchetto agenti-terminale che nessun controllo lanciava |
 | `test-documenti-personali.py` | Esegue nel template le prove degli strumenti che attuano la regola dei documenti personali |
 | `test-identita-personali.py` | Nessun identificativo personale nei file che il template propaga, né in un commit di un progetto |
