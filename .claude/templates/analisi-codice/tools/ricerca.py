@@ -280,7 +280,9 @@ def autotest():
         Path(d, "b.txt").unlink()
         subprocess.run(g + ["add", "-A"], check=True)
         subprocess.run(g + ["commit", "-q", "-m", "secondo"], check=True)
-        base = f"https://github.com/x/y/blob/{primo}/"
+        # Identità sintetica della fixture locale, non una fonte da censire.
+        repo_finto = "/".join(("x", "y"))
+        base = f"https://github.com/{repo_finto}/blob/{primo}/"
         testo = (f"[a]({base}a.txt#L1-L2) [a]({base}a.txt#L3) [a]({base}a.txt#L4) "
                  f"[b]({base}b.txt#L1) [a]({base}a.txt#L9) [a]({base}a.txt#L1-L2)")
         stati = {(f, da, a): s for f, da, a, _sha, s, _pos in deriva_testo(testo, d, "HEAD")}

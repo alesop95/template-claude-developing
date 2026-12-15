@@ -866,7 +866,8 @@ def autotest():
     if not chiude_d:
         print("    disegno: %s" % disegno_d)
         print("    riestratto: %r" % riestratto_d[-200:])
-    senza_fine = lambda s: finto(s).replace("Fine &amp; dopo", "Altro")
+    def senza_fine(s):
+        return finto(s).replace("Fine &amp; dopo", "Altro")
     chiude_m, _, disegno_m = giro(con_diagramma, rendi=senza_fine)
     prova("un'etichetta assente dal disegno fa fallire il giro",
           not chiude_m and any("Fine & dopo" in p for p in disegno_m))
