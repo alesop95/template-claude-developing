@@ -119,6 +119,17 @@ def test_existing_scripts_convention_is_updated_without_a_second_tool_copy(tmp_p
     assert not (project / "tools/Test-Anonymization.py").exists()
 
 
+def test_origine_non_pubblicata_si_annota_e_non_ferma_la_misura(tmp_path):
+    # L-118: un'origine sparita dalla versione pubblicata rendeva non misurabile l'intero progetto.
+    _, project, recipe = setup(tmp_path, adopted=True)
+    with pytest.raises(ValueError):
+        packages.piano(project, recipe, set())
+    mancanti = []
+    assert packages.piano(project, recipe, set(), mancanti) == []
+    attesi = len(recipe["ricette"]["anonymization"]["file"])
+    assert len(mancanti) == attesi and all(m[0] == "anonymization" for m in mancanti)
+
+
 @pytest.mark.parametrize("destination", ["../esterno.py", ".git/config", ".claude/templates/falso.py"])
 def test_adoption_contract_cannot_write_outside_runtime(tmp_path, destination):
     _, project, recipe = setup(tmp_path, adopted=True)
