@@ -32,6 +32,12 @@ con le stesse righe in un'altra versione del codice: per difetto il commit del m
 con `--repo` e `--verso` un altro repository e un'altra revisione, dove `albero` vuol dire i file
 come stanno sul disco. Ogni intervallo risulta uguale, spostato o cambiato; esce con 1 se uno e'
 cambiato o sparito, perche' allora l'analisi descrive un codice che non c'e' piu'.
+
+Una riga cambiata di proposito, per esempio da una correzione che l'analisi non puo' ancora citare
+perche' il suo commit non esiste, si dichiara in `ricerca.json` sotto `deriva_dichiarata`, con la
+chiave del link, `file#Lda` o `file#Lda-La`, e il motivo come valore. La deriva dichiarata si stampa
+a parte e non fa uscire con 1; una dichiarazione che non corrisponde piu' a nessuna riga cambiata
+invece si', perche' un'eccezione dimenticata smette di dire il vero.
 """
 from __future__ import annotations
 
@@ -232,23 +238,47 @@ def deriva_testo(testo, cartella, verso):
     return esiti
 
 
+def chiave_intervallo(file, da, a):
+    """La chiave con cui `deriva_dichiarata` nomina un intervallo citato."""
+    return f"{file}#L{da}" + (f"-L{a}" if a != da else "")
+
+
+def applica_dichiarate(esiti, dichiarate):
+    """Gli esiti con la deriva dichiarata marcata come tale, e le dichiarazioni rimaste senza deriva."""
+    usate, risultato = set(), []
+    for file, da, a, sha, stato, pos in esiti:
+        chiave = chiave_intervallo(file, da, a)
+        if stato in ("cambiato", "assente", "ignoto") and chiave in dichiarate:
+            usate.add(chiave)
+            stato = "dichiarato"
+        risultato.append((file, da, a, sha, stato, pos))
+    return risultato, sorted(set(dichiarate) - usate)
+
+
 def deriva(cartella, repo=None, verso=None):
     """Stampa la deriva di una ricerca e torna il numero di intervalli cambiati o spariti."""
     testo = (cartella / "analisi.md").read_text(encoding="utf-8")
+    scheda = cartella / "ricerca.json"
+    dichiarate = (json.loads(scheda.read_text(encoding="utf-8")).get("deriva_dichiarata", {})
+                  if scheda.exists() else {})
     if repo is None:
         sorgenti = json.loads((PROGETTO / "sorgenti" / "manifest.json").read_text(encoding="utf-8"))["sorgenti"]
         nome, info = next(((n, i) for n, i in sorgenti.items() if i.get("accessibile")), (None, None))
         if not nome:
             sys.exit("ricerca: nessun sorgente accessibile nel manifesto, deriva non misurabile")
         repo, verso = PROGETTO / "sorgenti" / nome, verso or info["commit"]
-    esiti = deriva_testo(testo, repo, verso or "HEAD")
+    esiti, superflue = applica_dichiarate(deriva_testo(testo, repo, verso or "HEAD"), dichiarate)
     conta = {}
     for file, da, a, sha, stato, pos in esiti:
         conta[stato] = conta.get(stato, 0) + 1
         if stato != "uguale":
             dove = f" ora a {', '.join(map(str, pos))}" if stato == "spostato" else ""
-            print(f"  {stato:9} {file}#L{da}" + (f"-L{a}" if a != da else "") + f" (link a {sha[:8]}){dove}")
-    gravi = conta.get("cambiato", 0) + conta.get("assente", 0) + conta.get("ignoto", 0)
+            if stato == "dichiarato":
+                dove = f": {dichiarate[chiave_intervallo(file, da, a)]}"
+            print(f"  {stato:9} {chiave_intervallo(file, da, a)} (link a {sha[:8]}){dove}")
+    for chiave in superflue:
+        print(f"  superflua {chiave}: dichiarata in ricerca.json, ma la riga non e' piu' in deriva; togliere la voce")
+    gravi = conta.get("cambiato", 0) + conta.get("assente", 0) + conta.get("ignoto", 0) + len(superflue)
     print(f"{cartella.name}: {len(esiti)} intervalli, " + ", ".join(f"{n} {s}" for s, n in sorted(conta.items()))
           + (f"; da rileggere {gravi}" if gravi else "; l'analisi descrive ancora il codice"))
     return gravi
@@ -295,6 +325,11 @@ def autotest():
         prova("confronto con se stesso: tutto uguale, tranne la riga che non esiste",
               [s for *_x, s, _p in deriva_testo(testo, d, primo)].count("uguale") == 4)
         Path(d, "a.txt").write_text("uno\ndue\ntre\nquattro\n", encoding="utf-8")
+        segnati, superflue = applica_dichiarate(deriva_testo(testo, d, "HEAD"),
+                                                {"a.txt#L3": "corretta dopo", "a.txt#L1-L2": "spostata"})
+        prova("la riga cambiata e dichiarata non e' piu' grave",
+              dict(((f, da), s) for f, da, _a, _sha, s, _p in segnati).get(("a.txt", 3)) == "dichiarato")
+        prova("una dichiarazione su righe solo spostate resta superflua", superflue == ["a.txt#L1-L2"])
         prova("l'albero sul disco si legge senza commit",
               dict(((f, da), s) for f, da, _a, _sha, s, _p in deriva_testo(testo, d, "albero")).get(("a.txt", 3)) == "uguale")
 
