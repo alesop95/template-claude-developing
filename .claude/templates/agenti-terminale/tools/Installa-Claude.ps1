@@ -198,6 +198,11 @@ if ($IncludiDefault) {
 
 $node = Get-Command node -ErrorAction SilentlyContinue
 $merge = Join-Path $PSScriptRoot 'merge-claude-settings.js'
+# Dal 2026-12-16 ogni sessione dell'account controlla all'apertura le applicazioni Craft con la copia
+# del template, che resta la piu' recente: Claude Code non lega l'esecuzione di un hook a
+# un'approvazione per comando, a differenza di Codex (vedi Installa-Codex.ps1).
+$craftApps = Join-Path $Template '.claude\templates\craft-apps\tools\craft-apps.py'
+if (-not (Test-Path -LiteralPath $craftApps)) { $craftApps = $null }
 
 $quadro = @()
 foreach ($r in $radici) {
@@ -364,6 +369,7 @@ foreach ($r in $radici) {
     # con l'hook ma senza quel permesso si riallinea senza bisogno di -Forza
     $hookOk = $hookOk -and (@(Select-String -LiteralPath $settings -Pattern 'pulisci-scratchpad' -SimpleMatch -ErrorAction SilentlyContinue).Count -gt 0)
     $hookOk = $hookOk -and (@(Select-String -LiteralPath $settings -Pattern 'posta-hook.py' -SimpleMatch -ErrorAction SilentlyContinue).Count -gt 0)
+    if ($craftApps) { $hookOk = $hookOk -and (@(Select-String -LiteralPath $settings -Pattern 'craft-apps.py' -SimpleMatch -ErrorAction SilentlyContinue).Count -gt 0) }
   }
   # La fusione e' idempotente per contenuto (scrive solo se cambia qualcosa), quindi fuori dalla
   # sola lettura si lancia sempre: un comando del wipe cambiato si riallinea senza -Forza.
@@ -372,7 +378,9 @@ foreach ($r in $radici) {
     elseif (-not $node) { Scrivi ("  {0}: node non disponibile, settings.json non aggiornato" -f $r.Nome) 'Yellow' }
     elseif (-not (Test-Path -LiteralPath $merge)) { Scrivi ("  {0}: manca merge-claude-settings.js" -f $r.Nome) 'Yellow' }
     else {
-      $esitoMerge = @(& node $merge $settings $dstWipe $dstPostaHook)
+      $argMerge = @($merge, $settings, $dstWipe, $dstPostaHook)
+      if ($craftApps) { $argMerge += $craftApps }
+      $esitoMerge = @(& node @argMerge)
       if ($LASTEXITCODE -eq 0) { if (-not ($esitoMerge -match '^invariato')) { $azioni += 'settings.json aggiornato' } }
       else { Scrivi ("  {0}: fusione di settings.json FALLITA, file lasciato intatto" -f $r.Nome) 'Red' }
     }

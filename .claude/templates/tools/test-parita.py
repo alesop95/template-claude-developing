@@ -276,10 +276,31 @@ def consegne_persistenti(client):
         return ok, "nuovo processo senza cassetta vede la consegna tramite la ripresa"
 
 
+def controllo_craft(client):
+    """Il controllo delle applicazioni Craft all'apertura di ogni sessione dell'account, dal 2026-12-16."""
+    if client == "claude":
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "settings.json"
+            f.write_text("{}", encoding="utf-8")
+            craft = str(TPL / "craft-apps" / "tools" / "craft-apps.py")
+            for _ in range(2):
+                ok, ultima = esegui(["node", str(AGENTI / "tools" / "merge-claude-settings.js"), str(f), "wipe.ps1", "posta-hook.py", craft])
+                if not ok:
+                    return False, ultima
+            gruppi = impostazioni(f)["hooks"]["SessionStart"]
+            nostri = [g for g in gruppi if "craft-apps.py" in json.dumps(g)]
+            ok = len(nostri) == 1 and nostri[0]["hooks"][0]["command"].endswith("rileva --hook")
+            return ok, "hook SessionStart di account con craft-apps.py rileva --hook, una voce dopo due corse"
+    ok, ultima = esegui([sys.executable, str(AGENTI / "tools" / "codex-account.py"), "--autotest"])
+    installa = (AGENTI / "tools" / "Installa-Codex.ps1").read_text(encoding="utf-8")
+    return ok and "C:/ProgramData/craft-apps/craft-apps.py" in installa, ultima + "; hook verso la copia protetta in ProgramData"
+
+
 PROVE = {"consegne-persistenti": consegne_persistenti, "istruzioni": istruzioni, "skill": skill, "hook-progetto": hook_progetto, "ripresa": ripresa,
          "subagent": subagent, "divieti": divieti, "scratchpad": scratchpad, "wipe": wipe,
          "installazione": installazione, "passata": passata, "riserva": riserva, "instradamento": instradamento,
-         "memoria-nascosta": memoria_nascosta, "avvio": avvio, "strumenti-condivisi": strumenti_condivisi}
+         "memoria-nascosta": memoria_nascosta, "avvio": avvio, "strumenti-condivisi": strumenti_condivisi,
+         "controllo-craft": controllo_craft}
 
 
 def main(argv: list[str]) -> int:

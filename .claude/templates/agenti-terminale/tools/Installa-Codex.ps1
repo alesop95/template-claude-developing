@@ -120,6 +120,10 @@ else {
 
 # --- Passo 3: le radici -----------------------------------------------------
 Scrivi '' 'Gray'
+$craftProtetto = 'C:/ProgramData/craft-apps/craft-apps.py'
+$craftSorgente = (Resolve-Path (Join-Path $PSScriptRoot '..\..\craft-apps\tools')).Path
+$craftAvvisato = $false
+
 $quadro = @()
 foreach ($n in ($Account | Sort-Object -Unique)) {
   $radice = Join-Path $env:USERPROFILE ".codex-account$n"
@@ -193,6 +197,16 @@ foreach ($n in ($Account | Sort-Object -Unique)) {
   if ($python -and (Test-Path -LiteralPath $radice)) {
     $argAccount = @((Join-Path $PSScriptRoot 'codex-account.py'), '--radice', $radice, '--script', (Join-Path $hooksDir 'codex-fine-sessione.ps1'))
     if ($Verifica) { $argAccount += '--verifica' }
+    # Dal 2026-12-16 l'hook di apertura che controlla le applicazioni Craft. Punta alla copia in
+    # ProgramData, che solo l'amministratore scrive, perche' Codex approva il testo del comando e
+    # non lo script: senza quella copia l'hook non si scrive, invece di puntare a un file assente.
+    if (Test-Path -LiteralPath $craftProtetto) { $argAccount += @('--craft', $craftProtetto) }
+    elseif (-not $craftAvvisato) {
+      Scrivi '  Controllo Craft all''apertura non installato: manca la copia protetta. Da un terminale amministratore:' 'Yellow'
+      Scrivi ('    New-Item -ItemType Directory -Force "C:\ProgramData\craft-apps"; Copy-Item "' + $craftSorgente + '\craft-apps.py","' + $craftSorgente + '\craft_apps_comune.py" "C:\ProgramData\craft-apps\" -Force') 'Yellow'
+      Scrivi '    icacls "C:\ProgramData\craft-apps" /inheritance:r /grant:r "*S-1-5-32-545:(OI)(CI)RX" "*S-1-5-18:(OI)(CI)F" "*S-1-5-32-544:(OI)(CI)F"' 'Yellow'
+      $craftAvvisato = $true
+    }
     foreach ($riga in @(& $python @argAccount)) {
       if (-not $riga) { continue }
       if ($azione -eq 'gia a posto') { $azione = $riga } else { $azione = $azione + ' + ' + $riga }

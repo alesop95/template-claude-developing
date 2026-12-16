@@ -11,7 +11,7 @@
  * modalita' auto rifiutava la cancellazione. Si aggiungono le voci mancanti a
  * permissions.allow, senza togliere ne' riordinare quelle presenti.
  *
- * Uso: node merge-claude-settings.js <percorso-settings.json> <percorso-script-wipe> [<percorso-posta-hook.py>]
+ * Uso: node merge-claude-settings.js <percorso-settings.json> <percorso-script-wipe> [<percorso-posta-hook.py> [<percorso-craft-apps.py>]]
  *
  * Con il terzo argomento (dal 2026-12-07) iscrive ogni sessione alla cassetta fra sessioni
  * all'apertura e la congeda alla chiusura, qualunque sia il modo in cui la sessione parte:
@@ -49,6 +49,11 @@ function fallisci(messaggio) {
 const percorso = process.argv[2];
 const percorsoWipe = process.argv[3];
 const percorsoPosta = process.argv[4] || '';
+// Dal 2026-12-16: il controllo delle applicazioni Craft all'apertura di ogni sessione dell'account,
+// qualunque sia il progetto. Le Craft sono un fatto della macchina: il launcher le ha spostate il
+// 2026-11-30 e per sedici giorni nessuna sessione se n'e' accorta, perche' il controllo esisteva solo
+// nei progetti che lo invocavano. `rileva --hook` tace se tutto torna.
+const percorsoCraft = process.argv[5] || '';
 
 if (!percorso || !percorsoWipe) {
   fallisci('uso: node merge-claude-settings.js <settings.json> <percorso-script-wipe>');
@@ -101,6 +106,15 @@ if (percorsoPosta) {
   impostazioni.hooks.SessionEnd = [
     { hooks: [{ type: 'command', command: posta('chiusura') }, { type: 'command', command: comandoHook }] }
   ];
+}
+if (percorsoCraft) {
+  // Si riconosce dal nome del file e si sostituisce, come la posta: un template spostato
+  // riallinea il percorso al primo rilancio dell'installatore, senza voci doppie.
+  const altri = (Array.isArray(impostazioni.hooks.SessionStart) ? impostazioni.hooks.SessionStart : [])
+    .filter((g) => !JSON.stringify(g).includes('craft-apps.py'));
+  impostazioni.hooks.SessionStart = altri.concat([
+    { matcher: 'startup', hooks: [{ type: 'command', command: 'python "' + percorsoCraft + '" rileva --hook' }] }
+  ]);
 }
 
 const permessiScratchpad = [

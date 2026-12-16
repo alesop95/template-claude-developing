@@ -276,6 +276,26 @@
       ]
     },
     {
+      "id": "controllo-craft",
+      "nome": "Controllo delle applicazioni Craft all'apertura",
+      "claude": "hook SessionStart di account con craft-apps.py rileva --hook, dalla copia del template, installato da Installa-Claude.ps1 con merge-claude-settings.js",
+      "codex": "hook SessionStart di account in hooks.json con craft-apps.py rileva --hook, dalla copia protetta in C:/ProgramData/craft-apps, installato da Installa-Codex.ps1 con codex-account.py",
+      "wrapper": false,
+      "limite": "In Codex l'hook punta a una copia che solo l'amministratore scrive, perche' Codex approva il testo del comando e non lo script: la copia si aggiorna da un terminale amministratore, e finche' manca l'installatore non scrive l'hook. Ogni radice Codex lo approva una volta con /hooks.",
+      "prova_claude": [
+        "python",
+        ".claude/templates/tools/test-parita.py",
+        "controllo-craft",
+        "claude"
+      ],
+      "prova_codex": [
+        "python",
+        ".claude/templates/tools/test-parita.py",
+        "controllo-craft",
+        "codex"
+      ]
+    },
+    {
       "id": "strumenti-condivisi",
       "nome": "Strumenti del template, chiusura compresa",
       "claude": "gli script sotto tools/ e .claude/templates/tools/, lanciati per percorso",
