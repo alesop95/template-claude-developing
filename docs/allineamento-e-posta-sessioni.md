@@ -29,3 +29,7 @@ La funzione claude-account<N> passa ora da Avvia-Claude.ps1; codex-account<N> co
 ## Riscontri di consegna
 
 Regressioni complete55 positive, verifica-ripresa28 prove positive e autotest allinea-tutti24 casi positivi. Le prove esercitano gli account Codex1/2/3 anche in errore e la stessa cassetta esposta da entrambi i launcher. Il framework pytest, già presente in ambiente, è una dipendenza di test: pagina primaria PyPI letta il30/10, licenza MIT; nessuna installazione o versione nuova applicata. La registrazione nella cassetta non è un heartbeat o una prova che un agente abbia letto: il dialogo fra sessioni reali rimane da riscontrare. La pulizia globale è stata provata soltanto a vuoto, nessuna sessione cancellata dal lotto.
+
+## Consegne quando non esiste una sessione destinataria
+
+La posta rimane effimera e non è il deposito della conoscenza. Il [contratto di collaborazione persistente](collaborazione-persistente.md) definisce il registro nel progetto, gli incarichi, la riconciliazione alla ripresa e il trasferimento fra computer. Il destinatario può arrivare dopo: non si crea un partecipante fittizio e non si perde il lavoro per il wipe della cassetta.

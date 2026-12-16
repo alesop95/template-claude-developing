@@ -19,6 +19,7 @@ Questo file e il README della repository GitHub. Serve a far capire cos'e il tem
 - [Cosa viene installato in un progetto](#cosa-viene-installato-in-un-progetto)
 - [I due livelli documentali](#i-due-livelli-documentali)
 - [Il motore di riconciliazione](#il-motore-di-riconciliazione)
+- [Collaborazione fra agenti anche a sessioni chiuse](#collaborazione-fra-agenti-anche-a-sessioni-chiuse)
 - [Ripresa di una sessione](#ripresa-di-una-sessione)
 - [Ingestione di documenti voluminosi (.docx, .pdf e affini)](#ingestione-di-documenti-voluminosi-docx-pdf-e-affini)
 - [Igiene del version control e identità git](#igiene-del-version-control-e-identità-git)
@@ -113,6 +114,10 @@ Il sistema separa cio che è tracciato da cio che resta locale, con un principio
 ## Il motore di riconciliazione
 
 Ogni scheda tecnica tracciata porta in testa un blocco di metadati che la ancora a un commit e ne misura la divergenza rispetto allo stato attuale del repository. La skill `sync-context` legge l'ultimo commit verificato e i percorsi coperti da ciascuna scheda, esegue un confronto ristretto a quei percorsi, e classifica la scheda come aggiornata, da aggiornare oppure obsoleta, proponendo un intervento mirato senza mai rigenerare i documenti da zero e senza scrivere su git. A ogni passo significativo si aggiornano le schede impattate, si porta avanti il commit di verifica, si aggiorna lo snapshot in `memory/index.md` e si appende una voce a `memory/progress.md`.
+
+## Collaborazione fra agenti anche a sessioni chiuse
+
+Le [consegne persistenti](docs/collaborazione-persistente.md) conservano nel progetto lavoro, riferimenti e prossimi passi, anche senza un destinatario attivo. La ripresa segnala consegne da riconciliare e incarichi aperti. Prese in carico, subentri e ricevute restano tracciati; il passaggio fra computer richiede il trasferimento autorizzato del codice e dei riferimenti privati. La posta fra sessioni è un avviso, non la memoria.
 
 ## Ripresa di una sessione
 

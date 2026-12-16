@@ -63,3 +63,7 @@ Ogni repository nominato nel documento di un filone o fra i candidati dello scou
 ## Che cosa un filone deve dire prima di entrare nel catalogo
 
 Una voce di catalogo si scrive quando il filone sa rispondere a quattro domande con fonti lette e non con il riassunto di qualcun altro: che cosa fa lo strumento, misurato o almeno letto alla fonte primaria; a quale progetto serve, espresso come trigger che il gate possa verificare sui fatti del progetto; che cosa costa, compresi licenza, dipendenze, dati che escono dalla macchina e caratteri aggiunti al carico di avvio; e come si toglie. Un filone che sa rispondere alle prime due e non alle altre resta qui, e lo dice nella colonna dello stato.
+
+## Collaborazione persistente fra agenti, anche senza sessioni attive
+
+Sviluppo del 16/12/2026: [contratto](collaborazione-persistente.md), CLI condivisa e rilevamento alla ripresa. Consegne, incarichi, subentro e ricevute nel progetto; trasporto e commit manuali. Implementazione e prove locali predisposte; distribuzione ai progetti tramite il prossimo lotto ufficiale dopo commit del proprietario, senza presumere che i cloni o le sessioni già aperte siano aggiornati.
