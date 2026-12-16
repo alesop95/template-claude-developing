@@ -496,6 +496,69 @@ def prova_forma_decomposta():
     return falliti
 
 
+def prova_vista_git():
+    """Una cartella ignorata da git resta fuori anche dai due strumenti sugli accenti.
+
+    Caso del 2026-12-15 in un progetto istanziato: il corpus normativo ignorato in data/,
+    testo verbatim della fonte, faceva fallire la chiusura con milioni di sostituzioni che
+    nessun commit avrebbe contenuto. fix-dashes.py aveva gia' la vista di git, gli altri due
+    no. La prova costruisce un repository vero e conta i file da modificare.
+    """
+    import shutil
+    import subprocess
+    if not shutil.which("git"):
+        print("  saltato  vista di git           git assente")
+        return 0
+    falliti = 0
+    tmp = tempfile.mkdtemp()
+    try:
+        subprocess.run(["git", "init", "-q"], cwd=tmp, capture_output=True, timeout=60)
+        os.makedirs(os.path.join(tmp, "corpus"))
+        with open(os.path.join(tmp, ".gitignore"), "w", encoding="utf-8") as f:
+            f.write("corpus/\n")
+        frase = "la sua attivita" + chr(39) + " e" + chr(39) + " cresciuta\n"
+        for rel in (os.path.join("corpus", "atto.md"), "nostro.md"):
+            with open(os.path.join(tmp, rel), "w", encoding="utf-8") as f:
+                f.write(frase)
+        for nome in ("fix-accents.py", "fix-missing-accents.py"):
+            r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", nome), "--check", tmp],
+                               capture_output=True, timeout=120)
+            uscita = (r.stdout + r.stderr).decode("utf-8", "replace")
+            if "atto.md" in uscita or ("2 file" in uscita and "da modificare" in uscita):
+                print("  FALLITA  %-24s esamina un file in una cartella ignorata da git" % nome)
+                falliti += 1
+            else:
+                print("  ok       %-24s cartella ignorata da git fuori dal controllo" % nome)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # Le esclusioni dichiarate in tools/accents-exclude.txt valgono per entrambi gli strumenti
+    # sugli accenti: si copia lo strumento in un progetto di prova, cosi' la sua radice e' quella.
+    tmp = tempfile.mkdtemp()
+    try:
+        subprocess.run(["git", "init", "-q"], cwd=tmp, capture_output=True, timeout=60)
+        os.makedirs(os.path.join(tmp, "tools"))
+        os.makedirs(os.path.join(tmp, "codici"))
+        with open(os.path.join(tmp, "tools", "accents-exclude.txt"), "w", encoding="utf-8") as f:
+            f.write("codici/ # testo di legge verbatim, prova\n")
+        frase = "la sua attivita e" + chr(39) + " cresciuta, ed e anche piu ampia\n"
+        with open(os.path.join(tmp, "codici", "codice.md"), "w", encoding="utf-8") as f:
+            f.write(frase)
+        for nome in ("fix-accents.py", "fix-missing-accents.py"):
+            shutil.copy(os.path.join(ROOT, "tools", nome), os.path.join(tmp, "tools", nome))
+            r = subprocess.run([sys.executable, os.path.join(tmp, "tools", nome), "--check", tmp],
+                               capture_output=True, timeout=120)
+            uscita = (r.stdout + r.stderr).decode("utf-8", "replace")
+            if "escluso (testo di legge verbatim" not in uscita:
+                print("  FALLITA  %-24s ignora tools/accents-exclude.txt" % nome)
+                falliti += 1
+            else:
+                print("  ok       %-24s rispetta tools/accents-exclude.txt" % nome)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return falliti
+
+
 def main():
     falliti = 0
     for nome in STRUMENTI:
@@ -542,6 +605,7 @@ def main():
     falliti += prova_stringhe_python()
     falliti += prova_forma_decomposta()
     falliti += prova_sorgente_per_nome()
+    falliti += prova_vista_git()
 
     print("test-tipografia: %d controlli falliti" % falliti)
     return 1 if falliti else 0
