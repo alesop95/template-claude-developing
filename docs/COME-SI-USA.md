@@ -227,13 +227,13 @@ Un pacchetto non è attivo finché il gate non lo propone e tu non rispondi. La 
 
 | Pacchetto | Quando | Come si usa | Quando no |
 |---|---|---|---|
-| `ccusage` | Sempre, prima di installare qualsiasi altro strumento di ottimizzazione - serve la baseline per misurare i guadagni reali | Si lancia npx ccusage@latest per i report di consumo e si usano /usage e /context per la sessione corrente, senza istanziare file nel progetto | Non usarlo come fonte di costo affidabile quando serve il prezzo esatto: legge solo i file locali di Claude Code e calcola i costi da un listino di prezzi pubblico [...] |
+| `ccusage` | Prima di ottimizzare, per costruire una baseline e confrontare lo stesso compito | Si lancia npx ccusage@latest per i report di consumo e si usano /usage e /context per la sessione corrente, senza istanziare file nel progetto | Non usarlo come fonte di costo affidabile quando serve il prezzo esatto: legge solo i file locali di Claude Code e calcola i costi da un listino di prezzi pubblico [...] |
 | `instradamento-modelli` | Il progetto apre subagent a ripetizione per lavoro che non richiede giudizio fine, cioè ricerca su molti file, mappature meccaniche, lotti; oppure la macchina ha più [...] | Si installa la mod per account e si imposta `instradamento-modelli.json` nel modo `osserva` per misurare la linea di partenza, poi in `instrada` perché i subagent il cui [...] | Non riduce i token ma solo il loro costo, non allarga i limiti di sessione e settimanale condivisi fra modelli, non instrada verso modelli non Anthropic, non tocca la [...] |
 | `mods-claude-code` | Serve una capacità dell'interfaccia o del ciclo di vita che il template non copre, per esempio un cruscotto di costo e contesto sopra il prompt o un pannello di stato [...] | Si installa una mod come plugin da un marketplace, oppure la si carica per una sola sessione con `--plugin-dir`, dopo aver lanciato `claude plugin validate <cartella>` [...] | Una mod gira con i permessi dell'utente, vede ogni prompt e ogni chiamata di tool e la sandbox della shell non la contiene, quindi non si installa senza validarla; per [...] |
 | `caveman` | Sessioni operative o coding output-heavy | Si installa su conferma come skill o plugin di Claude Code (nessun file nel progetto) e lo si attiva nelle sessioni operative, dove l'agente risponde in modo telegrafico | Non va usato quando il progetto produce documentazione o prosa da leggere, e dalla versione 4.1.0 un forward_headers sotto providers.<nome> impedisce l'avvio del proxy e [...] |
-| `rtk` | Progetti con test runner o CI output-pesanti su Linux, macOS, WSL2 o Windows nativo | Si installa con `winget install rtk-ai.rtk` su Windows o con l'installer curl altrove e si aggiunge un hook `PreToolUse` in `settings.json` | Conviene solo a progetti con test runner o output di CI molto pesanti; la licenza è mista, Apache-2.0 per il nucleo e BUSL-1.1 per il motore di compressione e il proxy [...] |
-| `context-mode` | Sessioni con output di tool che superano regolarmente le decine di migliaia di token | Si installa come strumento esterno di sessione, senza file nel progetto, e fa sì che l'output dei tool pesanti finisca in SQLite locale lasciando a Claude solo un [...] | Si propone solo se gli output dei tool superano regolarmente le decine di migliaia di token, e la licenza è Elastic License 2.0, sorgente disponibile ma non open source |
-| `headroom` | Sessioni operative molto lunghe e eterogenee dove RTK e igiene di sessione non bastano | Si installa con `pip install headroom-ai[all]` e si avvia Claude con `headroom wrap claude` | Si propone solo per sessioni operative molto lunghe ed eterogenee dove RTK e l'igiene di sessione non bastano |
+| `rtk` | Quando test e comandi producono output abbondante anche dopo filtri e ricerche mirate | Si installa con `winget install rtk-ai.rtk` su Windows o con l'installer curl altrove e si aggiunge un hook `PreToolUse` in `settings.json` | Conviene solo a progetti con test runner o output di CI molto pesanti; la licenza è mista, Apache-2.0 per il nucleo e BUSL-1.1 per il motore di compressione e il proxy [...] |
+| `context-mode` | Quando i soli filtri dei comandi non bastano per log, browser e documenti estesi | Si installa come strumento esterno di sessione, senza file nel progetto, e fa sì che l'output dei tool pesanti finisca in SQLite locale lasciando a Claude solo un [...] | Si propone solo se gli output dei tool superano regolarmente le decine di migliaia di token, e la licenza è Elastic License 2.0, sorgente disponibile ma non open source |
+| `headroom` | Quando la misura mostra un problema residuo dopo igiene di sessione e filtri più semplici | Si installa con `pip install headroom-ai[all]` e si avvia Claude con `headroom wrap claude` | Si propone solo per sessioni operative molto lunghe ed eterogenee dove RTK e l'igiene di sessione non bastano |
 | `claude-code-router` | Il vincolo principale è la bolletta API; verificare la policy di compliance prima di abilitare provider non-Anthropic su dati soggetti a NDA | Si installa con `npm install -g @musistudio/claude-code-router` e si avvia il proxy locale con `ccr start` | Prima di abilitare provider non Anthropic si verifica la policy di compliance, in particolare su dati soggetti a NDA, perché le richieste possono uscire verso altri [...] |
 | `claude-mem` | Progetti multi-settimana con storia architetturale e debug history che il deterministico `.claude/memory/` non scala a gestire; i due approcci sono complementari, non [...] | Si installa con npx claude-mem install, si consulta il web viewer locale su localhost:37777 e si usa il tag <private> per escludere il contenuto sensibile | Non proporlo dove il progetto vieta che resti memoria fuori dal repository o dove la regola del template impone `.claude/memory/` come unica memoria: l'installatore [...] |
 
@@ -289,6 +289,7 @@ Quelli che `chiudi` e gli hook lanciano da sé non vanno ricordati: sono qui per
 | `codex-parita.py` | Genera in un progetto i file con cui Codex si comporta come Claude Code, e ne verifica la parità |
 | `codex-ponte.py` | Ponte degli hook di progetto: Codex esegue gli stessi hook che Claude Code legge da `.claude/settings.json` |
 | `come-si-usa.py` | Genera docs/COME-SI-USA.md, la pagina d'ingresso: che cosa si usa, quando e come, in una riga per cosa |
+| `consegne-progetto.py` | Consegne e incarichi del progetto, indipendenti da account e sessioni |
 | `controllo-rilascio.py` | Lista di controllo prima del rilascio: per ogni voce dice presente, assente, non applicabile o da dichiarare |
 | `detect-ssh-profiles.py` | Rileva i profili SSH verso GitHub configurati su QUESTA macchina, in sola lettura |
 | `fonti-a-monte.py` | Tutto ciò che il sistema prende da altri, e quando cambia |
@@ -302,6 +303,7 @@ Quelli che `chiudi` e gli hook lanciano da sé non vanno ricordati: sono qui per
 | `lint-md-commands.py` | Lint dei comandi di shell dentro i blocchi recintati dei file Markdown |
 | `lint-md-tables.py` | Verifica la struttura delle tabelle Markdown: celle su riga sola e colonne complete |
 | `lint-strumenti.py` | Lint degli strumenti Python del template con ruff, alle regole predefinite |
+| `memoria-sessione.py` | Memoria di sessione: punti fermi e file di ripresa iniettati, conservati e recuperabili |
 | `miniera-novita.py` | Elenca i repository nominati nei thread di scouting che il registro delle fonti non conosce ancora |
 | `misura-istruzioni.py` | Misura il carico degli instruction file che Claude Code legge a ogni avvio di sessione |
 | `passata-in-sospeso.py` | Dice se il .claude del template e avanti rispetto all'ultima passata di allineamento |
@@ -320,9 +322,11 @@ Quelli che `chiudi` e gli hook lanciano da sé non vanno ricordati: sono qui per
 | `sync-codex-skills.py` | Mantiene i wrapper Codex allineati alle skill canoniche del progetto |
 | `tema_progetto.py` | Quale design system usa il progetto: la sola regola, per tutti i generatori del template |
 | `test-agenti-terminale.py` | Esegue nel template le prove del pacchetto agenti-terminale che nessun controllo lanciava |
+| `test-apertura-consegne.py` | Prove dell'apertura di sessione con consegne pendenti: verifica-ripresa le legge e le dichiara |
 | `test-documenti-personali.py` | Esegue nel template le prove degli strumenti che attuano la regola dei documenti personali |
 | `test-identita-personali.py` | Nessun identificativo personale nei file che il template propaga, né in un commit di un progetto |
 | `test-parita.py` | Le prove di parità fra Claude Code e Codex, una per riga della matrice e per client |
+| `test_consegne.py` | Prove del registro delle consegne di progetto, consegne-progetto.py: scrittura, ricevute, subentro |
 | `test_stato_vulnerabilita.py` | Prove di stato-vulnerabilita.py: un rapporto assente, scaduto o di altro codice non vale come controllo superato |
 | `trasporto-ssh.ps1` | Trasporto comune di allinea-tutti.ps1 e chiudi-allineamento.ps1: fa girare la stessa |
 | `verifica-milestone.py` | Perimetro di chiusura: inventario verificabile, stage preservato e avvisi didattici |

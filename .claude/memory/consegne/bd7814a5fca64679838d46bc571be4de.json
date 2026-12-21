@@ -1,0 +1,30 @@
+{
+  "schema": "project-handoff-1",
+  "tipo": "consegna",
+  "id": "bd7814a5fca64679838d46bc571be4de",
+  "creato_utc": "2026-12-16T10:41:09.165589+00:00",
+  "titolo": "Lezioni di IntraLino e due correzioni nel working tree del template",
+  "sintesi": "Otto lezioni aperte da IntraLino (L-001..L-008), due correzioni già nel working tree (documento.css per i diagrammi, check-eol per i sottomoduli) e tre difetti del lavoro sulle consegne da correggere prima del commit; poi allinea-tutti su tutti i progetti.",
+  "origine": {
+    "branch": "main",
+    "commit": "40df0d44e55d1d3c1e30659479789de43c44c2b7"
+  },
+  "file": [
+    {
+      "percorso": "_notes/da-intralino-2026-12-16/RICHIESTA.md",
+      "sha256": "50545d76b172b144a2a5f8b1a423675202fa3aaddd4bdb28cad8f0d162995ca3"
+    },
+    {
+      "percorso": "_notes/da-intralino-2026-12-16/lezioni-template-intralino.md",
+      "sha256": "4f99070f5a31a84eaf762e9f4180a0fcfb9713b86a5a4f74207af6ca7bba2e46"
+    }
+  ],
+  "prossimi_passi": [
+    "Leggere RICHIESTA.md",
+    "Correggere i tre difetti di L-008 nel lavoro sulle consegne",
+    "Recepire o scartare L-001..L-008 con lezioni-template",
+    "Committare il template",
+    "Lanciare allinea-tutti.ps1 a vuoto, poi con -Applica",
+    "Riconciliare la consegna"
+  ]
+}

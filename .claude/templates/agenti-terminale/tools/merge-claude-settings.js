@@ -46,6 +46,14 @@ function fallisci(messaggio) {
   process.exit(1);
 }
 
+// Dal 2026-12-18: --memoria=<percorso di memoria-sessione.py>, argomento con nome perche' i
+// posizionali precedenti sono facoltativi. Registra lo strumento su SessionStart, PostToolUse e Stop
+// di ogni sessione dell'account: inietta punti fermi e testa del file di ripresa all'apertura, dopo
+// /clear e dopo una compattazione, e ne conserva ogni versione. Prima l'iniezione dipendeva da hook
+// di progetto attivi in 5 progetti su 49, e nessuna versione passata si conservava.
+const argMemoria = process.argv.find((a) => a.startsWith('--memoria='));
+const percorsoMemoria = argMemoria ? argMemoria.slice('--memoria='.length) : '';
+process.argv = process.argv.filter((a) => !a.startsWith('--memoria='));
 const percorso = process.argv[2];
 const percorsoWipe = process.argv[3];
 const percorsoPosta = process.argv[4] || '';
@@ -115,6 +123,17 @@ if (percorsoCraft) {
   impostazioni.hooks.SessionStart = altri.concat([
     { matcher: 'startup', hooks: [{ type: 'command', command: 'python "' + percorsoCraft + '" rileva --hook' }] }
   ]);
+}
+
+if (percorsoMemoria) {
+  const comando = 'python "' + percorsoMemoria + '" hook';
+  for (const evento of ['SessionStart', 'PostToolUse', 'Stop']) {
+    const altri = (Array.isArray(impostazioni.hooks[evento]) ? impostazioni.hooks[evento] : [])
+      .filter((g) => !JSON.stringify(g).includes('memoria-sessione.py'));
+    impostazioni.hooks[evento] = altri.concat([
+      { hooks: [{ type: 'command', command: comando, timeout: evento === 'SessionStart' ? 20 : 10 }] }
+    ]);
+  }
 }
 
 const permessiScratchpad = [

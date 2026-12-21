@@ -1,0 +1,31 @@
+{
+  "schema": "project-handoff-1",
+  "tipo": "consegna",
+  "id": "5272c67b2d594578b25c18c0ec76f3ba",
+  "creato_utc": "2026-12-16T09:57:53.820193+00:00",
+  "titolo": "Collaborazione persistente, lotto pronto da riconciliare",
+  "sintesi": "Implementazione e prove conservate; distribuzione globale e collaborazione reale ancora da riscontrare. Nessun commit automatico.",
+  "origine": {
+    "branch": "main",
+    "commit": "40df0d44e55d1d3c1e30659479789de43c44c2b7"
+  },
+  "file": [
+    {
+      "percorso": "docs/collaborazione-persistente.md",
+      "sha256": "b29effefc8fdd63e725c8b4ea0d71e4452f8d22f03d7976ae5f5745f89393aff"
+    },
+    {
+      "percorso": ".claude/templates/tools/consegne-progetto.py",
+      "sha256": "b98ae976081b5eb980df6297c6fbb596c63ea29ff946bb029c2d07b9b6441567"
+    },
+    {
+      "percorso": ".claude/templates/parita-client.json",
+      "sha256": "057df8c3f62197807e929b7243570ed1b5b4b679b0e3f6016d54e6ba4cabb602"
+    }
+  ],
+  "prossimi_passi": [
+    "Leggere il fascicolo finale del 16 dicembre e le prove nel dossier privato di consegna",
+    "Concordare incarichi e trasferimento dei riferimenti privati prima di lavoro dipendente",
+    "Integrare il lotto con gli altri aggiornamenti del template e distribuire solo dopo il versionamento autorizzato"
+  ]
+}

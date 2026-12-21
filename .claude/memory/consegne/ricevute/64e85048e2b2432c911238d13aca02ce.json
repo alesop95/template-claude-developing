@@ -1,0 +1,10 @@
+{
+  "schema": "project-handoff-1",
+  "tipo": "ricevuta",
+  "id": "64e85048e2b2432c911238d13aca02ce",
+  "creato_utc": "2026-12-16T10:06:31.107984+00:00",
+  "consegna_id": "5272c67b2d594578b25c18c0ec76f3ba",
+  "consegna_sha256": "c0ecdcfafd74a716320cc0318a0666a443b7a3bf09e919cb7ed2eef9f56803b9",
+  "nota": "_notes/progetti-collegati/da-log-collector-consegne-20261216/NOTA-RICONCILIAZIONE.md",
+  "nota_sha256": "ae7931aa720869fd9ffe3a8e8b808d4d53a761fa1f60291b55447c6025232a35"
+}

@@ -68,30 +68,45 @@ def voce_craft(craft: Path) -> dict:
                                               "timeout": 15, "statusMessage": "Controllo delle applicazioni Craft"}]}
 
 
+MEMORIA = "memoria-sessione.py"
+MEMORIA_PROTETTA = "C:/ProgramData/memoria-sessione/memoria-sessione.py"
+
+
+def voce_memoria(memoria: Path, evento: str) -> dict:
+    return {"hooks": [{"type": "command", "command": f'python "{memoria.as_posix()}" hook',
+                       "timeout": 20 if evento == "SessionStart" else 10,
+                       "statusMessage": "Memoria di sessione: punti fermi e file di ripresa"}]}
+
+
 def _sostituisci(gruppi: list, segno: str, voce: dict) -> list:
     altri = [g for g in gruppi if not any(segno in str(h.get("command", "")) for h in g.get("hooks") or [])]
     return altri + [voce]
 
 
-def unisci(dati: dict, script: Path, radice: Path, craft: Path | None = None) -> dict:
+def unisci(dati: dict, script: Path, radice: Path, craft: Path | None = None, memoria: Path | None = None) -> dict:
     dati = json.loads(json.dumps(dati or {}))
     hooks = dati.setdefault("hooks", {})
     hooks["SessionEnd"] = _sostituisci(hooks.get("SessionEnd") or [], NOME_SCRIPT, voce_wipe(script, radice))
     if craft:
         hooks["SessionStart"] = _sostituisci(hooks.get("SessionStart") or [], CRAFT_APPS, voce_craft(craft))
+    if memoria:
+        for evento in ("SessionStart", "PostToolUse", "Stop"):
+            hooks[evento] = _sostituisci(hooks.get(evento) or [], MEMORIA, voce_memoria(memoria, evento))
     return dati
 
 
-def applica(radice: Path, script: Path, verifica: bool, craft: Path | None = None) -> list[str]:
+def applica(radice: Path, script: Path, verifica: bool, craft: Path | None = None,
+            memoria: Path | None = None) -> list[str]:
     azioni = []
     f = radice / "hooks.json"
     try:
         presenti = json.loads(f.read_text(encoding="utf-8-sig")) if f.is_file() else {}
     except ValueError:
         return [f"hooks.json non e' JSON valido, lasciato com'e': {f}"]
-    voluti = unisci(presenti, script, radice, craft)
+    voluti = unisci(presenti, script, radice, craft, memoria)
     if voluti != presenti:
-        cosa = "hook SessionEnd del wipe" + (" e SessionStart delle Craft" if craft else "")
+        cosa = "hook SessionEnd del wipe" + (" e SessionStart delle Craft" if craft else "") + \
+            (" e memoria di sessione" if memoria else "")
         azioni.append("hooks.json: " + cosa + " " + ("da scrivere" if verifica else "scritto"))
         if not verifica:
             f.write_text(json.dumps(voluti, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -153,6 +168,14 @@ def autotest() -> int:
         caso("craft: un percorso cambiato si sostituisce invece di sommarsi",
              len(d["hooks"]["SessionStart"]) == 1 and "D:/altrove" in d["hooks"]["SessionStart"][0]["hooks"][0]["command"])
         caso("craft: senza --craft l'hook gia' scritto resta", applica(radice, script, False) == [])
+        mem = Path("C:/ProgramData/memoria-sessione") / MEMORIA
+        applica(radice, script, False, craft, mem)
+        d = json.loads((radice / "hooks.json").read_text(encoding="utf-8"))
+        caso("memoria: una voce su SessionStart, PostToolUse e Stop",
+             all(sum(MEMORIA in json.dumps(g) for g in d["hooks"].get(e) or []) == 1
+                 for e in ("SessionStart", "PostToolUse", "Stop")), d["hooks"])
+        caso("memoria: le Craft restano accanto", any(CRAFT_APPS in json.dumps(g) for g in d["hooks"]["SessionStart"]))
+        caso("memoria: la seconda corsa non cambia niente", applica(radice, script, False, craft, mem) == [])
     print("codex-account: %d prove, %d fallite" % (len(esiti), esiti.count(False)))
     return 1 if esiti.count(False) else 0
 
@@ -163,13 +186,14 @@ def main(argv=None) -> int:
     ap.add_argument("--script", type=Path)
     ap.add_argument("--verifica", action="store_true")
     ap.add_argument("--craft", type=Path, help="copia protetta di craft-apps.py per l'hook di apertura")
+    ap.add_argument("--memoria", type=Path, help="copia protetta di memoria-sessione.py per apertura, scritture e fine turno")
     ap.add_argument("--autotest", action="store_true")
     a = ap.parse_args(argv)
     if a.autotest:
         return autotest()
     if not a.radice or not a.script:
         ap.error("servono --radice e --script")
-    for riga in applica(a.radice, a.script, a.verifica, a.craft):
+    for riga in applica(a.radice, a.script, a.verifica, a.craft, a.memoria):
         print(riga)
     return 0
 

@@ -123,6 +123,11 @@ Scrivi '' 'Gray'
 $craftProtetto = 'C:/ProgramData/craft-apps/craft-apps.py'
 $craftSorgente = (Resolve-Path (Join-Path $PSScriptRoot '..\..\craft-apps\tools')).Path
 $craftAvvisato = $false
+# Dal 2026-12-18 la memoria di sessione, con la stessa copia protetta delle Craft: Codex approva il
+# testo del comando e non lo script, quindi l'hook punta a un file che solo l'amministratore scrive.
+$memoriaProtetta = 'C:/ProgramData/memoria-sessione/memoria-sessione.py'
+$memoriaSorgente = (Resolve-Path (Join-Path $PSScriptRoot '..\..\tools')).Path
+$memoriaAvvisata = $false
 
 $quadro = @()
 foreach ($n in ($Account | Sort-Object -Unique)) {
@@ -206,6 +211,21 @@ foreach ($n in ($Account | Sort-Object -Unique)) {
       Scrivi ('    New-Item -ItemType Directory -Force "C:\ProgramData\craft-apps"; Copy-Item "' + $craftSorgente + '\craft-apps.py","' + $craftSorgente + '\craft_apps_comune.py" "C:\ProgramData\craft-apps\" -Force') 'Yellow'
       Scrivi '    icacls "C:\ProgramData\craft-apps" /inheritance:r /grant:r "*S-1-5-32-545:(OI)(CI)RX" "*S-1-5-18:(OI)(CI)F" "*S-1-5-32-544:(OI)(CI)F"' 'Yellow'
       $craftAvvisato = $true
+    }
+    if (Test-Path -LiteralPath $memoriaProtetta) {
+      $argAccount += @('--memoria', $memoriaProtetta)
+      $diversa = (Get-FileHash -LiteralPath $memoriaProtetta).Hash -ne (Get-FileHash -LiteralPath (Join-Path $memoriaSorgente 'memoria-sessione.py')).Hash
+      if ($diversa -and -not $memoriaAvvisata) {
+        Scrivi '  La copia protetta di memoria-sessione.py e'' piu'' vecchia del template. Da un terminale amministratore:' 'Yellow'
+        Scrivi ('    Copy-Item "' + $memoriaSorgente + '\memoria-sessione.py" "C:\ProgramData\memoria-sessione\" -Force') 'Yellow'
+        $memoriaAvvisata = $true
+      }
+    }
+    elseif (-not $memoriaAvvisata) {
+      Scrivi '  Memoria di sessione non installata in Codex: manca la copia protetta. Da un terminale amministratore:' 'Yellow'
+      Scrivi ('    New-Item -ItemType Directory -Force "C:\ProgramData\memoria-sessione"; Copy-Item "' + $memoriaSorgente + '\memoria-sessione.py" "C:\ProgramData\memoria-sessione\" -Force') 'Yellow'
+      Scrivi '    icacls "C:\ProgramData\memoria-sessione" /inheritance:r /grant:r "*S-1-5-32-545:(OI)(CI)RX" "*S-1-5-18:(OI)(CI)F" "*S-1-5-32-544:(OI)(CI)F"' 'Yellow'
+      $memoriaAvvisata = $true
     }
     foreach ($riga in @(& $python @argAccount)) {
       if (-not $riga) { continue }

@@ -1,0 +1,31 @@
+{
+  "schema": "project-handoff-1",
+  "tipo": "consegna",
+  "id": "e318e0d124fa42eab527d11aabfa9069",
+  "creato_utc": "2026-12-16T10:06:31.216418+00:00",
+  "titolo": "Punto finale per collaborazione persistente e lotto template",
+  "sintesi": "Contratto distribuibile e motore collaudati; leggere il fascicolo finale. Nessuna ricezione del nuovo agente, sincronizzazione fra computer o distribuzione globale presunta.",
+  "origine": {
+    "branch": "main",
+    "commit": "40df0d44e55d1d3c1e30659479789de43c44c2b7"
+  },
+  "file": [
+    {
+      "percorso": ".claude/skills/riprendi/CONSEGNE.md",
+      "sha256": "b29effefc8fdd63e725c8b4ea0d71e4452f8d22f03d7976ae5f5745f89393aff"
+    },
+    {
+      "percorso": "docs/collaborazione-persistente.md",
+      "sha256": "8feb7de366bb7b96bcaf986ee6f4b0f0519a203860bc385675ffe0c7fc3c80c0"
+    },
+    {
+      "percorso": ".claude/templates/tools/consegne-progetto.py",
+      "sha256": "b98ae976081b5eb980df6297c6fbb596c63ea29ff946bb029c2d07b9b6441567"
+    }
+  ],
+  "prossimi_passi": [
+    "Leggere il fascicolo finale e le prove del 16 dicembre nel dossier privato",
+    "Concordare incarichi e trasferimento di codice e riferimenti privati prima di lavoro dipendente",
+    "Integrare il lotto con gli altri aggiornamenti del template e distribuire dopo il versionamento autorizzato"
+  ]
+}
