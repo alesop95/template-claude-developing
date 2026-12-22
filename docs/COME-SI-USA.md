@@ -296,6 +296,7 @@ Quelli che `chiudi` e gli hook lanciano da sé non vanno ricordati: sono qui per
 | `gh-progetto.py` | Instrada GitHub CLI dal profilo privato del repository, senza switch globali |
 | `guida-grafica.py` | Genera la guida grafica del template: come lo si usa, per fasi e per filoni, e come gli strumenti si intrecciano |
 | `installa-chiudi.sh` | Installa il comando chiudi nel profilo Bash o Zsh senza fissare un repository |
+| `installa-plugin.py` | Installa sull'account della sessione i plugin che il progetto dichiara, per Claude Code e per Codex |
 | `latest-screenshot.ps1` | ============================================================================ |
 | `lezioni-template.py` | Le lezioni che un progetto istanziato deve al template, visibili da entrambe le parti |
 | `lint-cultura.py` | Le conversioni da testo a numero o a data che in PowerShell dipendono dalla cultura di sistema |

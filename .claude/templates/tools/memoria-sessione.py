@@ -282,15 +282,6 @@ def contesto(radice, sorgente, budget=TETTO_CONTESTO):
                           "esiste solo nei commit e si ricostruisce con `git show`; elenco completo con "
                           "`python .claude/templates/tools/memoria-sessione.py drift`." %
                           (len(giorni), ", ".join(giorni[-5:])))
-    if sorgente not in ("clear", "compact"):
-        try:
-            mancanti, come = plugin_mancanti(radice)
-        except Exception:  # noqa: BLE001 - un avviso in meno non ferma l'apertura
-            mancanti, come = [], ""
-        if mancanti:
-            avvisi.append("Il progetto dichiara plugin che questo account non ha installati: %s. %s. "
-                          "ISTRUZIONE PER L'AGENTE: dillo all'utente nella prima risposta, con il comando; "
-                          "la regola revisione-del-codice.md ne prescrive l'uso." % (", ".join(mancanti), come))
     if (sorgente not in ("clear", "compact") and not pf and not rp
             and (radice / ".claude/memory/progress.md").is_file()):
         avvisi.append("In _notes/ di questa macchina non ci sono né punti fermi né file di ripresa. Se il "

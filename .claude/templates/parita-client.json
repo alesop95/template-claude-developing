@@ -570,6 +570,7 @@
     ".claude/templates/tools/lint-strumenti.py",
     ".claude/templates/tools/misura-istruzioni.py",
     ".claude/templates/tools/presidio-segreti.py",
+    ".claude/templates/tools/installa-plugin.py",
     ".claude/templates/tools/revisione-registro.py",
     ".claude/templates/tools/render-diagrams.mjs",
     ".claude/templates/tools/retro-segnali.py",

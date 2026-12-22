@@ -4,7 +4,7 @@
 
 ## Come si legge
 
-Il template offre le proprie capacità in quattro forme, e questo documento le elenca tutte: 21 skill di sistema, che ogni progetto istanziato riceve; 111 voci di catalogo in 15 settori, che il gate propone e l'utente sceglie; 66 strumenti, che le skill e `chiudi` eseguono; e 320 fonti a monte, sorvegliate a ogni apertura di sessione. Per ogni skill e per ogni pacchetto ci sono cinque risposte: che cosa fa, come si usa, perché adottarlo, quando conviene e quando no. Il dettaglio di un pacchetto sta nel suo `README.md` sotto `.claude/templates/<nome>/`; quello di ogni fonte, con ciò che il template ne prende e la data dell'ultima verifica, in `.claude/templates/fonti-a-monte.md`.
+Il template offre le proprie capacità in quattro forme, e questo documento le elenca tutte: 21 skill di sistema, che ogni progetto istanziato riceve; 111 voci di catalogo in 15 settori, che il gate propone e l'utente sceglie; 67 strumenti, che le skill e `chiudi` eseguono; e 320 fonti a monte, sorvegliate a ogni apertura di sessione. Per ogni skill e per ogni pacchetto ci sono cinque risposte: che cosa fa, come si usa, perché adottarlo, quando conviene e quando no. Il dettaglio di un pacchetto sta nel suo `README.md` sotto `.claude/templates/<nome>/`; quello di ogni fonte, con ciò che il template ne prende e la data dell'ultima verifica, in `.claude/templates/fonti-a-monte.md`.
 
 ## Skill di sistema
 
@@ -255,6 +255,7 @@ Stanno in `.claude/templates/tools/` e in un progetto istanziato in `tools/`. La
 | `gh-progetto.py` | Instrada GitHub CLI dal profilo privato del repository, senza switch globali. |
 | `guida-grafica.py` | Genera la guida grafica del template: come lo si usa, per fasi e per filoni, e come gli strumenti si intrecciano. |
 | `installa-chiudi.sh` | Installa il comando chiudi nel profilo Bash o Zsh senza fissare un repository. |
+| `installa-plugin.py` | Installa sull'account della sessione i plugin che il progetto dichiara, per Claude Code e per Codex. |
 | `latest-screenshot.ps1` | ============================================================================ |
 | `lezioni-template.py` | Le lezioni che un progetto istanziato deve al template, visibili da entrambe le parti. |
 | `lint-cultura.py` | Le conversioni da testo a numero o a data che in PowerShell dipendono dalla cultura di sistema. |

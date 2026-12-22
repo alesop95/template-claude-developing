@@ -1071,6 +1071,55 @@ def main():
             esiti.append({"file": ".codex/config.toml", "template": None, "esito": "CONFLITTO",
                           "nota": f".codex/config.toml non leggibile ({e}): plugin per Codex non scritti"})
 
+    # 8d. gli hook di sessione dichiarati in hook-progetto.json: cassetta delle sessioni e controllo
+    # delle applicazioni Craft. Dal 2026-12-22 stanno nel progetto e non solo negli account, cosi'
+    # partono con qualunque account e su qualunque macchina. Si fondono sopra il settings.json gia'
+    # scritto dai passi 8b e 8c, e solo quando lo strumento che chiamano esiste nel progetto.
+    dich_hook = tpl / ".claude/templates/hook-progetto.json"
+    if dich_hook.is_file() and (prj / ".claude").is_dir():
+        rel_set = ".claude/settings.json"
+        try:
+            voci = json.loads(dich_hook.read_text(encoding="utf-8")).get("hook", [])
+            prec = next((e for e in esiti if e.get("file") == rel_set and "_dati" in e), None)
+            dest_set = prj / rel_set
+            if prec is not None:
+                base = prec["_dati"].decode("utf-8") if isinstance(prec["_dati"], bytes) else prec["_dati"]
+            else:
+                base = dest_set.read_text(encoding="utf-8-sig") if dest_set.is_file() else ""
+            dati = json.loads(base) if base.strip() else {}
+            prima = json.dumps(dati, sort_keys=True)
+            hooks = dati.setdefault("hooks", {})
+            # Conta anche lo strumento che questa stessa passata sta per scrivere, altrimenti in un
+            # progetto nuovo l'hook arriverebbe solo alla passata dopo e la prima non sarebbe idempotente.
+            in_arrivo = {e.get("file") for e in esiti if e.get("esito") not in ("CONFLITTO", "RIMOSSO", "UGUALE")}
+            for v in voci:
+                if not ((prj / v["richiede"]).is_file() or v["richiede"] in in_arrivo):
+                    continue
+                marca = Path(v["richiede"]).name
+                comando = ("if python3 -c '' >/dev/null 2>&1; then PY=python3; else PY=python; fi; "
+                           f"\"$PY\" \"$CLAUDE_PROJECT_DIR/{v['richiede']}\" {v['argomenti']} || true")
+                gruppi = [g for g in hooks.get(v["evento"], [])
+                          if not any(marca in str(h.get("command", "")) and v["argomenti"].split()[0] in str(h.get("command", ""))
+                                     for h in (g.get("hooks") or []))]
+                gruppo = {"hooks": [{"type": "command", "command": comando, "timeout": v["timeout"]}]}
+                if v.get("matcher"):
+                    gruppo = {"matcher": v["matcher"], **gruppo}
+                # Il gruppo della memoria di sessione resta ultimo, come lo mette il passo 8b:
+                # altrimenti la passata dopo lo risposterebbe e non sarebbe idempotente.
+                mem = [g for g in gruppi if "memoria-sessione.py" in json.dumps(g)]
+                hooks[v["evento"]] = [g for g in gruppi if g not in mem] + [gruppo] + mem
+            if json.dumps(dati, sort_keys=True) != prima:
+                nuovo = (json.dumps(dati, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+                if prec is not None:
+                    prec["_dati"] = nuovo
+                else:
+                    esiti.append({"file": rel_set, "template": None,
+                                  "esito": "VECCHIO" if dest_set.is_file() else "NUOVO", "_dati": nuovo,
+                                  "nota": "hook di sessione del progetto (cassetta, Craft)"})
+        except (OSError, ValueError, KeyError, UnicodeDecodeError) as e:
+            esiti.append({"file": rel_set, "template": None, "esito": "CONFLITTO",
+                          "nota": f"hook-progetto non fusi ({e})"})
+
     # applicazione
     if a.applica:
         for e in esiti:
