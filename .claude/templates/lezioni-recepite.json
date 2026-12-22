@@ -1645,6 +1645,14 @@
     "parita": "nessuna: strumento a riga di comando, identico nei due client, elencato fra gli strumenti condivisi"
   },
   {
+    "progetto": "99584906c0b6",
+    "id": "L-028",
+    "commit": "dea63b1",
+    "data": "2026-12-21",
+    "dove": ".claude/templates/tools/memoria-sessione.py",
+    "parita": "memoria-sessione"
+  },
+  {
     "progetto": "ae8dd2775ccf",
     "id": "L-001",
     "commit": "",
@@ -1713,6 +1721,14 @@
     "commit": "",
     "data": "2026-10-20",
     "dove": "templates/tools/lint-cultura.py, lanciato da chiudi-sessione: blocca nel template, avvisa nei progetti"
+  },
+  {
+    "progetto": "b9fa6c9a7e82",
+    "id": "L-005",
+    "commit": "",
+    "data": "2026-12-21",
+    "dove": ".claude/templates/analisi-codice/tools/report-universale.py",
+    "parita": "formato-report-universale"
   },
   {
     "progetto": "bae518523f0d",

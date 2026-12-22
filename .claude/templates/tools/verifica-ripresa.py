@@ -602,8 +602,13 @@ def dopo_azzeramento(radice, sorgente):
     # versione. L'hook di account dello stesso strumento tace nei progetti la cui copia porta questa
     # marca, così il testo non entra due volte. Sotto resta il comportamento precedente, per una
     # copia isolata di questo file.
-    memoria = os.path.join(os.path.dirname(os.path.abspath(__file__)), "memoria-sessione.py")
-    if os.path.isfile(memoria):
+    # Nel template i due strumenti stanno nella stessa cartella; in un progetto questo file è
+    # copiato in tools/ e memoria-sessione.py resta in .claude/templates/tools/, una cartella sopra.
+    qui = os.path.dirname(os.path.abspath(__file__))
+    memoria = next((c for c in (os.path.join(qui, "memoria-sessione.py"),
+                                os.path.join(qui, os.pardir, ".claude", "templates", "tools", "memoria-sessione.py"))
+                    if os.path.isfile(c)), "")
+    if memoria:
         try:
             import importlib.util
             spec = importlib.util.spec_from_file_location("memoria_sessione", memoria)

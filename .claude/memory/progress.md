@@ -27,3 +27,13 @@ Misure: autotest di `memoria-sessione.py` 22/22, `verifica-ripresa.py` 42/42, `t
 **File:** `memoria-sessione.py`, `verifica-ripresa.py`, `allinea-dal-template.py`, `verifica-parita.py`, `test-parita.py`, `tests/test_parita_passata.py`, `parita-client.json`, `.claude/settings.json`, `.codex/hooks.json`, skill `riprendi`, più i file delle altre sessioni.
 
 **Template:** recepisce la lezione L-028 di un progetto istanziato.
+
+## 2026-12-21 - Allineamento della memoria di sessione: due difetti trovati nei progetti
+
+La passata con `-Applica` sui progetti pronti ha scritto l'aggancio di progetto a memoria-sessione e lo ha portato a Codex, ma ventuno progetti sono finiti in prove fallite: nel progetto `tools/verifica-ripresa.py` sta in `tools/` e `memoria-sessione.py` in `.claude/templates/tools/`, mentre la ricerca guardava solo accanto al file, come nel template. Due prove su 42 fallivano in ciascun progetto, nessuna nel template. Ora la ricerca prova anche `../.claude/templates/tools/`: 42 su 42 nel template e in tre progetti verificati a mano. Secondo difetto, trovato al primo caricamento di un progetto senza commit: `lint-memoria.py` cadeva perché `git log` esce con 128 senza HEAD; ora non confronta niente quando HEAD non c'è.
+
+Terzo, ai controlli di chiusura: `verifica-parita.py` cadeva con UnicodeEncodeError stampando l'uscita di una prova sulla console cp1252, e risultava rossa per la console invece che per la parità; ora stampa con sostituzione dei caratteri mancanti.
+
+**File:** `.claude/templates/tools/verifica-ripresa.py`, `.claude/templates/tools/verifica-parita.py`, `.claude/templates/memoria-di-progetto/tools/lint-memoria.py`, `.claude/templates/lezioni-recepite.json`.
+
+**Template:** nessuna.

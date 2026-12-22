@@ -195,4 +195,10 @@ def main(argv=None) -> int:
 
 
 if __name__ == "__main__":
+    # L'uscita di una prova può contenere caratteri che la console cp1252 di Windows non ha: senza
+    # questo la stampa del riepilogo cadeva con UnicodeEncodeError e la verifica risultava rossa
+    # per la console, non per la parità (osservato il 2026-12-21).
+    for flusso in (sys.stdout, sys.stderr):
+        if hasattr(flusso, "reconfigure"):
+            flusso.reconfigure(errors="replace")
     sys.exit(main())
