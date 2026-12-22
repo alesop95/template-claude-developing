@@ -51,3 +51,17 @@ Il primo commit di un progetto con 723 file si fermava su Windows: `chiudi-sessi
 **File:** `.claude/templates/tools/chiudi-sessione.ps1`, `.claude/templates/tools/verifica-milestone.py`, `.claude/templates/tools/tests/test_milestone_scope.py`, `.claude/templates/tools/presidio-segreti.py`, `.claude/templates/tools/allinea-tutti.ps1`.
 
 **Template:** recepisce la lezione L-006 di un progetto istanziato; le lezioni sugli altri due difetti stanno nel registro del progetto che li ha osservati.
+
+## 2026-12-22 - Plugin di qualità del codice dichiarati nel progetto, revisione prima di chiudi
+
+Decisione del proprietario: i plugin del filone qualità del codice valgono in ogni progetto e su ogni client, e prima di una milestone il codice si revisiona. Fino a oggi stavano solo nel catalogo, e sui tre account Claude era installato soltanto superpowers: nessun agente li usava.
+
+`plugin-progetto.json` elenca marketplace e plugin: superpowers, code-simplifier, ponytail e andrej-karpathy-skills. Il passo 8c di `allinea-dal-template.py` li fonde nel `.claude/settings.json` del progetto (`extraKnownMarketplaces`, `enabledPlugins`) e scrive per Codex un blocco delimitato in `.codex/config.toml`, che Codex legge per i progetti fidati. Non spegne un plugin che il progetto ha messo a false e non ripete una tabella TOML già definita dal progetto. Provato con Codex 0.172 in una configurazione temporanea: dopo `codex plugin marketplace upgrade` i quattro plugin risultano installati e attivi, compresi i tre nel formato di Claude. `memoria-sessione.py` all'apertura elenca i plugin dichiarati che l'account della sessione non ha installati, con il comando per Claude o per Codex. Il template dichiara gli stessi plugin per sé.
+
+La regola sempre attiva `revisione-del-codice.md` prescrive `/code-review` in Claude Code e `/review` in Codex prima di proporre `chiudi` su codice, la registrazione con `revisione-registro.py` e la revisione retroattiva a lotti del codice scritto prima. Il passo `revisione` del pre-commit avvisa, senza bloccare, per i file di codice in stage che nessuna revisione registrata ha visto.
+
+Prove: `tests/test_plugin_progetto.py` (fusione, rispetto di un plugin spento, convivenza con l'aggancio della memoria, idempotenza, blocco Codex valido e stabile) e l'autotest di `revisione-registro.py`.
+
+**File:** `.claude/templates/plugin-progetto.json`, `.claude/templates/tools/allinea-dal-template.py`, `.claude/templates/tools/memoria-sessione.py`, `.claude/templates/tools/revisione-registro.py`, `.claude/templates/tools/tests/test_plugin_progetto.py`, `.claude/templates/readme-sync/githooks/pre-commit.d/revisione`, `.githooks/pre-commit.d/revisione`, `.claude/rules/revisione-del-codice.md`, `.claude/settings.json`, `.codex/config.toml`, `.claude/templates/PACKAGES.md`, `.claude/templates/parita-client.json`, `docs/RIFERIMENTO.md`, `docs/COME-SI-USA.md`.
+
+**Template:** nessuna.

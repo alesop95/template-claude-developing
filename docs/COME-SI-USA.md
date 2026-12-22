@@ -310,6 +310,7 @@ Quelli che `chiudi` e gli hook lanciano da sé non vanno ricordati: sono qui per
 | `presidio-segreti.py` | Presidio dei segreti: gitleaks più regole per forma sulla prosa, prima di ogni commit |
 | `pulisci-scratchpad.py` | Toglie file e cartelle temporanei dentro lo scratchpad di una sessione di Claude Code o di Codex |
 | `retro-segnali.py` | I segni di fatica di una sessione, letti dalla sua trascrizione, per la retrospettiva |
+| `revisione-registro.py` | Registro della revisione del codice prima di una milestone |
 | `riferimento.py` | Genera il riferimento completo del template: ogni skill, pacchetto, strumento e fonte, con come, perché, quando e quando no |
 | `rigenera_sicuro.py` | Scrittura dei file generati senza perdere il testo che il generatore non produce |
 | `riscrittura-storia.py` | Toglie righe note da tutta la storia di un repository, con copia, verifica, pubblicazione e ancore |
