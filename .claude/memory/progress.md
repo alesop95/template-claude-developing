@@ -37,3 +37,17 @@ Terzo, ai controlli di chiusura: `verifica-parita.py` cadeva con UnicodeEncodeEr
 **File:** `.claude/templates/tools/verifica-ripresa.py`, `.claude/templates/tools/verifica-parita.py`, `.claude/templates/memoria-di-progetto/tools/lint-memoria.py`, `.claude/templates/lezioni-recepite.json`.
 
 **Template:** nessuna.
+
+## 2026-12-22 - Passata generale: tre difetti degli strumenti trovati nei progetti
+
+La passata con la memoria di sessione è arrivata a 36 progetti locali e 2 remoti; restano fuori quelli con una sessione aperta o con lavoro in corso sugli stessi file. Tre difetti trovati strada facendo, corretti qui.
+
+Il primo commit di un progetto con 723 file si fermava su Windows: `chiudi-sessione.ps1` passava i percorsi a `git add` come argomenti, una riga di 40.863 caratteri contro un limite di 32.767. La correzione, scritta da una sessione Codex nel progetto e portata qui, passa i percorsi su stdin delimitati da NUL con `verifica-milestone.py --prepara-stage` e controlla che lo stage coincida col perimetro. Due prove nuove in `tests/test_milestone_scope.py`: 800 percorsi oltre il limite vanno in stage, e uno stage diverso dal perimetro si ferma; il metodo vecchio sullo stesso caso fallisce con l'errore 206 di Windows.
+
+`presidio-segreti.py` fermava il commit dei progetti che lo ricevevano senza avere le eccezioni private, sui cinque esempi del proprio autotest. Ora le cinque impronte sono accettate solo dentro quel file, e l'autotest controlla che coincidano con gli esempi presenti: sullo stesso file in un repository senza eccezioni, prima 5 riscontri e ora zero.
+
+`allinea-tutti.ps1 -Solo` su pochi progetti non formava il consenso delle righe anteriori alla storia del template e dichiarava conflitti falsi. Con -Solo si aggiungono le righe comuni dell'ultima corsa che le aveva calcolate: su network-design da solo, 5 file tornano SUPERATO invece che CONFLITTO.
+
+**File:** `.claude/templates/tools/chiudi-sessione.ps1`, `.claude/templates/tools/verifica-milestone.py`, `.claude/templates/tools/tests/test_milestone_scope.py`, `.claude/templates/tools/presidio-segreti.py`, `.claude/templates/tools/allinea-tutti.ps1`.
+
+**Template:** recepisce la lezione L-006 di un progetto istanziato; le lezioni sugli altri due difetti stanno nel registro del progetto che li ha osservati.
