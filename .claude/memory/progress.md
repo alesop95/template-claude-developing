@@ -65,3 +65,13 @@ Prove: `tests/test_plugin_progetto.py` (fusione, rispetto di un plugin spento, c
 **File:** `.claude/templates/plugin-progetto.json`, `.claude/templates/tools/allinea-dal-template.py`, `.claude/templates/tools/memoria-sessione.py`, `.claude/templates/tools/revisione-registro.py`, `.claude/templates/tools/tests/test_plugin_progetto.py`, `.claude/templates/readme-sync/githooks/pre-commit.d/revisione`, `.githooks/pre-commit.d/revisione`, `.claude/rules/revisione-del-codice.md`, `.claude/settings.json`, `.codex/config.toml`, `.claude/templates/PACKAGES.md`, `.claude/templates/parita-client.json`, `docs/RIFERIMENTO.md`, `docs/COME-SI-USA.md`.
 
 **Template:** nessuna.
+
+## 2026-12-22 - La guardia dello sporco legge le cartelle nuove file per file
+
+Dopo la passata del commit 524d5a8 due progetti sono rimasti fuori da `chiudi-allineamento` come albero-sporco. Avevano non committata la passata precedente, che aveva creato la cartella di test di analisi-codice; la passata nuova doveva aggiungervi un test, e `git status --porcelain` riporta una cartella non tracciata come `cartella/`, che la guardia confrontava per prefisso con i file da scrivere. Il file nuovo, che non esisteva ancora, risultava quindi lavoro di un'altra sessione. `Sporchi` ora usa `-uall`; l'autotest ha un caso con un repository vero. Rilanciata la passata sui due progetti: entrambi applicati.
+
+Deposita inoltre in questo registro la consegna di revisione retroattiva del codice (`.claude/memory/consegne/`), come negli altri 40 progetti.
+
+**File:** `.claude/templates/tools/allinea-tutti.ps1`, `.claude/memory/consegne/f21f04c6a92f410f8299accbba25c404.json`.
+
+**Template:** L-033 di un progetto istanziato.

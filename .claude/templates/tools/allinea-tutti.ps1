@@ -263,7 +263,10 @@ function Misura([string]$prj, [string]$json, [switch]$Scrivi) {
 # uno. Sei progetti su sette rimandavano l'allineamento per un conflitto che non esisteva.
 function Sporchi([string]$prj) {
   $out = @()
-  foreach ($r in @(Invoca-Git $prj status --porcelain)) {
+  # -uall: una cartella non tracciata si elenca file per file. Con la forma breve "cartella/" un
+  # file che la passata sta per creare li' dentro collideva con la cartella lasciata dalla passata
+  # precedente: il 2026-12-22 due progetti fermati per un test nuovo in una cartella di test nuova.
+  foreach ($r in @(Invoca-Git $prj status --porcelain -uall)) {
     if ($r.Length -lt 4) { continue }
     $p = $r.Substring(3).Trim()
     # Una rinomina si scrive "vecchio -> nuovo": conta la destinazione, che e' il file su disco.
@@ -416,6 +419,11 @@ if ($Autotest) {
   Caso 'un file che resta uguale non viene scritto, quindi non collide' @() (Collisione $esitiFinti @('.claude/rules/tre.md'))
   Caso 'un file da rimuovere collide se e sporco' @('tools/vecchio.py') (Collisione $esitiFinti @('tools/vecchio.py'))
   Caso 'una cartella non tracciata copre cio che sta sotto' @('.claude/skills/attrezzo/SKILL.md') (Collisione $esitiFinti @('.claude/skills/attrezzo/'))
+  $gitFinto = Join-Path ([IO.Path]::GetTempPath()) ('sporchi-' + [guid]::NewGuid().ToString('N'))
+  New-Item -ItemType Directory -Path (Join-Path $gitFinto 'tests') -Force | Out-Null
+  & git -C $gitFinto init -q 2>$null; Set-Content -LiteralPath (Join-Path $gitFinto 'tests/vecchio.py') -Value 'x'
+  Caso 'un file nuovo in una cartella non tracciata lasciata dalla passata non collide' @() (Collisione @([pscustomobject]@{ file = 'tests/nuovo.py'; esito = 'NUOVO' }) (Sporchi $gitFinto))
+  Remove-Item -LiteralPath $gitFinto -Recurse -Force -ErrorAction SilentlyContinue
 
   # Il trasporto verso le macchine raggiungibili via SSH, nelle parti che non chiedono una rete.
   $configFinta = "Host github-corp`n  HostName github.com`nHost vm-a vm-b`n  HostName 192.0.2.1`nHost *.interno`n  User x`nHost github.com`n  HostName github.com`nHost gh-lavoro`n  HostName ssh.github.com`nHost studio`n  HostName studio.lan"
