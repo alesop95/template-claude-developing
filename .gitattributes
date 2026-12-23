@@ -26,3 +26,8 @@
 # leggere le etichette di salto.
 *.bat text eol=crlf
 *.cmd text eol=crlf
+
+# Hook git senza estensione: sempre LF, anche su Windows.
+.githooks/** text eol=lf
+.claude/templates/readme-sync/githooks/** text eol=lf
+.claude/templates/gancio-globale/hooks/** text eol=lf
