@@ -28,6 +28,13 @@
       "richiede": ".claude/templates/tools/installa-plugin.py",
       "argomenti": "--hook",
       "timeout": 20
+    },
+    {
+      "evento": "SessionStart",
+      "matcher": "startup",
+      "richiede": ".claude/templates/tools/verifica-pacchetti.py",
+      "argomenti": "--hook",
+      "timeout": 20
     }
   ]
 }

@@ -1,0 +1,36 @@
+# Prove degli strumenti del template su Linux e su Windows a ogni push e a ogni richiesta di unione.
+# Nasce dall'audit del 2026-12-22, voce 9f: le prove Linux esistevano ma giravano solo a mano, e su
+# Windows quelle che simulano Linux si saltano. Una suite verde su una sola macchina non dice che
+# gli strumenti siano idempotenti sull'altra.
+name: prove-strumenti
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  prove:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # La passata di allineamento legge la storia del template per le fusioni a tre vie.
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dipendenze delle prove
+        run: python -m pip install --quiet pytest
+      - name: Identita' git per i repository di prova
+        run: |
+          git config --global user.name "prove"
+          git config --global user.email "prove@example.invalid"
+      - name: Prove degli strumenti
+        run: python -m pytest -q -p no:cacheprovider .claude/templates/tools/tests
