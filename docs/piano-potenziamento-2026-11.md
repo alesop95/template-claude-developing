@@ -181,3 +181,13 @@ Gli appunti sul DNS filtrante sono stati consegnati al livello privato del proge
 ## Decisioni del proprietario del 12/11
 
 La struttura a onde è confermata. La guida grafica segue l'identità del progetto: il design privato per i progetti privati, quello dell'organizzazione per i progetti dell'organizzazione, cioè la stessa regola con cui `craft-documento.py --stile auto` sceglie già il design dall'identità git. Il vault di base prende i plugin dei vault che esistono già sulla macchina del proprietario, da censire all'onda 2. I comandi di solo tono entrano nel pacchetto dei comandi come gli altri. L'ordine dei filoni dell'onda 4 non è stato fissato: si procede nell'ordine della tabella finché il proprietario non ne indica un altro.
+
+<!-- legami-filoni: inizio. Blocco generato da legami-filoni.py dai dati di docs/filoni.json: si corregge là, non qui. -->
+## Legami
+
+Questo filone, `comandi-ragionamento`, sta nell'[indice dei filoni](FILONI.md) con stato *aperto*. Settore di destinazione: Sviluppo, qualità e revisione del codice (da confermare).
+
+Pacchetti: [comandi-ragionamento](../.claude/templates/comandi-ragionamento/README.md).
+
+Filoni dello stesso settore: [filone-frontend-non-generico.md](filone-frontend-non-generico.md), [filoni-verticali.md](filoni-verticali.md), [filone-seo-per-siti.md](filone-seo-per-siti.md), [filone-sviluppo-google.md](filone-sviluppo-google.md).
+<!-- legami-filoni: fine -->

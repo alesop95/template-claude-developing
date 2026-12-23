@@ -31,3 +31,13 @@ Il perimetro del pacchetto è quindi misurato e non supposto: quindici concetti 
 ## Che cosa manca prima del catalogo
 
 Delle quattro domande per entrare nel catalogo, che stanno in `docs/FILONI.md`, la specifica consegnata risponde alle prime due, cioè che cosa fa lo strumento e a chi serve, e fissa le quattro prove che il pacchetto deve superare: corsa a vuoto che non scrive, documento cambiato che tocca le sole righe sue, parametro cambiato che produce due schede entrambe raggiungibili, sparizione a monte che marca superate le porzioni e conserva le schede. Restano la terza e la quarta domanda. Il costo va dichiarato per intero, dipendenze comprese, insieme ai caratteri che il pacchetto aggiungerebbe al carico di avvio di una sessione e al fatto che il modello gira in locale e nessun dato esce dalla macchina. E va scritto come si toglie, che per un pacchetto con una banca dati propria non è la cancellazione di qualche file.
+
+<!-- legami-filoni: inizio. Blocco generato da legami-filoni.py dai dati di docs/filoni.json: si corregge là, non qui. -->
+## Legami
+
+Questo filone, `lettura-ancorata`, sta nell'[indice dei filoni](FILONI.md) con stato *aperto*. Settore di destinazione: Fonti, ricerca e corpus documentali.
+
+Pacchetti: [doc-ingest](../.claude/templates/doc-ingest/README.md). Regole: [documenti-personali](../.claude/rules/documenti-personali.md).
+
+Filoni dello stesso settore: [filoni-verticali.md](filoni-verticali.md), [filone-scrittura-accademica.md](filone-scrittura-accademica.md).
+<!-- legami-filoni: fine -->

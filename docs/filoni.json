@@ -1,0 +1,646 @@
+{
+  "_nota": "Fonte dei legami fra i filoni e il resto del template: settore dalla lista chiusa dei titoli ### di .claude/templates/PACKAGES.md, pacchetti come voci del catalogo, skill, regole e strumenti come file esistenti. legami-filoni.py --scrivi ne genera la tabella di docs/FILONI.md e il blocco «Legami» dei documenti; --check li confronta. Lo stato di un filone si aggiorna qui, non nella tabella. stato è uno fra aperto, chiuso e osservazione; situazione è il testo della colonna Stato; nota_settore dice perché il settore manca o è provvisorio. blocchi elenca i modelli dei documenti che ricevono il blocco «Legami»; per difetto tutti i documenti dei filoni.",
+  "versione": 1,
+  "indici": [
+    "docs/FILONI.md",
+    "README.md",
+    ".claude/templates/tools/README.md"
+  ],
+  "blocchi": [
+    "docs/*.md"
+  ],
+  "filoni": [
+    {
+      "id": "linux-observability",
+      "tema": "Macchine e osservabilità",
+      "filone": "Pacchetto `linux-observability`: metriche, log e console locali per macchine Linux, senza abbonamenti",
+      "stato": "aperto",
+      "situazione": "Specifica; pilota reale in corso nei progetti d'origine, pacchetto non rilasciato",
+      "settori": [
+        "Macchine e continuità operativa"
+      ],
+      "nota_settore": "",
+      "documenti": [
+        "docs/progetto-pacchetto-linux-observability.md"
+      ],
+      "pacchetti": [],
+      "skill": [],
+      "regole": [],
+      "strumenti": []
+    },
+    {
+      "id": "llm-locali-senza-gpu",
+      "tema": "Modelli locali senza GPU",
+      "filone": "Un modello locale che fa il lavoro meccanico senza consumare token di Claude, come servizio che uno script interroga a lotti (`colibri`); include il dimensionamento 16/32 GB",
+      "stato": "aperto",
+      "situazione": "Risolto il 2026-10-19: offload validato (Qwen3-Coder 91,7%), RAM conclusa (CPU-bound, 16 GB bastano), pacchetto `llm-local` collaudato; capacità d'uso in [offload-modello-locale.md](offload-modello-locale.md); riaperto per osservazione il 2026-12-22: Soup per l'addestramento, Grounded Docs come documentazione senza rete, Codex con `--oss` verso Ollama o LM Studio, tutti da misurare",
+      "settori": [
+        "Modelli locali e inferenza"
+      ],
+      "nota_settore": "",
+      "documenti": [
+        "docs/filone-llm-locali-senza-gpu.md"
+      ],
+      "pacchetti": [
+        "llm-local",
+        "instradamento-modelli",
+        "lavoro-a-lotti"
+      ],
+      "skill": [],
+      "regole": [
+        "token-economy"
+      ],
+      "strumenti": []
+    },
+    {
+      "id": "cybersecurity",
+      "tema": "Sicurezza informatica",
+      "filone": "Strumenti open source per l'assessment dei propri sistemi, per scopi etici: vulnerability assessment fatto in proprio come alternativa aperta a Nessus, poi log, risposta agli incidenti, hardening",
+      "stato": "aperto",
+      "situazione": "Aperto il 2026-10-16; censite sette famiglie (scanner, log, risposta agli incidenti, basi di conoscenza, hardening Windows, telemetria, segreti nei repository), gitleaks installato e provato il 2026-12-04, kit in quattro livelli, percorso di studio su roadmap.sh legato a un laboratorio locale; nessuno strumento di assessment provato. Funzione Govern: pacchetto `grc-skills` catalogato il 2026-10-27, skill di conformità a monte copiate per release e aggiornate ogni mese",
+      "settori": [
+        "Sicurezza informatica e assessment"
+      ],
+      "nota_settore": "",
+      "documenti": [
+        "docs/filone-cybersecurity.md",
+        "docs/filone-cybersecurity-censimento.md",
+        "docs/filone-cybersecurity-percorso.md"
+      ],
+      "pacchetti": [
+        "cyber-lab",
+        "grc-skills"
+      ],
+      "skill": [],
+      "regole": [
+        "security-permissions"
+      ],
+      "strumenti": [
+        "presidio-segreti.py"
+      ]
+    },
+    {
+      "id": "strumenti-agentici",
+      "tema": "Strumenti di lavoro degli agenti",
+      "filone": "Controllo di versione pensato per flussi agentici (Scion di Anthropic) e orchestrazione su Windows (Nimbalyst)",
+      "stato": "aperto",
+      "situazione": "Nimbalyst catalogato; Scion osservazione; tracciamento astratto del terminale proposto il 2026-10-27, da sviluppare; rassegna del 2026-12-22: riga `context7` riscritta con la via CLI, `agent-browser`, `npx skills`, `video-lens` e CLI-Anything in osservazione, `grill-me` e Claude Duet esclusi",
+      "settori": [
+        "Orchestrazione, sessioni e cataloghi di agenti"
+      ],
+      "nota_settore": "",
+      "documenti": [
+        "docs/filone-strumenti-agentici.md"
+      ],
+      "pacchetti": [
+        "nimbalyst",
+        "context7"
+      ],
+      "skill": [
+        "cerca-pacchetto",
+        "alberi-di-lavoro"
+      ],
+      "regole": [],
+      "strumenti": []
+    },
+    {
+      "id": "stack-benchmark",
+      "tema": "Stack full-stack collaudati",
+      "filone": "Astrarre dai progetti già allineati le soluzioni di stack e di gestione del version control che funzionano davvero, così il template le proponga con un benchmark tecnico reale alle spalle",
+      "stato": "aperto",
+      "situazione": "Aperto: prima passata del 2026-11-16 su trentotto progetti locali, un solo profilo con un benchmark in esercizio, quindi criterio di chiusura non raggiunto; i progetti nelle macchine virtuali non sono stati letti",
+      "settori": [
+        "Fondamenta e igiene del progetto"
+      ],
+      "nota_settore": "",
+      "documenti": [
+        "docs/filone-stack-benchmark.md"
+      ],
+      "pacchetti": [
+        "stack-profiles"
+      ],
+      "skill": [
+        "prove-che-misurano"
+      ],
+      "regole": [],
+      "strumenti": [
+        "allinea-tutti.ps1"
+      ]
+    },
+    {
+      "id": "crediti-inclusi-abbonamento",
+      "tema": "Economia dei fornitori di modelli",
+      "filone": "Crediti dell API di un fornitore inclusi in un abbonamento: meccanismo, conseguenze sul registro dei costi e lista di controllo per adottarli",
+      "stato": "osservazione",
+      "situazione": "Aperto il 2026-10-28; meccanismo letto alla fonte primaria e un collegamento reale eseguito, lista di controllo applicata a un solo progetto; osservazione, fuori dal catalogo",
+      "settori": [
+        "Economia del contesto e misura del consumo"
+      ],
+      "nota_settore": "",
+      "documenti": [
+        "docs/filone-crediti-inclusi-abbonamento.md"
+      ],
+      "pacchetti": [],
+      "skill": [],
+      "regole": [
+        "token-economy"
+      ],
+      "strumenti": []
+    },
+    {
+      "id": "prima-installazione-windows",
+      "tema": "Macchine e osservabilità",
+      "filone": "Prima installazione di un PC Windows: Win11Debloat e RemoveWindowsAI fissati per impronta dentro una catena con fotografie, profilo delle scelte e lettera fissa ai dischi esterni dei backup, preceduta dalla cancellazione sicura del disco vecchio con ShredOS e nwipe, non provata",
+      "stato": "aperto",
+      "situazione": "Aperto il 2026-11-25 dal mandato del proprietario; implementazione di riferimento in un progetto istanziato, Win11Debloat aggiornato al rilascio `2026.10.30` con parametri riletti dal codice; catena non provata su una macchina vergine",
+      "settori": [
+        "Macchine e continuità operativa"
+      ],
+      "nota_settore": "",
+      "documenti": [
+        "docs/filone-prima-installazione-windows.md"
+      ],
+      "pacchetti": [],
+      "skill": [],
+      "regole": [],
+      "strumenti": []
+    },
+    {
+      "id": "microcontrollori-e-microserver",
+      "tema": "Firmware e microserver",
+      "filone": "Strumenti didattici browser, prototipo MCU e host Linux a basso consumo",
+      "stato": "aperto",
+      "situazione": "Aperto il 2026-10-29 da un progetto istanziato; quattro fonti primarie lette, simulazioni e consumo non collaudati, licenze/condizioni da chiarire",
+      "settori": [
+        "Macchine e continuità operativa"
+      ],
+      "nota_settore": "IoT/firmware da definire prima del catalogo",
+      "documenti": [
+        "docs/filone-microcontrollori-e-microserver.md"
+      ],
+      "pacchetti": [],
+      "skill": [],
+      "regole": [],
+      "strumenti": []
+    },
+    {
+      "id": "lettura-ancorata",
+      "tema": "Lettura ancorata dei documenti",
+      "filone": "Un motore unico di lettura ancorata come pacchetto del template, installato nei tre progetti che ne hanno una copia propria, con due vault separati e nessuna mescolanza di dati",
+      "stato": "aperto",
+      "situazione": "Deciso dal proprietario il 2026-11-09 e registrato lo stesso giorno; specifica dell'idempotenza consegnata dal progetto di lavoro lo stesso giorno e attesa chiusa, con le chiavi dei quattro stadi, quattro difetti misurati, le quattro prove richieste e il confine motore/vault risolto (il motore finisce alla scheda); restano da dichiarare costo e modo di rimozione, cioè la terza e la quarta domanda; fuori dal catalogo",
+      "settori": [
+        "Fonti, ricerca e corpus documentali"
+      ],
+      "nota_settore": "",
+      "documenti": [
+        "docs/proposta-motore-lettura-ancorata.md"
+      ],
+      "pacchetti": [
+        "doc-ingest"
+      ],
+      "skill": [],
+      "regole": [
+        "documenti-personali"
+      ],
+      "strumenti": []
+    },
+    {
+      "id": "memoria-e-vault",
+      "tema": "Memoria e vault",
+      "filone": "La memoria di progetto come vault navigabile che più agenti leggono: metodo di Karpathy con Obsidian, superpowers prima del prompt zero, grafi di conoscenza, wiki persistente, agente personale",
+      "stato": "aperto",
+      "situazione": "Aperto: vault a pacchetto, video letti, confronto con le fonti a monte scritto il 2026-11-16 senza installarle; l'apertura in Obsidian è stata osservata il 2026-11-17, con un grafo di pochi archi perché i documenti si citavano fra apici inversi, come registra il [README del pacchetto](../.claude/templates/vault-di-progetto/README.md); dal 2026-12-22 i legami si scrivono come collegamenti con `legami-filoni.py`; resta la misura del costo per domanda; il 2026-12-22 `obsidian-skills` voce di catalogo, `obsidian-wiki` in osservazione, proposta in quattro parti per far leggere e scrivere il vault agli agenti, da provare",
+      "settori": [
+        "Scrittura, documentazione e tipografia",
+        "Fondamenta e igiene del progetto"
+      ],
+      "nota_settore": "",
+      "documenti": [
+        "docs/filone-memoria-e-vault.md"
+      ],
+      "pacchetti": [
+        "vault-di-progetto",
+        "knowledge-wiki",
+        "obsidian-skills",
+        "memoria-di-progetto"
+      ],
+      "skill": [
+        "riprendi"
+      ],
+      "regole": [
+        "chat-non-e-memoria",
+        "recupero-dei-fatti"
+      ],
+      "strumenti": [
+        "memoria-sessione.py"
+      ]
+    },
+    {
+      "id": "orchestrazione",
+      "tema": "Orchestrazione di più agenti",
+      "filone": "Far lavorare più agenti insieme al costo minimo, a monte di ogni progetto: meta-harness, cataloghi di reparti, modelli che decidono, tabella «quale strumento per quale lavoro»",
+      "stato": "osservazione",
+      "situazione": "Letto il 2026-11-16 e chiuso come osservazione: nessun meta-harness adottato, per il carico che portano; griglia dell'harness e tabella «quale strumento per quale lavoro» scritte; restano la ricerca su Reddit e dev.to, le prove delle skill e tre fonti non trovate",
+      "settori": [
+        "Orchestrazione, sessioni e cataloghi di agenti"
+      ],
+      "nota_settore": "",
+      "documenti": [
+        "docs/filone-orchestrazione.md"
+      ],
+      "pacchetti": [
+        "agenti-terminale",
+        "instradamento-modelli",
+        "lavoro-a-lotti"
+      ],
+      "skill": [
+        "cerca-pacchetto",
+        "gate-pacchetti"
+      ],
+      "regole": [
+        "token-economy"
+      ],
+      "strumenti": []
+    },
+    {
+      "id": "comandi-ragionamento",
+      "tema": "Comandi di ragionamento",
+      "filone": "I sedici comandi di analisi critica, decisione, stile e creatività, con parità fra Claude Code e Codex e il nativo usato dove esiste",
+      "stato": "aperto",
+      "situazione": "Aperto il 2026-11-12 dal mandato del proprietario; fonti lette a monte per descrizione, licenza e stato, niente installato o provato",
+      "settori": [
+        "Sviluppo, qualità e revisione del codice"
+      ],
+      "nota_settore": "da confermare",
+      "documenti": [
+        "docs/piano-potenziamento-2026-11.md"
+      ],
+      "pacchetti": [
+        "comandi-ragionamento"
+      ],
+      "skill": [],
+      "regole": [],
+      "strumenti": []
+    },
+    {
+      "id": "setup-del-client",
+      "tema": "Setup del client",
+      "filone": "Diagnosi della configurazione di Claude Code su Windows e Linux, dentro mappa e guida d'uso",
+      "stato": "aperto",
+      "situazione": "Aperto il 2026-11-12 dal mandato del proprietario; fonti lette a monte per descrizione, licenza e stato, niente installato o provato; procedura di diagnosi scritta il 2026-11-12 dai fatti della documentazione, non provata",
+      "settori": [
+        "Fondamenta e igiene del progetto"
+      ],
+      "nota_settore": "",
+      "documenti": [
+        "docs/filone-setup-del-client.md"
+      ],
+      "pacchetti": [
+        "hooks-starter"
+      ],
+      "skill": [
+        "identita-git"
+      ],
+      "regole": [
+        "security-permissions"
+      ],
+      "strumenti": [
+        "misura-istruzioni.py",
+        "verifica-portabilita.py"
+      ]
+    },
+    {
+      "id": "diagrammi-e-reti",
+      "tema": "Diagrammi e reti",
+      "filone": "Diagrammi draw.io mantenuti da sorgenti reali e visualizzazione interattiva di un'infrastruttura di rete",
+      "stato": "chiuso",
+      "situazione": "Chiuso il 2026-11-16: `drawio-skill` voce di catalogo; Mermaid, D2, il server MCP di draw.io, la topologia da NetBox e la mappa da scansione restano osservazioni con la regola di scelta. Niente provato",
+      "settori": [
+        "Artefatti visivi e documentali"
+      ],
+      "nota_settore": "",
+      "documenti": [
+        "docs/filoni-verticali.md"
+      ],
+      "pacchetti": [
+        "drawio-skill",
+        "diagram-design"
+      ],
+      "skill": [],
+      "regole": [],
+      "strumenti": []
+    },
+    {
+      "id": "modellazione-3d-e-cad",
+      "tema": "Modellazione 3D e CAD",
+      "filone": "Skill per Blender, illustrazioni isometriche e CAD da testo, con il programma CAD della suite Craft come prima scelta locale",
+      "stato": "chiuso",
+      "situazione": "Chiuso il 2026-11-16: `blender-skills` voce di catalogo, `anatomy` lo era già; `text-to-cad` osservazione, per l'installatore che agisce su ogni client e la telemetria predefinita. Niente provato",
+      "settori": [
+        "Artefatti visivi e documentali"
+      ],
+      "nota_settore": "",
+      "documenti": [
+        "docs/filoni-verticali.md"
+      ],
+      "pacchetti": [
+        "blender-skills",
+        "anatomy",
+        "craft-apps"
+      ],
+      "skill": [
+        "craft-apps"
+      ],
+      "regole": [],
+      "strumenti": []
+    },
+    {
+      "id": "documenti-e-fiscale",
+      "tema": "Documenti e fiscale",
+      "filone": "Piattaforma PDF locale e archivio documentale da ospitare in proprio, sotto la regola sui documenti personali",
+      "stato": "osservazione",
+      "situazione": "Chiuso il 2026-11-16 come osservazione: la piattaforma PDF e l'archivio documentale sono servizi da ospitare, materia del progetto che li ospita; per il lavoro sui PDF resta la suite Craft",
+      "settori": [
+        "Artefatti visivi e documentali"
+      ],
+      "nota_settore": "",
+      "documenti": [
+        "docs/filoni-verticali.md"
+      ],
+      "pacchetti": [
+        "craft-apps"
+      ],
+      "skill": [
+        "craft-apps"
+      ],
+      "regole": [
+        "documenti-personali"
+      ],
+      "strumenti": []
+    },
+    {
+      "id": "scrittura",
+      "tema": "Scrittura",
+      "filone": "Completezza del presidio sul testo generato rispetto alle skill uscite dopo `anti-slop`",
+      "stato": "chiuso",
+      "situazione": "Chiuso il 2026-11-16: risposta su humanizer scritta, con il cambiamento della 4.0.0; due skill archiviate come doppioni o in contrasto con il recap. La misura su testi veri non è stata fatta",
+      "settori": [
+        "Scrittura, documentazione e tipografia"
+      ],
+      "nota_settore": "",
+      "documenti": [
+        "docs/filoni-verticali.md"
+      ],
+      "pacchetti": [
+        "anti-slop",
+        "humanizer"
+      ],
+      "skill": [],
+      "regole": [],
+      "strumenti": []
+    },
+    {
+      "id": "web-design-e-animazione",
+      "tema": "Web design e animazione",
+      "filone": "Vocabolario di design per l'agente e video come codice",
+      "stato": "chiuso",
+      "situazione": "Chiuso il 2026-11-16: `impeccable` voce di catalogo; il video come codice resta osservazione, perché la sua licenza è a pagamento per un'organizzazione oltre tre dipendenti",
+      "settori": [
+        "Artefatti visivi e documentali"
+      ],
+      "nota_settore": "",
+      "documenti": [
+        "docs/filoni-verticali.md"
+      ],
+      "pacchetti": [
+        "impeccable"
+      ],
+      "skill": [],
+      "regole": [],
+      "strumenti": []
+    },
+    {
+      "id": "frontend-non-generico",
+      "tema": "Web design e animazione",
+      "filone": "Frontend fluido e non generico: una sola fonte di riferimento e una sola skill di revisione per progetto, il movimento come fonte specifica, librerie lasciate al progetto",
+      "stato": "aperto",
+      "situazione": "Aperto il 2026-12-22: `web-design-guidelines` voce di catalogo; unslop, skill di Emil Kowalski, Make Interfaces Feel Better, frontend-design di Anthropic, Motion AI Kit e Bklit UI in osservazione; Kokonut UI, ThinkUI, Uizze e canvas-design archiviati",
+      "settori": [
+        "Sviluppo, qualità e revisione del codice"
+      ],
+      "nota_settore": "",
+      "documenti": [
+        "docs/filone-frontend-non-generico.md"
+      ],
+      "pacchetti": [
+        "web-design-guidelines",
+        "impeccable"
+      ],
+      "skill": [],
+      "regole": [],
+      "strumenti": [
+        "guida-grafica.py"
+      ]
+    },
+    {
+      "id": "diagrammi-interattivi",
+      "tema": "Didattico",
+      "filone": "Diagrammi interattivi da un'idea, un piano o una codebase",
+      "stato": "chiuso",
+      "situazione": "Chiuso il 2026-11-16: la skill di diagrammi interattivi è archiviata come doppione di `diagram-design`",
+      "settori": [
+        "Apprendimento guidato"
+      ],
+      "nota_settore": "",
+      "documenti": [
+        "docs/filoni-verticali.md"
+      ],
+      "pacchetti": [
+        "diagram-design"
+      ],
+      "skill": [],
+      "regole": [],
+      "strumenti": []
+    },
+    {
+      "id": "full-stack-e-android",
+      "tema": "Sviluppo full-stack e Android",
+      "filone": "Lista di controllo prima del rilascio dentro `pipeline-app`, Python da senior, skill senior di Rust e Go, ambiente Android con emulatore accelerato",
+      "stato": "aperto",
+      "situazione": "Aperto: fonti lette il 2026-11-16 e chiuse come osservazioni o candidati; restano da costruire la lista di controllo del rilascio in `pipeline-app` e l'estensione del profilo Python",
+      "settori": [
+        "Sviluppo, qualità e revisione del codice"
+      ],
+      "nota_settore": "",
+      "documenti": [
+        "docs/filoni-verticali.md"
+      ],
+      "pacchetti": [
+        "pipeline-app",
+        "stack-profiles"
+      ],
+      "skill": [
+        "pipeline-app"
+      ],
+      "regole": [],
+      "strumenti": [
+        "controllo-rilascio.py"
+      ]
+    },
+    {
+      "id": "prompt-efficaci",
+      "tema": "Prompt efficaci",
+      "filone": "Studio di come sono scritti i prompt di sistema dei prodotti, da una raccolta di sola lettura",
+      "stato": "chiuso",
+      "situazione": "Chiuso il 2026-11-16: raccolta archiviata, perché di provenienza non verificabile e con un testo scritto per essere eseguito dal modello che la legge",
+      "settori": [],
+      "nota_settore": "nessuno: osservazione",
+      "documenti": [
+        "docs/filoni-verticali.md"
+      ],
+      "pacchetti": [],
+      "skill": [],
+      "regole": [],
+      "strumenti": []
+    },
+    {
+      "id": "laboratorio-di-casa",
+      "tema": "Laboratorio di casa",
+      "filone": "Filtro DNS su microcontrollore o su Linux, liste di blocco, collegamento fra macchine senza porte aperte; da propagare al progetto del laboratorio",
+      "stato": "osservazione",
+      "situazione": "Letto il 2026-11-16, osservazione: tre filtri DNS come servizi del progetto del laboratorio; la consegna della lettura a quel progetto è da fare",
+      "settori": [
+        "Macchine e continuità operativa"
+      ],
+      "nota_settore": "",
+      "documenti": [
+        "docs/filoni-verticali.md"
+      ],
+      "pacchetti": [],
+      "skill": [],
+      "regole": [],
+      "strumenti": []
+    },
+    {
+      "id": "trading",
+      "tema": "Trading",
+      "filone": "Modello di previsione sulle candele e skill di day trading; solo osservazione e conto simulato",
+      "stato": "osservazione",
+      "situazione": "Chiuso il 2026-11-16 come osservazione: solo conto simulato, nessuna chiave di un conto reale in sessione",
+      "settori": [],
+      "nota_settore": "nessuno: osservazione",
+      "documenti": [
+        "docs/filoni-verticali.md"
+      ],
+      "pacchetti": [],
+      "skill": [],
+      "regole": [],
+      "strumenti": []
+    },
+    {
+      "id": "ricerca-seo-curriculum-voce",
+      "tema": "Ricerca, SEO, curriculum, voce",
+      "filone": "Indici e mappe di articoli, alternativa aperta a NotebookLM, strumento SEO aperto, impianto per la ricerca di lavoro, sintesi vocale su CPU",
+      "stato": "osservazione",
+      "situazione": "Letto il 2026-11-16, osservazioni: taccuino di ricerca da ospitare, strumento SEO con dati a consumo, impianto per la ricerca di lavoro da leggere prima, sintesi vocale su CPU; i siti di indici non sono stati riletti",
+      "settori": [
+        "Fonti, ricerca e corpus documentali",
+        "Voce, audio e trascrizione"
+      ],
+      "nota_settore": "",
+      "documenti": [
+        "docs/filoni-verticali.md"
+      ],
+      "pacchetti": [
+        "notebooklm-bridge",
+        "voicestudio"
+      ],
+      "skill": [],
+      "regole": [],
+      "strumenti": []
+    },
+    {
+      "id": "scrittura-accademica",
+      "tema": "Scrittura accademica",
+      "filone": "Dalla ricerca al manoscritto: stesura e revisione di articoli e tesi con una fonte di riferimento e una skill di revisione già raggiungibili",
+      "stato": "aperto",
+      "situazione": "Aperto il 2026-12-22: nessuna skill nuova, `scientific-writing` e `peer-review` di `scientific-skills` come coppia di riferimento; PaperOrchestra, nelle due forme, in osservazione; restano il piano di tesi e il completamento di `deep-paper-reading`",
+      "settori": [
+        "Fonti, ricerca e corpus documentali"
+      ],
+      "nota_settore": "",
+      "documenti": [
+        "docs/filone-scrittura-accademica.md"
+      ],
+      "pacchetti": [
+        "scientific-skills",
+        "academic-researcher"
+      ],
+      "skill": [],
+      "regole": [],
+      "strumenti": []
+    },
+    {
+      "id": "seo-per-siti",
+      "tema": "SEO per siti",
+      "filone": "Assimilare il materiale SEO di un progetto personale dismesso, verificarlo sulla fonte primaria e dare al template il meglio senza doppioni",
+      "stato": "aperto",
+      "situazione": "Riaperto il 2026-12-22: `claude-seo` aggiornata alla v3.0.0 e riportata all'installazione per progetto, non offerta in Codex; `seo-audit` e `ai-seo` di marketingskills scartate come doppioni; `content-strategy`, `pricing` e il server MCP di Search Console in osservazione; Plausible da proporre ai siti; OpenSEO fuori. Punto aperto: la forma per progetto in Codex",
+      "settori": [
+        "Sviluppo, qualità e revisione del codice"
+      ],
+      "nota_settore": "",
+      "documenti": [
+        "docs/filone-seo-per-siti.md"
+      ],
+      "pacchetti": [
+        "claude-seo"
+      ],
+      "skill": [],
+      "regole": [],
+      "strumenti": []
+    },
+    {
+      "id": "nativo-prima-dello-scritto",
+      "tema": "Nativo dei client",
+      "filone": "Che cosa Claude Code e Codex fanno già da sé rispetto alle skill di sistema del template",
+      "stato": "osservazione",
+      "situazione": "Chiuso il 2026-11-16 come osservazione: nessun doppione fra le diciannove skill; tre conseguenze pratiche, fra cui gli hook nativi di Codex al posto del wrapper, da provare",
+      "settori": [
+        "Fondamenta e igiene del progetto"
+      ],
+      "nota_settore": "",
+      "documenti": [
+        "docs/filone-nativo-prima-dello-scritto.md"
+      ],
+      "pacchetti": [],
+      "skill": [
+        "riprendi",
+        "init-project-system"
+      ],
+      "regole": [],
+      "strumenti": []
+    },
+    {
+      "id": "sviluppo-google",
+      "tema": "Sviluppo su Google",
+      "filone": "Strumenti e lezioni per i progetti costruiti su Google Cloud e Firebase, a partire da Google Cloud CLI con un account per progetto scelto dal proprietario (`gcloud-progetto`), e le lezioni L-067..L-070 di un progetto istanziato",
+      "stato": "aperto",
+      "situazione": "Aperto il 2026-12-03 dal mandato del proprietario; strumento scritto e collaudato con un autotest nel progetto d'origine, installazione e login reali non ancora fatti; CLI di Firebase in osservazione",
+      "settori": [
+        "Sviluppo, qualità e revisione del codice"
+      ],
+      "nota_settore": "o un settore nuovo per le piattaforme cloud",
+      "documenti": [
+        "docs/filone-sviluppo-google.md"
+      ],
+      "pacchetti": [],
+      "skill": [
+        "identita-git"
+      ],
+      "regole": [],
+      "strumenti": []
+    }
+  ]
+}

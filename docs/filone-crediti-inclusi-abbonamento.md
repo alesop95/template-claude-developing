@@ -49,3 +49,11 @@ Si riapre quando un secondo progetto istanziato adotta la stessa dotazione, perc
 
 - web:https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers - documentazione del fornitore sui crediti inclusi nei piani ad abbonamento; letta il 2026-10-27.
 - web:https://www.anthropic.com/legal/credit-terms - termini supplementari sui crediti: natura promozionale, scadenza, non trasferibilità, assenza di valore monetario; letti il 2026-10-27.
+
+<!-- legami-filoni: inizio. Blocco generato da legami-filoni.py dai dati di docs/filoni.json: si corregge là, non qui. -->
+## Legami
+
+Questo filone, `crediti-inclusi-abbonamento`, sta nell'[indice dei filoni](FILONI.md) con stato *osservazione*. Settore di destinazione: Economia del contesto e misura del consumo.
+
+Regole: [token-economy](../.claude/rules/token-economy.md).
+<!-- legami-filoni: fine -->

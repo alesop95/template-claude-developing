@@ -53,3 +53,13 @@ Restano da leggere alla fonte i termini d'uso di EPSS, NVD, D3FEND, del Security
 Il settore proposto è «Sicurezza informatica e assessment», riconosciuto dalla domanda se l'oggetto del progetto sia la sicurezza di sistemi che il progetto amministra o è autorizzato a verificare, e non soltanto scrivere codice sicuro, che resta nel settore dello sviluppo. Il primo pacchetto candidato è `assessment-vulnerabilita`: una guida con le scelte dei quattro livelli, un file di parametri privato per i bersagli autorizzati, gli script di allestimento del laboratorio con versioni fissate e impronte, lo script che ordina i risultati con KEV, EPSS e CVSS, e un modello di rapporto che separa ciò che lo strumento dichiara da ciò che è stato verificato a mano. Il settore si apre con quella prima voce, quando avrà superato le quattro domande di `docs/FILONI.md` con almeno una prova nel laboratorio. Se il pacchetto porterà una regola sotto `.claude/rules/`, per esempio sull'autorizzazione e sulla riservatezza dei risultati, il suo peso in caratteri si misura e si dichiara nel catalogo prima del rilascio, per la guardia dei 100.000.
 
 [^1]: *Vulnerability assessment*, valutazione sistematica delle debolezze note di un sistema, di solito con scanner automatici, che elenca le vulnerabilità invece di provare a sfruttarle.
+
+<!-- legami-filoni: inizio. Blocco generato da legami-filoni.py dai dati di docs/filoni.json: si corregge là, non qui. -->
+## Legami
+
+Questo filone, `cybersecurity`, sta nell'[indice dei filoni](FILONI.md) con stato *aperto*. Settore di destinazione: Sicurezza informatica e assessment.
+
+Pacchetti: [cyber-lab](../.claude/templates/cyber-lab/README.md), [grc-skills](../.claude/templates/grc-skills/README.md). Regole: [security-permissions](../.claude/rules/security-permissions.md). Strumenti: [presidio-segreti.py](../.claude/templates/tools/presidio-segreti.py).
+
+Altri documenti del filone: [filone-cybersecurity-censimento.md](filone-cybersecurity-censimento.md), [filone-cybersecurity-percorso.md](filone-cybersecurity-percorso.md).
+<!-- legami-filoni: fine -->

@@ -85,3 +85,13 @@ Il mandato chiedeva una tabella che separi i lavori, sul modello delle immagini 
 ## Che cosa resta aperto
 
 La ricerca strutturata su Reddit e dev.to, che il mandato chiedeva per tarare il costo su un piano personale, non è stata fatta: la misura di questa sessione ne è un primo dato, non un sostituto. Lo scanner dello stesso autore della raccolta più grande va letto. La suite di prove delle tre skill va eseguita per intero, e il caso del gate su Linux. La soglia della riserva sulle cinque ore è stata impostata all'ottanta per cento nelle sei radici di account e nei valori di macchina lo stesso pomeriggio. Headcount, lo strumento di ricerca a passi verificati e il «DeepSeek Harness» restano non letti.
+
+<!-- legami-filoni: inizio. Blocco generato da legami-filoni.py dai dati di docs/filoni.json: si corregge là, non qui. -->
+## Legami
+
+Questo filone, `orchestrazione`, sta nell'[indice dei filoni](FILONI.md) con stato *osservazione*. Settore di destinazione: Orchestrazione, sessioni e cataloghi di agenti.
+
+Pacchetti: [agenti-terminale](../.claude/templates/agenti-terminale/README.md), [instradamento-modelli](../.claude/templates/instradamento-modelli/README.md), [lavoro-a-lotti](../.claude/templates/lavoro-a-lotti/README.md). Skill: [cerca-pacchetto](../.claude/skills/cerca-pacchetto/SKILL.md), [gate-pacchetti](../.claude/skills/gate-pacchetti/SKILL.md). Regole: [token-economy](../.claude/rules/token-economy.md).
+
+Filoni dello stesso settore: [filone-strumenti-agentici.md](filone-strumenti-agentici.md).
+<!-- legami-filoni: fine -->

@@ -33,3 +33,13 @@ Manca la prova: la procedura non è stata eseguita su un guasto vero o provocato
 ## 13/11/2026 - I progetti autorizzati seguono anche una radice nuova
 
 Il pacchetto agenti-terminale include ora un registro privato opzionale della macchina per le connessioni MCP di progetto. Entrambi gli installatori lo consultano; quello Codex aggiunge la sola fiducia per i percorsi elencati, mentre quello Claude verifica le definizioni e abilitazioni condivise nel progetto. Login, credenziali e permessi generali rimangono separati. La prova con installatore reale su profilo temporaneo crea una radice nuova e ne verifica la fiducia senza creare auth.json. Il controllo di non vacuità omette il richiamo al riconciliatore e osserva il fallimento della stessa prova. Dettagli nel [README del pacchetto](../.claude/templates/agenti-terminale/README.md). La diagnosi più ampia di questo filone rimane distinta da questa capacità implementata.
+
+<!-- legami-filoni: inizio. Blocco generato da legami-filoni.py dai dati di docs/filoni.json: si corregge là, non qui. -->
+## Legami
+
+Questo filone, `setup-del-client`, sta nell'[indice dei filoni](FILONI.md) con stato *aperto*. Settore di destinazione: Fondamenta e igiene del progetto.
+
+Pacchetti: [hooks-starter](../.claude/templates/hooks-starter/README.md). Skill: [identita-git](../.claude/skills/identita-git/SKILL.md). Regole: [security-permissions](../.claude/rules/security-permissions.md). Strumenti: [misura-istruzioni.py](../.claude/templates/tools/misura-istruzioni.py), [verifica-portabilita.py](../.claude/templates/tools/verifica-portabilita.py).
+
+Filoni dello stesso settore: [filone-stack-benchmark.md](filone-stack-benchmark.md), [filone-memoria-e-vault.md](filone-memoria-e-vault.md), [filone-nativo-prima-dello-scritto.md](filone-nativo-prima-dello-scritto.md).
+<!-- legami-filoni: fine -->

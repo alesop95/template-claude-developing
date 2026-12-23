@@ -51,3 +51,13 @@ La skill che tenga la documentazione poco frammentata, chiesta nel filone della 
 ### Quarto studio: il metodo di chi misura
 
 Tre progetti conducono misure, e dai loro metodi si ricavano tre pratiche che valgono oltre il caso. La prima è separare il campione su cui si regola da quello su cui si giudica, e dichiarare le due finestre prima di guardare il risultato: un progetto lo fa con un periodo di taratura e uno successivo di verifica, più un periodo di prova senza conseguenze prima dell'uso vero. La seconda è avere un terzo esito: un progetto che confronta una lettura automatica con una trascrizione già verificata conta gli uguali, i diversi e i non letti, e sono i non letti a dire quanto ci si può fidare della percentuale. La terza è negativa: un progetto ha uno script di benchmark e nessuna scheda che dichiari campione, ripetizioni e metrica, quindi il suo numero non si può ripetere. Le prime due stanno già, in altre parole, nella norma `prove-che-misurano`; la terza è la regola sull'onestà delle misure di `interaction-style.md`. Non nasce una norma nuova: nasce la conferma che i progetti che misurano bene fanno ciò che le norme chiedono.
+
+<!-- legami-filoni: inizio. Blocco generato da legami-filoni.py dai dati di docs/filoni.json: si corregge là, non qui. -->
+## Legami
+
+Questo filone, `stack-benchmark`, sta nell'[indice dei filoni](FILONI.md) con stato *aperto*. Settore di destinazione: Fondamenta e igiene del progetto.
+
+Pacchetti: [stack-profiles](../.claude/templates/stack-profiles/README.md). Skill: [prove-che-misurano](../.claude/skills/prove-che-misurano/SKILL.md). Strumenti: [allinea-tutti.ps1](../.claude/templates/tools/allinea-tutti.ps1).
+
+Filoni dello stesso settore: [filone-memoria-e-vault.md](filone-memoria-e-vault.md), [filone-setup-del-client.md](filone-setup-del-client.md), [filone-nativo-prima-dello-scritto.md](filone-nativo-prima-dello-scritto.md).
+<!-- legami-filoni: fine -->

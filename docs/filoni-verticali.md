@@ -95,3 +95,75 @@ Tre modi di filtrare il DNS, tutti servizi sempre accesi sulla propria rete. `ht
 ## Che cosa resta aperto in questo documento
 
 Tutte le fonti del mandato che sono repository sono state lette almeno nel README e hanno una chiusura. Restano aperte tre cose di natura diversa. Le pagine che non sono repository, cioè gli indici di articoli, il servizio di interfacce di Google, l'articolo sul filtro DNS e le liste di blocco, sono nel registro delle fonti e non sono state rilette. Le voci che sono lavoro da fare nel template e non fonti da giudicare: le prove di humanizer su testi veri. L'esportazione di una chat fra due date con filtri, che il mandato chiedeva per `community-sources`, esisteva già: `read-chat-export.py` ha `--since`, `--until`, `--grep` e `--min-length`, verificato il 2026-11-16 leggendone le opzioni. E la prova dal vero di ciò che è entrato nel catalogo, che spetta al primo progetto che lo usa.
+
+<!-- legami-filoni: inizio. Blocco generato da legami-filoni.py dai dati di docs/filoni.json: si corregge là, non qui. -->
+## Legami
+
+### Diagrammi e reti: diagrammi-e-reti
+
+Questo filone, `diagrammi-e-reti`, sta nell'[indice dei filoni](FILONI.md) con stato *chiuso*. Settore di destinazione: Artefatti visivi e documentali.
+
+Pacchetti: [drawio-skill](../.claude/templates/PACKAGES.md), [diagram-design](../.claude/templates/PACKAGES.md).
+
+### Modellazione 3D e CAD: modellazione-3d-e-cad
+
+Questo filone, `modellazione-3d-e-cad`, sta nell'[indice dei filoni](FILONI.md) con stato *chiuso*. Settore di destinazione: Artefatti visivi e documentali.
+
+Pacchetti: [blender-skills](../.claude/templates/PACKAGES.md), [anatomy](../.claude/templates/PACKAGES.md), [craft-apps](../.claude/templates/craft-apps/README.md). Skill: [craft-apps](../.claude/skills/craft-apps/SKILL.md).
+
+### Documenti e fiscale: documenti-e-fiscale
+
+Questo filone, `documenti-e-fiscale`, sta nell'[indice dei filoni](FILONI.md) con stato *osservazione*. Settore di destinazione: Artefatti visivi e documentali.
+
+Pacchetti: [craft-apps](../.claude/templates/craft-apps/README.md). Skill: [craft-apps](../.claude/skills/craft-apps/SKILL.md). Regole: [documenti-personali](../.claude/rules/documenti-personali.md).
+
+### Scrittura: scrittura
+
+Questo filone, `scrittura`, sta nell'[indice dei filoni](FILONI.md) con stato *chiuso*. Settore di destinazione: Scrittura, documentazione e tipografia.
+
+Pacchetti: [anti-slop](../.claude/templates/anti-slop/README.md), [humanizer](../.claude/templates/PACKAGES.md).
+
+Filoni dello stesso settore: [filone-memoria-e-vault.md](filone-memoria-e-vault.md).
+
+### Web design e animazione: web-design-e-animazione
+
+Questo filone, `web-design-e-animazione`, sta nell'[indice dei filoni](FILONI.md) con stato *chiuso*. Settore di destinazione: Artefatti visivi e documentali.
+
+Pacchetti: [impeccable](../.claude/templates/PACKAGES.md).
+
+### Didattico: diagrammi-interattivi
+
+Questo filone, `diagrammi-interattivi`, sta nell'[indice dei filoni](FILONI.md) con stato *chiuso*. Settore di destinazione: Apprendimento guidato.
+
+Pacchetti: [diagram-design](../.claude/templates/PACKAGES.md).
+
+### Sviluppo full-stack e Android: full-stack-e-android
+
+Questo filone, `full-stack-e-android`, sta nell'[indice dei filoni](FILONI.md) con stato *aperto*. Settore di destinazione: Sviluppo, qualità e revisione del codice.
+
+Pacchetti: [pipeline-app](../.claude/templates/PACKAGES.md), [stack-profiles](../.claude/templates/stack-profiles/README.md). Skill: [pipeline-app](../.claude/skills/pipeline-app/SKILL.md). Strumenti: [controllo-rilascio.py](../.claude/templates/tools/controllo-rilascio.py).
+
+Filoni dello stesso settore: [piano-potenziamento-2026-11.md](piano-potenziamento-2026-11.md), [filone-frontend-non-generico.md](filone-frontend-non-generico.md), [filone-seo-per-siti.md](filone-seo-per-siti.md), [filone-sviluppo-google.md](filone-sviluppo-google.md).
+
+### Prompt efficaci: prompt-efficaci
+
+Questo filone, `prompt-efficaci`, sta nell'[indice dei filoni](FILONI.md) con stato *chiuso*. Settore di destinazione: nessuno (nessuno: osservazione).
+
+### Laboratorio di casa: laboratorio-di-casa
+
+Questo filone, `laboratorio-di-casa`, sta nell'[indice dei filoni](FILONI.md) con stato *osservazione*. Settore di destinazione: Macchine e continuità operativa.
+
+Filoni dello stesso settore: [progetto-pacchetto-linux-observability.md](progetto-pacchetto-linux-observability.md), [filone-prima-installazione-windows.md](filone-prima-installazione-windows.md), [filone-microcontrollori-e-microserver.md](filone-microcontrollori-e-microserver.md).
+
+### Trading: trading
+
+Questo filone, `trading`, sta nell'[indice dei filoni](FILONI.md) con stato *osservazione*. Settore di destinazione: nessuno (nessuno: osservazione).
+
+### Ricerca, SEO, curriculum, voce: ricerca-seo-curriculum-voce
+
+Questo filone, `ricerca-seo-curriculum-voce`, sta nell'[indice dei filoni](FILONI.md) con stato *osservazione*. Settore di destinazione: Fonti, ricerca e corpus documentali; Voce, audio e trascrizione.
+
+Pacchetti: [notebooklm-bridge](../.claude/templates/notebooklm-bridge/README.md), [voicestudio](../.claude/templates/voicestudio/README.md).
+
+Filoni dello stesso settore: [proposta-motore-lettura-ancorata.md](proposta-motore-lettura-ancorata.md), [filone-scrittura-accademica.md](filone-scrittura-accademica.md).
+<!-- legami-filoni: fine -->

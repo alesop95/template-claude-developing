@@ -125,3 +125,11 @@ La raccolta delle misure del progetto e i loro snapshot hanno un ciclo di vita d
 ## Sorgenti QA catalogate e ripresa con altro account preparata, 16/10/2026
 
 Il profilo di integrazione deve registrare ambiente, versione e stato effettivo del produttore: un servizio previsto non diventa sorgente attiva dalla sola presenza del codice. Separare tentativi LLM, recupero del job, consenso al backup, accessi, registro di uso/costi e contenuti della coda. Le durate monotone non sostituiscono i tempi degli eventi; un timestamp senza offset resta di fuso ignoto. Troncamento di errori e intervalli di ID non equivalgono a sanitizzazione o elenco completo dei segmenti. Per rendere riutilizzabile il caso, servono campioni autorizzati e parametrizzazione, non copie dei dati del produttore. Il catalogo specifico vive nel progetto d’origine. Pacchetto completo non rilasciato.
+
+<!-- legami-filoni: inizio. Blocco generato da legami-filoni.py dai dati di docs/filoni.json: si corregge là, non qui. -->
+## Legami
+
+Questo filone, `linux-observability`, sta nell'[indice dei filoni](FILONI.md) con stato *aperto*. Settore di destinazione: Macchine e continuità operativa.
+
+Filoni dello stesso settore: [filone-prima-installazione-windows.md](filone-prima-installazione-windows.md), [filone-microcontrollori-e-microserver.md](filone-microcontrollori-e-microserver.md), [filoni-verticali.md](filoni-verticali.md).
+<!-- legami-filoni: fine -->

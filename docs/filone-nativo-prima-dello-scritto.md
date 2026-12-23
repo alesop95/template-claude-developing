@@ -37,3 +37,13 @@ Codex cerca le skill in `.agents/skills`, che è dove il template scrive già gl
 ## Limiti
 
 Le versioni dei client installate sulla macchina non sono state confrontate con quelle delle pagine. Nessun comando nativo è stato eseguito per questo confronto. La pagina delle memorie di Codex e quella delle sue attività programmate non sono state aperte.
+
+<!-- legami-filoni: inizio. Blocco generato da legami-filoni.py dai dati di docs/filoni.json: si corregge là, non qui. -->
+## Legami
+
+Questo filone, `nativo-prima-dello-scritto`, sta nell'[indice dei filoni](FILONI.md) con stato *osservazione*. Settore di destinazione: Fondamenta e igiene del progetto.
+
+Skill: [riprendi](../.claude/skills/riprendi/SKILL.md), [init-project-system](../.claude/skills/init-project-system/SKILL.md).
+
+Filoni dello stesso settore: [filone-stack-benchmark.md](filone-stack-benchmark.md), [filone-memoria-e-vault.md](filone-memoria-e-vault.md), [filone-setup-del-client.md](filone-setup-del-client.md).
+<!-- legami-filoni: fine -->

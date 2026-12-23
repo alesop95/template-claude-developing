@@ -34,3 +34,13 @@ Il corpus di studio è forte su fondamenti, reti, sistemi operativi, crittografi
 ## Rapporto con gli altri filoni e pacchetti
 
 Questo percorso non vive da solo. La funzione Detect si appoggia al monitoraggio già progettato in un progetto dedicato, scheda 17 e nel filone `linux-observability`, che raccoglie metriche e log tecnici: il filone cybersecurity vi aggiunge la lettura di sicurezza, non un secondo sistema di raccolta. La funzione Recover si appoggia ai pacchetti di continuità operativa. Il laboratorio è lo stesso ambiente di macchine virtuali del filone `linux-observability`, perché una macchina Linux amministrata serve a entrambi gli studi. Tenerli collegati è ciò che impedisce al template di avere tre sistemi che fanno la stessa raccolta per tre ragioni diverse.
+
+<!-- legami-filoni: inizio. Blocco generato da legami-filoni.py dai dati di docs/filoni.json: si corregge là, non qui. -->
+## Legami
+
+Questo filone, `cybersecurity`, sta nell'[indice dei filoni](FILONI.md) con stato *aperto*. Settore di destinazione: Sicurezza informatica e assessment.
+
+Pacchetti: [cyber-lab](../.claude/templates/cyber-lab/README.md), [grc-skills](../.claude/templates/grc-skills/README.md). Regole: [security-permissions](../.claude/rules/security-permissions.md). Strumenti: [presidio-segreti.py](../.claude/templates/tools/presidio-segreti.py).
+
+Altri documenti del filone: [filone-cybersecurity.md](filone-cybersecurity.md), [filone-cybersecurity-censimento.md](filone-cybersecurity-censimento.md).
+<!-- legami-filoni: fine -->

@@ -24,3 +24,11 @@ Una preferenza Wi-Fi si traduce in SSID associati alle VLAN per ruolo, con perme
 Scegliere un esercizio minimo, salvare codice/configurazione in repository e riprodurlo da una sessione pulita del browser. Registrare quali funzioni richiedono account e dove finisce il codice. Ripetere sull’hardware scelto e separare le misure elettriche dal simulatore. Per la rete il passo discriminante è un collegamento vietato realmente rifiutato mentre il servizio autorizzato funziona. Per l’host agente verificare riavvio e recupero dello stato oltre al solo avvio del processo.
 
 Il trigger futuro è un progetto con firmware o sensori da prototipare senza hardware, oppure una valutazione di microserver con runtime dichiarato. Oggi le quattro domande del catalogo restano incomplete su licenza, dati e collaudo: nessuna voce viene proposta automaticamente ai progetti e nessun MCP viene collegato. La chiusura potrà essere un pacchetto, una semplice scheda di strumenti esterni o archiviazione motivata. Le fonti entrano nel registro ordinario e si ricontrollano come gli altri candidati.
+
+<!-- legami-filoni: inizio. Blocco generato da legami-filoni.py dai dati di docs/filoni.json: si corregge là, non qui. -->
+## Legami
+
+Questo filone, `microcontrollori-e-microserver`, sta nell'[indice dei filoni](FILONI.md) con stato *aperto*. Settore di destinazione: Macchine e continuità operativa (IoT/firmware da definire prima del catalogo).
+
+Filoni dello stesso settore: [progetto-pacchetto-linux-observability.md](progetto-pacchetto-linux-observability.md), [filone-prima-installazione-windows.md](filone-prima-installazione-windows.md), [filoni-verticali.md](filoni-verticali.md).
+<!-- legami-filoni: fine -->

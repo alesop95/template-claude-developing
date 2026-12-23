@@ -108,3 +108,13 @@ Misurato il 2026-12-04 sull'intera storia di trentotto repository di un propriet
 La configurazione segue un ordine di precedenza letto da `gitleaks help`: `--config`, poi le variabili `GITLEAKS_CONFIG` e `GITLEAKS_CONFIG_TOML`, poi `.gitleaks.toml` nella radice del bersaglio, poi le regole predefinite. Su una postazione che ospita progetti di contesti diversi non si imposta mai una configurazione globale, né con le variabili né con un file nel profilo utente, perché farebbe leggere a un progetto le regole e le eccezioni di un altro: ogni progetto passa la propria con `--config`, scrive il rapporto con `--report-path` nel proprio livello privato e usa `--redact`, così che nessun valore trovato finisca in un'uscita o in un registro.
 
 Dal 2026-12-09 lo strumento di progetto è `.claude/templates/tools/presidio-segreti.py`: chiama gitleaks in questo modo, aggiunge tre regole per forma sulla prosa, legge le eccezioni dal livello privato e ferma `chiudi`, e il passo di pre-commit dei commit manuali, su un riscontro o sull'assenza del programma; autotest e riga fra gli strumenti condivisi della matrice di parità. Misurato sulla storia di un progetto applicativo, i nomi di variabile senza apici erano la metà dei riscontri per forma e ora si scartano; restano le credenziali di prova scritte fra apici, da accertare una volta e mettere fra le eccezioni.
+
+<!-- legami-filoni: inizio. Blocco generato da legami-filoni.py dai dati di docs/filoni.json: si corregge là, non qui. -->
+## Legami
+
+Questo filone, `cybersecurity`, sta nell'[indice dei filoni](FILONI.md) con stato *aperto*. Settore di destinazione: Sicurezza informatica e assessment.
+
+Pacchetti: [cyber-lab](../.claude/templates/cyber-lab/README.md), [grc-skills](../.claude/templates/grc-skills/README.md). Regole: [security-permissions](../.claude/rules/security-permissions.md). Strumenti: [presidio-segreti.py](../.claude/templates/tools/presidio-segreti.py).
+
+Altri documenti del filone: [filone-cybersecurity.md](filone-cybersecurity.md), [filone-cybersecurity-percorso.md](filone-cybersecurity-percorso.md).
+<!-- legami-filoni: fine -->

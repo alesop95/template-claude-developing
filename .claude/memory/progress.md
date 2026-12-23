@@ -1131,3 +1131,26 @@ Autotest 66 su 66. Le tre controprove cadono. La deduplicazione della forma stor
 
 **Template:** nessuna.
 
+## 2026-12-23 - Coda 01 chiusa, passo 01b fatto a metà
+
+La coda 01 è committata e spinta come `51b0d04`. Nel passo 01b il bit di esecuzione è arrivato a 3 hook su 8, per due ragioni.
+
+1. Le righe di comando superavano i cento caratteri e, incollate, si sono spezzate.
+2. `git update-index --chmod` ha portato nel commit `c83f6b8` anche le 4 righe non committate di `readme-sync/githooks/pre-commit`, che appartenevano alla coda 14. Il contenuto è giusto e già revisionato; il file è uscito dalla coda 14.
+
+I cinque hook rimasti si consegnano uno per riga. Il work-log entra ora nella coda 14, perché la coda 01 ne ha già committato la versione precedente.
+
+**File:** `_notes/coda-commit/14-lezioni-piccole.scope.json`, `.claude/memory/lezioni-template.md`.
+
+**Template:** L-002.
+
+## 2026-12-23 - Il wipe di chiudi non partiva nel template
+
+Dopo ogni `chiudi` del template comparivano righe `Warning: 'N' is not in the list of known options ... Electron/Chromium`. La causa sta in `chiudi-sessione.ps1`: nel ramo del template la variabile `$ps`, che tiene il percorso di PowerShell, veniva riassegnata al percorso di `passata-in-sospeso.py`. Da quel punto `& $ps -NoProfile ... -File session-end-wipe.ps1` apriva il file `.py` con il programma associato, un editor Electron, invece di eseguire il wipe. Il codice di uscita restava 0, quindi la riga diceva «ok». Nei progetti il ramo non c'è, e il wipe girava.
+
+Correzione: la variabile del ramo si chiama `$passata`. La nuova prova `tests/test_chiudi_ps_unico.py` fallisce se `$ps` viene riassegnata dopo la testa dello script, e cade se si rimette la riga di prima. L'autotest di `chiudi-sessione.ps1` è verde.
+
+**File:** `.claude/templates/tools/chiudi-sessione.ps1`, `.claude/templates/tools/tests/test_chiudi_ps_unico.py`, `_notes/coda-commit/06-M3.scope.json`.
+
+**Template:** L-003.
+
