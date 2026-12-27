@@ -23,6 +23,9 @@ class ChiudiLinuxTest(unittest.TestCase):
         self.base = Path(self.tmp.name)
         self.repo = self.base / "repo con spazi"
         (self.repo / "tools").mkdir(parents=True)
+        # Dal 2026-12-25 chiudi pretende i due controlli di sicurezza (L-032): qui bastano due finti verdi.
+        for nome in ("presidio-segreti.py", "test-identita-personali.py"):
+            (self.repo / "tools" / nome).write_text("")
         self.bin = self.base / "bin"
         self.bin.mkdir()
         self.gitlog = self.base / "git.log"

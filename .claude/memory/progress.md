@@ -1154,3 +1154,62 @@ Correzione: la variabile del ramo si chiama `$passata`. La nuova prova `tests/te
 
 **Template:** L-003.
 
+## 2026-12-27 - Password e chiavi si controllano davvero nei progetti (L-032, L-034), e la raccolta delle lezioni trova i progetti spostati (L-033)
+
+Le tre lezioni vengono da un progetto istanziato. Fino a oggi `presidio-segreti.py` arrivava nei progetti ma quasi niente lo eseguiva: il gancio globale non lo conosceva, `chiudi` lo cercava solo in `tools/` e `scripts/`, e il passo `segreti` usciva con 0 quando non poteva guardare. Con le prove nuove sul codice di prima, 8 casi su 10 erano rossi.
+
+Che cosa cambia:
+
+1. Il gancio globale lancia il controllo con la copia del template in ogni repository, anche mai allineato. Se mancano Python, il template, uno dei due strumenti o gitleaks, il commit si ferma e dice che cosa manca. La politica precedente, lasciar passare quando il gancio non può lavorare, era documentata: il cambio per gli strumenti viene da L-032, quello per Python è una proposta dell'agente da confermare.
+2. `chiudi-sessione.ps1` e `.sh` cercano i due controlli di sicurezza anche in `.claude/templates/tools` e si fermano se mancano. La prova a secco di `verifica-milestone.py` fa lo stesso. Dove manca l'elenco delle identità della macchina, ora si ferma anche `chiudi`.
+3. Il passo `segreti` esce con 1 se manca Python o lo strumento, e da oggi c'è anche nel `.githooks` del template, che non lo aveva: lì un commit a mano non cercava password e chiavi.
+4. Il rapporto di gitleaks va in `_notes/sicurezza/` solo dove git ignora quel percorso, altrimenti in una cartella temporanea.
+5. Due esempi del template scambiati per segreti, in `rileva-endpoint.py` e `verifica-ambiente-test.py`, sono riscritti, e una prova controlla tutti i file consegnati.
+6. `lezioni-template.py raccogli` cerca i progetti per nome accanto al template e sotto le radici della macchina, e non dichiara più zero lezioni se non ha letto nessun progetto. Misura con `raccogli --solo-locali` su questo computer: 28 progetti letti e 183 lezioni aperte in 7 progetti, contro 0 su 0 di prima; 17 progetti registrati sul disco `D:` restano non letti.
+7. Un gitleaks precedente alla 8.19, come quello dei pacchetti di Debian e Ubuntu, esce con 1 senza cercare niente (L-034). Il rapporto precedente si toglie prima della corsa, il controllo si ferma e nomina la versione che serve, `--programma` riconosce il programma vecchio, e il consiglio per Linux non è più il pacchetto della distribuzione. Provato con un gitleaks simulato, non con una 8.16 vera.
+
+Trovati lungo la strada: `test_agents_blocco.py` era rosso perché faceva un commit senza cambi, ed è corretto con `--allow-empty`; `conftest.py` isola le prove dalla configurazione globale di git; lanciate da PowerShell le prove nuove si saltavano tutte, perché lì `sh` non è nel PATH, e la parità risultava verde senza aver provato niente.
+
+Verifica: `test_segreti_nei_progetti.py` 11 su 11, 10 delle quali anche da PowerShell, autotest di `presidio-segreti.py` verde, autotest di `lezioni-template.py` 21 su 21. Suite intera di `tools/tests`: 316 verdi, 12 saltate, 4 rosse in `test_milestone_scope.py`, i cui progetti finti non avevano i due controlli di sicurezza; corretta la fixture, il file rilanciato dà 27 verdi e 5 saltate. Quelle corse usavano un esecutore minimo temporaneo, perché pytest mancava. Installati lo stesso giorno pytest 9.2.0, markdown-it-py 4.4.0 e ruff 0.17.8, su richiesta del proprietario, la suite intera con pytest dà 322 verdi, 12 saltate e nessuna rossa. Anche `chiudi -SoloControlli` è verde sull'albero intero, in 14 minuti. Quel verde valeva solo dentro l'app: `pip install --user` lanciato dall'app desktop di Claude scrive in una copia privata di `AppData`, che il terminale del proprietario non vede, e il suo `chiudi` si è fermato su `md-unwrap.py`, `lint-strumenti.py` e `verifica-parita.py`. I pacchetti sono stati reinstallati dal pannello Terminale, che scrive nella cartella vera, e i tre controlli sono verdi anche lì. Un programma che serve al proprietario si installa e si prova dal suo terminale, non dagli strumenti dell'agente. `chiudi-sessione.sh` è provato a mano con Git Bash e non su Linux.
+
+**File:** `.claude/templates/gancio-globale/hooks/pre-commit`, `.claude/templates/tools/chiudi-sessione.ps1`, `.claude/templates/tools/chiudi-sessione.sh`, `.claude/templates/tools/presidio-segreti.py`, `.claude/templates/tools/verifica-milestone.py`, `.claude/templates/tools/lezioni-template.py`, `.claude/templates/readme-sync/githooks/pre-commit.d/segreti`, `.githooks/pre-commit.d/segreti`, `.claude/templates/parita-client.json`, `.claude/templates/tools/tests/test_segreti_nei_progetti.py`.
+
+**Template:** nessuna.
+
+## 2026-12-27 - Le altre lezioni dello stesso progetto, da L-018 a L-036
+
+Lezioni recepite nel testo e nel codice, non ancora chiuse nel registro: `lezioni-recepite.json` porta modifiche non committate di un'altra sessione.
+
+1. L-030, primo punto: `verifica-milestone.py` non conta più un file riscritto con gli stessi contenuti e fine riga diversi, che `git status` elenca e `git add` ignora. Resta un caso: se nell'albero c'è solo un file così, `chiudi` arriva alla conferma con 0 file e poi si ferma senza committare.
+2. L-030, secondo punto: gli hook generati per Codex cercano il ponte risalendo dalla cartella della sessione. Prima, da una sottocartella, non partivano e i divieti non si applicavano. Il testo del comando è cambiato, quindi Codex potrebbe chiedere di nuovo l'approvazione con `/hooks`: non verificato con il client acceso.
+3. L-030, altri punti: i cinque divieti su git del modello di `settings.json` valgono anche per lo strumento PowerShell; la sezione 6 di `PROJECT-SYSTEM.md` avverte che `*token*` in `.gitignore` esclude `token-economy.md`. I divieti nuovi arrivano ai progetti nuovi: la passata non li fonde in quelli esistenti.
+4. L-020: `Installa-Codex.ps1` e `Avvia-Codex.ps1` stampano il comando con il percorso intero.
+5. L-028: quando ferma un commit con un elenco senza righe `ambito:`, il controllo delle identità dice che ogni repository vale come di lavoro. Il rifiuto proposto dalla lezione non c'è: sulle macchine di solo lavoro un elenco senza ambito è la configurazione giusta.
+6. L-019, da L-021 a L-025, L-027, L-029, L-031, L-035 e L-036 stanno in una sezione nuova di `prove-che-misurano/RIFERIMENTO.md`. L-026 è coperta da L-032.
+7. L-018 e il terzo punto di L-030 toccano `Test-Anonymization.py`, modificato anche dall'altra sessione. La correzione è pronta e provata su una copia, come `_notes/coda-commit/32-anonimizzazione.patch`: 35 casi di autotest e 3 prove nuove verdi, le stesse 3 rosse con lo strumento di prima. Non è applicata.
+
+Verifica: `test_milestone_scope.py` 28 verdi e 5 saltate, autotest di `codex-parita.py` 22 su 22 con la prova da una sottocartella, autotest di `test-identita-personali.py` 39 su 39. I controlli di `chiudi` sono stati lanciati con `-SoloControlli` e l'esecutore temporaneo al posto di pytest: verdi, parità compresa, tranne `md-unwrap.py` e `lint-strumenti.py`, che chiedono markdown-it-py e ruff, assenti su questo computer, e `test-identita-personali.py`, che ha fermato il nome di un progetto personale in questo registro, poi tolto. Nella stessa corsa una prova nuova lasciava una cartella `Microsoft/` nella radice, perché la sua home finta non aveva `AppData/Local`: corretta.
+
+**File:** `.claude/templates/tools/verifica-milestone.py`, `.claude/templates/tools/codex-parita.py`, `.claude/templates/tools/test-parita.py`, `.claude/templates/tools/test-identita-personali.py`, `.claude/templates/settings.json`, `.claude/templates/agenti-terminale/tools/Installa-Codex.ps1`, `.claude/templates/agenti-terminale/tools/Avvia-Codex.ps1`, `.claude/skills/prove-che-misurano/RIFERIMENTO.md`, `.claude/rules/security-permissions.md`, `.claude/PROJECT-SYSTEM.md`, `.codex/hooks.json`.
+
+**Template:** nessuna.
+
+## 2026-12-27 - Primo commit pubblicato, CI letta e lezioni di sicurezza chiuse
+
+Il lavoro della sessione del 23 dicembre è nel commit `d11dabe`, arrivato su `origin/main`. La CI `prove-strumenti` era rossa già dal 23 dicembre. Dieci prove di `test_agents_blocco.py` cadevano su Linux e su Windows perché il commit di prova era vuoto quando il blocco del template era già pubblicato: le corregge `--allow-empty`, che parte con questo commit. L'undicesima, `test_sei_scenari` di `test_wipe_per_sessione_linux.py`, cade solo su Linux, e la causa sta nella voce seguente. In CI manca gitleaks, quindi le prove di `test_segreti_nei_progetti.py` lì si saltano: il verde della CI non le misura.
+
+Recepite L-026, L-032, L-033 e L-034 del progetto che le ha registrate; le altre si chiudono con il commit che le attua. Il README degli strumenti descrive il comportamento nuovo di `presidio-segreti.py`, `chiudi-sessione` e `lezioni-template.py`.
+
+**File:** `.claude/templates/lezioni-recepite.json`, `.claude/templates/tools/README.md`, `.claude/memory/progress.md`.
+
+**Template:** nessuna.
+
+## 2026-12-27 - La prova del wipe su Linux cadeva perché la sessione finta non partiva
+
+`test_sei_scenari` finge una sessione aperta con una copia di `sleep` chiamata `claude`. Il runner della CI è Ubuntu 26.04, dove `sleep` è un programma unico con gli altri comandi di base e sceglie che cosa fare dal proprio nome: il registro della corsa 52152908360 riporta `coreutils: unknown program 'claude'`. Il processo usciva subito, non c'era nessuna sessione da proteggere e il wipe puliva, come deve. Lo script `session-end-wipe.sh` non aveva il difetto e non è cambiato.
+
+La sessione finta è ora una copia di `bash` che attende sull'ingresso, e la prova controlla che i due processi finti siano vivi prima di misurare: se non partono cade lì, con il motivo. Su Windows la prova si salta, quindi la correzione non è verificata finché non gira la CI su Linux; i passi successivi al primo scenario non sono mai stati eseguiti su Ubuntu 26.04 e possono mostrare altre differenze.
+
+**File:** `.claude/templates/tools/tests/test_wipe_per_sessione_linux.py`.
+
+**Template:** nessuna.

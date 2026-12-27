@@ -791,6 +791,38 @@
     "dove": ".claude/templates/anonymization/BONIFICA-STORIA.md, sezione Quando si fa e quando non si fa: gia nel template, con il criterio del luogo e il costo asimmetrico"
   },
   {
+    "progetto": "92ab8dd14a43",
+    "id": "L-026",
+    "commit": "",
+    "data": "2026-12-27",
+    "dove": "coperta da L-032: gancio-globale e chiudi-sessione",
+    "parita": "segreti-prima-del-commit"
+  },
+  {
+    "progetto": "92ab8dd14a43",
+    "id": "L-032",
+    "commit": "",
+    "data": "2026-12-27",
+    "dove": ".githooks/pre-commit.d/segreti, gancio-globale, chiudi-sessione e presidio-segreti.py",
+    "parita": "segreti-prima-del-commit"
+  },
+  {
+    "progetto": "92ab8dd14a43",
+    "id": "L-033",
+    "commit": "",
+    "data": "2026-12-27",
+    "dove": ".claude/templates/tools/lezioni-template.py",
+    "parita": "strumenti-condivisi"
+  },
+  {
+    "progetto": "92ab8dd14a43",
+    "id": "L-034",
+    "commit": "",
+    "data": "2026-12-27",
+    "dove": ".claude/templates/tools/presidio-segreti.py",
+    "parita": "segreti-prima-del-commit"
+  },
+  {
     "progetto": "941bd9d8c31a",
     "id": "L-001",
     "commit": "",
