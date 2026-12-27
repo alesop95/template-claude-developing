@@ -1223,3 +1223,13 @@ Su Windows la prova si salta, quindi il percorso è stato riprodotto in Git Bash
 **File:** `.claude/templates/tools/tests/test_chiudi_linux.py`.
 
 **Template:** nessuna.
+
+## 2026-12-27 - Prove verdi su Linux e lezioni della postazione chiuse
+
+Con il commit `8de0a89` le prove su Ubuntu 26.04 sono verdi: la sessione finta del wipe e il git finto di `chiudi` reggono anche lì, compresi i passi del wipe mai eseguiti prima su quella versione.
+
+Recepite L-019, L-020, da L-021 a L-025, L-027, L-028, L-029, L-031, L-035 e L-036. La correzione di `Test-Anonymization.py` per L-018 e per il terzo punto di L-030 è applicata nell'albero, con 35 casi di autotest e 3 prove nuove verdi; le due lezioni si chiudono con il commit che la contiene.
+
+**File:** `.claude/templates/lezioni-recepite.json`, `.claude/templates/anonymization/tools/Test-Anonymization.py`, `.claude/templates/tools/tests/test_anonimizzazione_perimetro.py`.
+
+**Template:** nessuna.

@@ -362,6 +362,10 @@ def controlla(radice: Path, esplicito: str = "", stage: bool = False, tracciati:
     if forme:
         dove_forme = "nel commit in preparazione" if stage else ("fra i file tracciati" if tracciati else "nei file che il template propaga")
         print("identita personali: %d stringhe con la forma di un dato privato %s" % (len(forme), dove_forme))
+    if stage and (forme or trovate) and not ambiti(voci):
+        # L-028 di un progetto istanziato: un elenco senza ambito su una macchina che ospita anche
+        # progetti personali rifiuta ogni loro commit, e il motivo non si vedeva.
+        print("identita personali: l'elenco non ha righe `ambito:`, quindi ogni repository vale come di lavoro; se questo e' personale, aggiungerle all'elenco della macchina")
     if trovate:
         dove = "fra i file tracciati" if tracciati else ("nel commit in preparazione" if stage else "nei file che il template propaga")
         print("identita personali: %d occorrenze %s; toglierle prima di committare" % (len(trovate), dove))

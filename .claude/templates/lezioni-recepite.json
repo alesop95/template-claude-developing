@@ -792,11 +792,99 @@
   },
   {
     "progetto": "92ab8dd14a43",
+    "id": "L-019",
+    "commit": "",
+    "data": "2026-12-27",
+    "dove": ".claude/skills/prove-che-misurano/RIFERIMENTO.md, sezione sulla preparazione di una macchina",
+    "parita": "nessuna: norma condivisa nella skill prove-che-misurano, che i due client leggono dallo stesso file"
+  },
+  {
+    "progetto": "92ab8dd14a43",
+    "id": "L-020",
+    "commit": "",
+    "data": "2026-12-27",
+    "dove": ".claude/templates/agenti-terminale/tools/Installa-Codex.ps1 e Avvia-Codex.ps1",
+    "parita": "nessuna: testo stampato dagli installatori di Codex, senza equivalente in Claude Code"
+  },
+  {
+    "progetto": "92ab8dd14a43",
+    "id": "L-021",
+    "commit": "",
+    "data": "2026-12-27",
+    "dove": ".claude/skills/prove-che-misurano/RIFERIMENTO.md, sezione sulla preparazione di una macchina",
+    "parita": "nessuna: norma condivisa nella skill prove-che-misurano, che i due client leggono dallo stesso file"
+  },
+  {
+    "progetto": "92ab8dd14a43",
+    "id": "L-022",
+    "commit": "",
+    "data": "2026-12-27",
+    "dove": ".claude/skills/prove-che-misurano/RIFERIMENTO.md, sezione sulla preparazione di una macchina",
+    "parita": "nessuna: norma condivisa nella skill prove-che-misurano, che i due client leggono dallo stesso file"
+  },
+  {
+    "progetto": "92ab8dd14a43",
+    "id": "L-023",
+    "commit": "",
+    "data": "2026-12-27",
+    "dove": ".claude/skills/prove-che-misurano/RIFERIMENTO.md, sezione sulla preparazione di una macchina",
+    "parita": "nessuna: norma condivisa nella skill prove-che-misurano, che i due client leggono dallo stesso file"
+  },
+  {
+    "progetto": "92ab8dd14a43",
+    "id": "L-024",
+    "commit": "",
+    "data": "2026-12-27",
+    "dove": ".claude/skills/prove-che-misurano/RIFERIMENTO.md, sezione sulla preparazione di una macchina",
+    "parita": "nessuna: norma condivisa nella skill prove-che-misurano, che i due client leggono dallo stesso file"
+  },
+  {
+    "progetto": "92ab8dd14a43",
+    "id": "L-025",
+    "commit": "",
+    "data": "2026-12-27",
+    "dove": ".claude/skills/prove-che-misurano/RIFERIMENTO.md, sezione sulla preparazione di una macchina",
+    "parita": "nessuna: norma condivisa nella skill prove-che-misurano, che i due client leggono dallo stesso file"
+  },
+  {
+    "progetto": "92ab8dd14a43",
     "id": "L-026",
     "commit": "",
     "data": "2026-12-27",
     "dove": "coperta da L-032: gancio-globale e chiudi-sessione",
     "parita": "segreti-prima-del-commit"
+  },
+  {
+    "progetto": "92ab8dd14a43",
+    "id": "L-027",
+    "commit": "",
+    "data": "2026-12-27",
+    "dove": ".claude/skills/prove-che-misurano/RIFERIMENTO.md, sezione sulla preparazione di una macchina",
+    "parita": "nessuna: norma condivisa nella skill prove-che-misurano, che i due client leggono dallo stesso file"
+  },
+  {
+    "progetto": "92ab8dd14a43",
+    "id": "L-028",
+    "commit": "",
+    "data": "2026-12-27",
+    "dove": ".claude/templates/tools/test-identita-personali.py e gancio-globale/README.md",
+    "parita": "segreti-prima-del-commit"
+  },
+  {
+    "progetto": "92ab8dd14a43",
+    "id": "L-029",
+    "commit": "",
+    "data": "2026-12-27",
+    "dove": ".claude/skills/prove-che-misurano/RIFERIMENTO.md, sezione sulla preparazione di una macchina",
+    "parita": "nessuna: norma condivisa nella skill prove-che-misurano, che i due client leggono dallo stesso file"
+  },
+  {
+    "progetto": "92ab8dd14a43",
+    "id": "L-031",
+    "commit": "",
+    "data": "2026-12-27",
+    "dove": ".claude/skills/prove-che-misurano/RIFERIMENTO.md, sezione sulla preparazione di una macchina",
+    "parita": "nessuna: norma condivisa nella skill prove-che-misurano, che i due client leggono dallo stesso file"
   },
   {
     "progetto": "92ab8dd14a43",
@@ -821,6 +909,22 @@
     "data": "2026-12-27",
     "dove": ".claude/templates/tools/presidio-segreti.py",
     "parita": "segreti-prima-del-commit"
+  },
+  {
+    "progetto": "92ab8dd14a43",
+    "id": "L-035",
+    "commit": "",
+    "data": "2026-12-27",
+    "dove": ".claude/skills/prove-che-misurano/RIFERIMENTO.md, sezione sulla preparazione di una macchina",
+    "parita": "nessuna: norma condivisa nella skill prove-che-misurano, che i due client leggono dallo stesso file"
+  },
+  {
+    "progetto": "92ab8dd14a43",
+    "id": "L-036",
+    "commit": "",
+    "data": "2026-12-27",
+    "dove": ".claude/skills/prove-che-misurano/RIFERIMENTO.md, sezione sulla preparazione di una macchina",
+    "parita": "nessuna: norma condivisa nella skill prove-che-misurano, che i due client leggono dallo stesso file"
   },
   {
     "progetto": "941bd9d8c31a",
