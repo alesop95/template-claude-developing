@@ -1,0 +1,40 @@
+{
+  "schema": "project-handoff-1",
+  "tipo": "consegna",
+  "id": "3e8ca590c6b34f559ea8251d5ea30247",
+  "creato_utc": "2026-12-23T11:51:28.094996+00:00",
+  "titolo": "Raccordo Odoo e regressione di allineamento del template pubblicato",
+  "sintesi": "Nella copia pulita del commit f344d5e, allinea-dal-template.py chiama piano con cinque argomenti, mentre verifica-pacchetti.py ne accetta quattro. La stessa prova maschera il difetto se lanciata dal working tree che contiene già il parametro estranei. Ultima revisione pubblicata con le due firme compatibili: b3ca5f3. L-006 è materialmente recepita da e6384b4. L-007, L-008 e L-009 riguardano il vault e l'effettivo ingresso di pubblicazione dei report. L-010 richiede una prova del rilascio da checkout pulito.",
+  "origine": {
+    "branch": "main",
+    "commit": "f344d5e1c0ca12f104bdb2a256230bd8562cbd40"
+  },
+  "file": [
+    {
+      "percorso": ".claude/templates/tools/allinea-dal-template.py",
+      "sha256": "61b79c29e3b1ff6c45abce3b79175761ffac4c75f4deafa396d016770ff867b7"
+    },
+    {
+      "percorso": ".claude/templates/tools/verifica-pacchetti.py",
+      "sha256": "2a539634af28fa097d90e47d605b44398283aea57831d6a1a015de4ed762ca0b"
+    },
+    {
+      "percorso": ".claude/templates/tools/tests/test_milestone_scope.py",
+      "sha256": "47707bf2c693413015f48dcc7f32d9e66721c3d5bfe9b9b7c7a9aa74d36738f2"
+    },
+    {
+      "percorso": ".claude/templates/vault-di-progetto/README.md",
+      "sha256": "ca8d47b3041206ebb589c1365ac103b8970a7520a3c769355979902725e823d6"
+    },
+    {
+      "percorso": ".claude/templates/analisi-codice/README.md",
+      "sha256": "9f6a635f42b94b7b386d7a95ccac6105e9e831a0a7f125326e030623126e6bba"
+    }
+  ],
+  "prossimi_passi": [
+    "Pubblicare insieme il chiamante e il controllo pacchetti compatibile e provare anteprima, applicazione e rilancio su un progetto istanziato da un checkout pulito.",
+    "Registrare L-006 Odoo con la prova di stage su 723 percorsi e il commit e6384b4, già pubblicato.",
+    "Recepire L-007 e L-008 nel pacchetto del vault: navigazione dallo stesso indice, panoramica derivata dai requisiti, fonti nel grafo locale e rigenerazione stabile degli appunti.",
+    "Recepire L-009 nel pacchetto analisi-codice: collaudare un report con Mermaid e uno storico passando dal vero comando di pubblicazione del progetto."
+  ]
+}

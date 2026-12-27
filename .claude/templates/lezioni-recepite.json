@@ -1047,6 +1047,78 @@
     "parita": "scratchpad"
   },
   {
+    "progetto": "941bd9d8c31a",
+    "id": "L-033",
+    "commit": "",
+    "data": "2026-12-22",
+    "dove": ".claude/skills/prove-che-misurano/FONTI-E-ARTEFATTI.md",
+    "parita": "istruzioni"
+  },
+  {
+    "progetto": "941bd9d8c31a",
+    "id": "L-034",
+    "commit": "",
+    "data": "2026-12-23",
+    "dove": ".claude/skills/prove-che-misurano/FONTI-E-ARTEFATTI.md",
+    "parita": "istruzioni"
+  },
+  {
+    "progetto": "941bd9d8c31a",
+    "id": "L-035",
+    "commit": "",
+    "data": "2026-12-23",
+    "dove": ".claude/templates/operations-log/README.md",
+    "parita": "istruzioni"
+  },
+  {
+    "progetto": "941bd9d8c31a",
+    "id": "L-036",
+    "commit": "",
+    "data": "2026-12-23",
+    "dove": ".claude/templates/craft-apps/README.md",
+    "parita": "istruzioni"
+  },
+  {
+    "progetto": "941bd9d8c31a",
+    "id": "L-037",
+    "commit": "",
+    "data": "2026-12-23",
+    "dove": ".claude/templates/tools/allinea-dal-template.py",
+    "parita": "passata"
+  },
+  {
+    "progetto": "941bd9d8c31a",
+    "id": "L-038",
+    "commit": "",
+    "data": "2026-12-23",
+    "dove": ".claude/templates/tools/README.md",
+    "parita": "istruzioni"
+  },
+  {
+    "progetto": "941bd9d8c31a",
+    "id": "L-039",
+    "commit": "",
+    "data": "2026-12-23",
+    "dove": ".claude/templates/memoria-di-progetto/tools/lint-memoria.py",
+    "parita": "strumenti-condivisi"
+  },
+  {
+    "progetto": "941bd9d8c31a",
+    "id": "L-040",
+    "commit": "",
+    "data": "2026-12-23",
+    "dove": ".claude/templates/tools/README.md; .claude/templates/anonymization/tools/Test-Anonymization.py",
+    "parita": "passata"
+  },
+  {
+    "progetto": "941bd9d8c31a",
+    "id": "L-041",
+    "commit": "",
+    "data": "2026-12-23",
+    "dove": ".claude/templates/tools/README.md",
+    "parita": "istruzioni"
+  },
+  {
     "progetto": "9546cca6109b",
     "id": "L-001",
     "commit": "",

@@ -237,6 +237,20 @@ Esce 1 e non committa niente se un controllo fallisce, se il messaggio è vuoto,
 
 Non ha regole proprie: applica quelle del progetto e lascia lavorare i presidi che esistono già. Dichiara cartella, ramo e stato prima di tutto, come chiede `git-commands-format.md`; si ferma se mancano `user.name` e `user.email` locali e stampa l'autore accanto al messaggio, come chiede il riferimento della skill `identita-git`; per il messaggio si affida all'hook `.githooks/commit-msg`, che rifiuta le attribuzioni a un agente e l'oggetto oltre i 72 caratteri per ogni commit, non solo per i suoi. È lo stesso per Claude Code e per Codex, perché la chiusura non dipende da quale agente ha lavorato. Su Windows `Installa-Comandi.ps1` del pacchetto `agenti-terminale` mette nel profilo PowerShell la funzione `chiudi`, che trova lo script nel repository in cui si trova il terminale e gli passa gli argomenti: `chiudi`, `chiudi -SoloControlli`. Su Bash e Zsh la installa `installa-chiudi.sh` con la stessa ricerca dal repository corrente. Lo stesso comando fissa anche le milestone a metà sessione: quando un blocco coerente è concluso l'agente scrive il messaggio in `_notes/COMMIT-MSG.txt` e propone di lanciare `chiudi`, una milestone per commit, e il wipe si salta da solo finché la sessione è aperta; la convenzione sta nella sezione "Milestone" di `.claude/rules/git-commands-format.md`.
 
+### Ridurre il carico conservando il testo
+
+Quando l'allineamento supera la soglia delle istruzioni, scegliere le sezioni da caricare su richiesta e lasciare nell'indice il rimando, con il momento in cui servirà. Confrontare i byte di ogni blocco spostato e misurare il carico prima e dopo. In MS-430 del progetto monitor tre sezioni sono rimaste identiche nella scheda di riferimento e il carico è passato da 100.735 a 88.806 caratteri.
+
+### Provare la chiusura dal solo contenuto pubblicato
+
+Quando cambia la firma di uno strumento invocato dalla chiusura o dal gate, distribuire chiamante e implementazione nello stesso commit. Eseguire il giro di controllo da un albero pulito ancorato al commit di consegna, senza usare gli strumenti in lavorazione. La prova deve esercitare ogni opzione nuova e l’allineamento di un progetto che usa il pacchetto. Le fixture usano domini riservati come `example.invalid` per non generare nuovi rinvii di fonte.
+
+### Riprendere fra pubblicazione e pulizia
+
+Una pubblicazione verificata e la pulizia della sessione sono due passaggi distinti. Se la procedura si ferma dopo il push e prima della ricevuta, confrontare il perimetro e i contenuti preparati con l’albero pulito e verificare il riferimento remoto. Ripartire dall’archivio verificato e registrare la ricevuta in modo ripetibile.
+
+Su Windows un processo può tenere aperto il JSONL in scrittura durante la copia. Per calcolare l’impronta aprire uno stream in sola lettura con condivisione in lettura e scrittura e passarlo a `Get-FileHash -InputStream`. La prova tiene aperto un handle di scrittura, verifica l’impronta e aggiunge byte per misurare il rilevamento della crescita. Prima del wipe verificare l’identità della sessione chiusa e la corrispondenza integrale della copia.
+
 ## check-eol.py
 
 Segnala i file di testo che mescolano CRLF e LF nello stesso file. La convenzione Markdown del sistema prescrive di conservare la fine riga di ciascun file, e md-unwrap la rispetta per contratto: ne segue che l'albero contiene legittimamente entrambe le convenzioni, e che nessun altro controllo si accorge se un file le mescola, perché il rendering a video è identico e la catena tipografica guarda i caratteri e non le interruzioni.

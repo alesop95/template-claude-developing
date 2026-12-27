@@ -1,0 +1,35 @@
+{
+  "schema": "project-handoff-1",
+  "tipo": "consegna",
+  "id": "5696f6d59d5c4f0baaf2ca18daf339b3",
+  "creato_utc": "2026-12-23T14:01:19.584667+00:00",
+  "titolo": "Completare la prova di allineamento con la chiusura del registro",
+  "sintesi": "Addendum alla consegna 3e8ca590c6b34f559ea8251d5ea30247. Un'applicazione diretta da checkout pulito ha scritto la ricevuta locale di 19 file, ma la voce centrale conservava la misura precedente. L'anteprima ufficiale non proponeva il progetto, mentre la guardia della chiusura ordinaria respingeva il commit. Riconciliato il registro con le evidenze della corsa, l'anteprima seleziona 22 file e lascia fuori 19 file di progetto.",
+  "origine": {
+    "branch": "main",
+    "commit": "3fb9e4deceafd6e26f9e22f291e5b724b2948b77"
+  },
+  "file": [
+    {
+      "percorso": ".claude/templates/tools/allinea-dal-template.py",
+      "sha256": "61b79c29e3b1ff6c45abce3b79175761ffac4c75f4deafa396d016770ff867b7"
+    },
+    {
+      "percorso": ".claude/templates/tools/allinea-tutti.ps1",
+      "sha256": "d6ede57bd280611da170ae5053ffbf9893d3eaee41e8386a7b563bc4e0c882b6"
+    },
+    {
+      "percorso": ".claude/templates/tools/chiudi-allineamento.ps1",
+      "sha256": "779fc4174718852ba8304a0d5eab5047c9be178e399167d5fe3572d257a6a2ba"
+    },
+    {
+      "percorso": ".claude/templates/tools/verifica-milestone.py",
+      "sha256": "ea2f4e9f8aeb445b0d9ff719ebfc3b36a16cd8cd218780c8756591f9b8802a89"
+    }
+  ],
+  "prossimi_passi": [
+    "Estendere la prova da checkout pulito alla chiusura in anteprima contro il registro operativo. Provare la continuita fra rapporto di applicazione, rapporto successivo, ricevuta locale e voce del registro.",
+    "Documentare o fornire un comando controllato per importare nel registro un'applicazione diretta, legando commit, impronte, risoluzioni e perimetro. Verificare che un secondo giro non aggiunga file di lavoro estranei.",
+    "Mostrare l'esito della guardia del perimetro nella preflight di chiusura quando il controllo generale si ferma prima di quella guardia."
+  ]
+}
