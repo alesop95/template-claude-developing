@@ -1213,3 +1213,13 @@ La sessione finta è ora una copia di `bash` che attende sull'ingresso, e la pro
 **File:** `.claude/templates/tools/tests/test_wipe_per_sessione_linux.py`.
 
 **Template:** nessuna.
+
+## 2026-12-27 - Una seconda prova rossa su Linux dopo il commit su password e chiavi
+
+La CI del commit `3911637` è verde su Windows, con 311 prove, e rossa su Linux, con 317 verdi e 2 rosse. Una è `test_sei_scenari`, già spiegata sopra. L'altra, `test_commit_requires_confirmation_and_uses_prepared_message` di `test_chiudi_linux.py`, l'ha rotta quel commit: `verifica-milestone.py` ora chiede a git anche i file cambiati rispetto a HEAD, e il git finto della prova rispondeva solo all'elenco dello stage. La chiusura vera non aveva il difetto. Il git finto risponde ora a entrambe le domande.
+
+Su Windows la prova si salta, quindi il percorso è stato riprodotto in Git Bash con lo stesso script e lo stesso git finto: con la versione vecchia dà «Perimetro: 0 file» come la CI, con la nuova arriva al commit. La conferma su Linux resta alla CI.
+
+**File:** `.claude/templates/tools/tests/test_chiudi_linux.py`.
+
+**Template:** nessuna.

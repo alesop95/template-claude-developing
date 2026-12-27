@@ -39,9 +39,9 @@ case "$1" in
     if [ "$2" = -q ] && [ "${4:-}" = MERGE_HEAD ]; then exit 1; fi
     if [ "$2" = --show-toplevel ]; then printf '%s\\n' "$FAKE_ROOT"; else printf '%s\\n' abcdef1234567890; fi ;;
   diff)
-    # Lo stage preparato da verifica-milestone: il file sporco della prova.
-    # Solo l'elenco dello stage (-z in fondo), non la domanda sul registro delle risoluzioni.
-    [ "${DIRTY:-0}" = 1 ] && [ "${@: -1}" = -z ] && printf 'file.txt\\0'; exit 0 ;;
+    # Il file sporco della prova, per i due elenchi che verifica-milestone chiede con -z: i file
+    # cambiati rispetto a HEAD e lo stage. Non per la domanda sul registro delle risoluzioni.
+    case "${DIRTY:-0} $* " in "1 "*" -z "*) printf 'file.txt\\0' ;; esac; exit 0 ;;
   symbolic-ref) echo main ;;
   remote) [ "${NO_ORIGIN:-0}" = 1 ] || echo origin ;;
   status)
