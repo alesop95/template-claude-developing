@@ -47,4 +47,4 @@ python .claude/templates/documento-stampa/tools/documento-stampa.py --autotest
 
 Il frontmatter facoltativo dà `titolo`, `marchio` (il nome al posto del logo se il tema non lo fornisce), `etichetta` e `data` del timbro in testata, `piede` e `sito` del piede di pagina. Una riga `<!-- modulo -->` fa del file un modulo: ogni titolo di primo livello apre una pagina, `[ ]` diventa una casella e `<div class="firma"><div>Campo</div>...</div>` la riga delle firme.
 
-La stampa la fa un browser senza finestra: chrome-headless-shell di Playwright se c'è, perché Edge e Chrome su un profilo nuovo tentano un accesso a Windows che dopo sei lanci blocca l'account; altrimenti Edge o Chrome. Il PDF si guarda pagina per pagina prima di consegnarlo.
+La stampa la fa un browser senza finestra: chrome-headless-shell di Playwright se c'è, perché Edge e Chrome su un profilo nuovo tentano un accesso a Windows che dopo pochi lanci di fila blocca l'account; altrimenti Edge o Chrome. Il PDF si guarda pagina per pagina prima di consegnarlo.

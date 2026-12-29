@@ -4,7 +4,7 @@
 
 Rende i diagrammi Mermaid di `.claude/context/diagrams/*.mmd` nei corrispondenti `.svg`, riusando un browser Chromium già installato. Non scarica il Chromium di Puppeteer: il download è disattivato e si punta al browser locale, così la generazione resta snella e ogni progetto è autonomo.
 
-Su Windows il primo candidato è `chrome-headless-shell` di Playwright, e solo in sua assenza Edge o Chrome. La ragione sta nella regola `.claude/rules/browser-senza-finestra.md`: il browser di sistema, a ogni avvio su un profilo nuovo, prova un accesso a Windows con password vuota, e qui parte un avvio per diagramma, quindi sei diagrammi bastavano a bloccare l'account.
+Su Windows il primo candidato è `chrome-headless-shell` di Playwright, e solo in sua assenza Edge o Chrome. La ragione sta nella regola `.claude/rules/browser-senza-finestra.md`: il browser di sistema, a ogni avvio su un profilo nuovo, prova un accesso a Windows con password vuota, e qui parte un avvio per diagramma, quindi pochi diagrammi bastavano a bloccare l'account.
 
 Uso:
 
@@ -141,11 +141,13 @@ Dal 2026-10-27 il controllo guarda **nei due versi**. Le righe `lavoro: <voce>` 
 
 Nel perimetro del template vale inoltre un controllo **sulla forma** e non sull'elenco: ogni stringa che abbia l'aspetto di un indirizzo email o di un nome di file di chiave SSH ferma il commit se non è dichiarata in `identita-forme-ammesse.txt`, accanto a questo README e versionato perché contiene solo esempi inventati. È il solo controllo che non dipende da un censimento: riconosce la forma del dato invece dei colpevoli già schedati, quindi ferma anche l'indirizzo di un collega o uno nuovo che nessuno ha pensato di aggiungere. Vale solo nel template, perché il `.claude/` di un progetto contiene legittimamente gli indirizzi del proprio dominio.
 
+Dal 2026-12-29, da una lezione di un progetto istanziato, il controllo del template confronta gli stessi file anche con i **valori privati della macchina**. Colori e caratteri si leggono dal magazzino dei design system (`DESIGN_SYSTEMS_DEPOSITO`, altrimenti `~/.design-systems`) e dalla sua sorgente locale `_notes/design-systems`; i nomi dei progetti dal registro della passata, dalle cartelle istanziate accanto al template e da quelle sotto le radici di `radici.txt`. Bianco, nero, grigi e caratteri di sistema non contano, e un carattere di una parola sola vale soltanto fra apici. Un riscontro si corregge con un valore neutro o con l'impronta di `lezioni-template.py`; un nome che è anche una parola comune o un prodotto pubblico si dichiara in `_notes/allineamento/nomi-comuni.txt`, in chiaro o nella forma di `--impronta`. L'uscita dice file, riga e genere, mai il valore. Senza magazzino il controllo si ferma. Non riconosce i colori scritti come `rgb()` o con la trasparenza, e non guarda i file fuori da `.claude/`.
+
 L'uscita **2** significa «non ho potuto guardare», ed è distinta sia dal successo sia dal reperto: elenco assente sulla macchina, oppure repository fuori ambito senza voci `lavoro:`. Prima questi due casi uscivano 0, cioè un controllo che non ha guardato si dichiarava verde. Il gancio pre-commit li tratta come rifiuto.
 
 Se la copia del progetto è diversa da quella del template, lo strumento lo dice in testa all'uscita. Il percorso del template si legge da `~/.config/template-claude-path.txt`, file della macchina e non versionato, perché un percorso concreto dentro un file propagato è esattamente il difetto che questo strumento esiste per impedire.
 
-Lo strumento non stampa mai l'identificativo, perché l'uscita finisce in log e trascrizioni. L'`--autotest` ha 31 casi, fra cui quello che riproduce il buco: un file già committato che `--stage` e il controllo del template dichiarano entrambi pulito e che solo `--tracciati` trova.
+Lo strumento non stampa mai l'identificativo, perché l'uscita finisce in log e trascrizioni. L'`--autotest` ha 60 casi, eseguiti anche in CI da `tests/test_valori_privati.py`, fra cui quello che riproduce il buco: un file già committato che `--stage` e il controllo del template dichiarano entrambi pulito e che solo `--tracciati` trova.
 
 ```
 python .claude/templates/tools/test-identita-personali.py

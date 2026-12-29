@@ -1948,6 +1948,30 @@
   },
   {
     "progetto": "b9fa6c9a7e82",
+    "id": "L-001",
+    "commit": "",
+    "data": "2026-12-18",
+    "dove": ".claude/templates/analisi-codice/README.md",
+    "parita": "indice-ricerche-gerarchico"
+  },
+  {
+    "progetto": "b9fa6c9a7e82",
+    "id": "L-002",
+    "commit": "",
+    "data": "2026-12-18",
+    "dove": ".claude/templates/analisi-codice/README.md",
+    "parita": "indice-ricerche-gerarchico"
+  },
+  {
+    "progetto": "b9fa6c9a7e82",
+    "id": "L-003",
+    "commit": "",
+    "data": "2026-12-18",
+    "dove": ".claude/templates/lavoro-a-lotti/rules/lavoro-a-lotti.md",
+    "parita": "nessuna: istruzione condivisa nel pacchetto lavoro-a-lotti, senza un nuovo comando"
+  },
+  {
+    "progetto": "b9fa6c9a7e82",
     "id": "L-005",
     "commit": "",
     "data": "2026-12-21",
@@ -2130,6 +2154,14 @@
     "dove": ".claude/PROJECT-SYSTEM.md sezione 24: misurare il margine dei progetti prima di far crescere una regola sempre attiva; .claude/rules/security-permissions.md alleggerita di 1667 caratteri spostando due sezioni in .claude/norme/security-permissions.md."
   },
   {
+    "progetto": "c22fa16dd4b9",
+    "id": "L-001",
+    "commit": "",
+    "data": "2026-12-29",
+    "dove": ".claude/templates/tools/test-identita-personali.py: confronto con il magazzino dei design system e con i nomi dei progetti; valori sostituiti nei file distribuiti",
+    "parita": "valori-privati-distribuiti"
+  },
+  {
     "progetto": "de961ef6297c",
     "id": "L-001",
     "commit": "",
@@ -2200,29 +2232,5 @@
     "commit": "",
     "data": "2026-11-12",
     "dove": ".claude/skills/prove-che-misurano/RIFERIMENTO.md: una scrittura da script dichiara lo stato che deve risultare"
-  },
-  {
-    "progetto": "sviluppo-odoo",
-    "id": "L-001",
-    "commit": "",
-    "data": "2026-12-18",
-    "dove": ".claude/templates/analisi-codice/README.md",
-    "parita": "indice-ricerche-gerarchico"
-  },
-  {
-    "progetto": "sviluppo-odoo",
-    "id": "L-002",
-    "commit": "",
-    "data": "2026-12-18",
-    "dove": ".claude/templates/analisi-codice/README.md",
-    "parita": "indice-ricerche-gerarchico"
-  },
-  {
-    "progetto": "sviluppo-odoo",
-    "id": "L-003",
-    "commit": "",
-    "data": "2026-12-18",
-    "dove": ".claude/templates/lavoro-a-lotti/rules/lavoro-a-lotti.md",
-    "parita": "nessuna: istruzione condivisa nel pacchetto lavoro-a-lotti, senza un nuovo comando"
   }
 ]

@@ -3,8 +3,8 @@
   "tipo": "consegna",
   "id": "bd7814a5fca64679838d46bc571be4de",
   "creato_utc": "2026-12-16T10:41:09.165589+00:00",
-  "titolo": "Lezioni di IntraLino e due correzioni nel working tree del template",
-  "sintesi": "Otto lezioni aperte da IntraLino (L-001..L-008), due correzioni già nel working tree (documento.css per i diagrammi, check-eol per i sottomoduli) e tre difetti del lavoro sulle consegne da correggere prima del commit; poi allinea-tutti su tutti i progetti.",
+  "titolo": "Lezioni di un progetto istanziato e due correzioni nel working tree del template",
+  "sintesi": "Otto lezioni aperte da un progetto istanziato (L-001..L-008), due correzioni già nel working tree (documento.css per i diagrammi, check-eol per i sottomoduli) e tre difetti del lavoro sulle consegne da correggere prima del commit; poi allinea-tutti su tutti i progetti.",
   "origine": {
     "branch": "main",
     "commit": "40df0d44e55d1d3c1e30659479789de43c44c2b7"

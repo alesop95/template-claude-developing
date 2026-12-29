@@ -561,6 +561,34 @@
         "si_rifiuta",
         ".claude/templates/tools/tests/test_segreti_nei_progetti.py"
       ]
+    },
+    {
+      "id": "valori-privati-distribuiti",
+      "nome": "Nessun valore di un design system privato e nessun nome di progetto nei file distribuiti",
+      "claude": "test-identita-personali.py senza opzioni, lanciato da chiudi e da allinea-tutti.ps1: guarda i file e non il client che li ha scritti",
+      "codex": "lo stesso strumento, lanciato dalla stessa chiusura e dalla stessa passata",
+      "wrapper": false,
+      "limite": "La prova di Claude Code esegue tutti i casi, quella di Codex il solo rifiuto dalla riga di comando, perché il percorso è lo stesso. Un commit manuale non passa da questo confronto, che gira in chiudi e nella passata.",
+      "prova_claude": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        ".claude/templates/tools/tests/test_valori_privati.py"
+      ],
+      "prova_codex": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-k",
+        "riga_di_comando",
+        ".claude/templates/tools/tests/test_valori_privati.py"
+      ]
     }
   ],
   "copertura_speciale": {
