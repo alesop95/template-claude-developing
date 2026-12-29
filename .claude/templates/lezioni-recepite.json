@@ -792,6 +792,14 @@
   },
   {
     "progetto": "92ab8dd14a43",
+    "id": "L-018",
+    "commit": "",
+    "data": "2026-12-29",
+    "dove": ".claude/templates/anonymization/tools/Test-Anonymization.py",
+    "parita": "anonymization-eccezioni"
+  },
+  {
+    "progetto": "92ab8dd14a43",
     "id": "L-019",
     "commit": "",
     "data": "2026-12-27",
@@ -877,6 +885,14 @@
     "data": "2026-12-27",
     "dove": ".claude/skills/prove-che-misurano/RIFERIMENTO.md, sezione sulla preparazione di una macchina",
     "parita": "nessuna: norma condivisa nella skill prove-che-misurano, che i due client leggono dallo stesso file"
+  },
+  {
+    "progetto": "92ab8dd14a43",
+    "id": "L-030",
+    "commit": "",
+    "data": "2026-12-29",
+    "dove": "verifica-milestone.py, codex-parita.py, Test-Anonymization.py, settings.json e PROJECT-SYSTEM.md sezione 6",
+    "parita": "divieti"
   },
   {
     "progetto": "92ab8dd14a43",

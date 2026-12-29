@@ -1233,3 +1233,15 @@ Recepite L-019, L-020, da L-021 a L-025, L-027, L-028, L-029, L-031, L-035 e L-0
 **File:** `.claude/templates/lezioni-recepite.json`, `.claude/templates/anonymization/tools/Test-Anonymization.py`, `.claude/templates/tools/tests/test_anonimizzazione_perimetro.py`.
 
 **Template:** nessuna.
+
+## 2026-12-29 - Ultima correzione del compito e decisione sul gancio globale
+
+Il commit `0dabc1a` è pubblicato e la CI è verde su Linux e su Windows. L-018 e L-030 si chiudono con la correzione di `Test-Anonymization.py`: legge anche i file con il nome accentato, esce con 2 se git non elenca i file o se non ne ha letto nessuno, e riconosce i percorsi di una cartella utente scritti nella forma di Git Bash, di WSL e di un indirizzo `file:`. Con questa sono recepite tutte le lezioni del compito, da L-018 a L-036.
+
+Decisione del proprietario, 2026-12-27: il gancio globale ferma il commit anche quando manca Python. L'alternativa, lasciarlo passare, avrebbe pubblicato senza controllo.
+
+Resta fuori dal template la copia attiva del gancio in `~/.githooks`, che è ancora del 25 dicembre: la aggiorna il proprietario.
+
+**File:** `.claude/templates/gancio-globale/README.md`, `.claude/templates/lezioni-recepite.json`, `.claude/templates/anonymization/tools/Test-Anonymization.py`, `.claude/templates/tools/tests/test_anonimizzazione_perimetro.py`.
+
+**Template:** nessuna.
